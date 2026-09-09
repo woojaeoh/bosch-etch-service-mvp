@@ -67,7 +67,9 @@ def _build_index(collection, model: SentenceTransformer) -> None:
         ids=[c.doc_id for c in chunks],
         embeddings=embeddings,
         documents=texts,
-        metadatas=[{"source": c.source, "heading": c.heading} for c in chunks],
+        metadatas=[
+            {"source": c.source, "heading": c.heading, **c.metadata} for c in chunks
+        ],
     )
 
 
@@ -87,13 +89,20 @@ def rebuild_index() -> int:
 
 
 def retrieve(
-    question: str, top_k: int = TOP_K_DEFAULT, max_distance: float = MAX_RELEVANT_DISTANCE
+    question: str,
+    top_k: int = TOP_K_DEFAULT,
+    max_distance: float = MAX_RELEVANT_DISTANCE,
+    document_types: list[str] | None = None,
 ) -> list[dict]:
     """질문과 의미적으로 유사한 문서 청크 top_k개를 반환한다.
 
-    반환: [{text, source, heading, distance}, ...] (distance 작을수록 유사)
-    max_distance보다 먼 결과는 "문서에 관련 내용 없음"으로 보고 제외한다
-    (근거 없는 청크를 억지로 붙여 답변을 만들지 않기 위함).
+    document_types를 지정하면 해당 document_type(들)에 속한 문서에서만 검색한다
+    (예: troubleshooting 사례만, 또는 technical_document/process_standard/
+    equipment_manual/defect_report만). 지정하지 않으면 전체 컬렉션에서 검색한다.
+
+    반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
+    (distance 작을수록 유사). max_distance보다 먼 결과는 "문서에 관련 내용 없음"으로
+    보고 제외한다 (근거 없는 청크를 억지로 붙여 답변을 만들지 않기 위함).
     """
     collection = _get_collection()
     if collection.count() == 0:
@@ -102,10 +111,16 @@ def retrieve(
     model = _load_embedding_model()
     query_embedding = model.encode([_expand_query(question)]).tolist()
 
+    where = {"document_type": {"$in": document_types}} if document_types else None
+
     results = collection.query(
         query_embeddings=query_embedding,
         n_results=min(top_k, collection.count()),
+        where=where,
     )
+
+    if not results["documents"][0]:
+        return []
 
     hits = []
     for doc, meta, distance in zip(
@@ -119,6 +134,9 @@ def retrieve(
                 "source": meta.get("source", ""),
                 "heading": meta.get("heading", ""),
                 "distance": distance,
+                "document_type": meta.get("document_type", ""),
+                "title": meta.get("title", ""),
+                "document_id": meta.get("document_id", ""),
             }
         )
     return hits

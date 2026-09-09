@@ -52,7 +52,15 @@ def route_question(question: str, ctx: AnalysisContext) -> AnalysisResult:
     """
     entities = parse_entities(question, ctx.available_dates, ctx.feature_columns)
     intent = classify_intent(question, entities)
+    return dispatch(entities, intent, ctx)
 
+
+def dispatch(entities: ParsedEntities, intent: Intent, ctx: AnalysisContext) -> AnalysisResult:
+    """intent/entities가 이미 정해진 상태에서 해당 분석 함수만 호출한다.
+
+    route_question()의 본체이자, agent/router.py의 LangChain Structured Router처럼
+    엔티티 추출을 다른 방식(LLM 등)으로 수행하는 호출자를 위한 공개 진입점이다.
+    """
     if intent == Intent.VALUE_LOOKUP:
         return _handle_value_lookup(entities, ctx, intent)
 

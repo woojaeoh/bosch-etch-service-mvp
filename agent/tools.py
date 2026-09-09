@@ -198,26 +198,31 @@ def run_feature_sensitivity(
     return _to_jsonable(result)
 
 
+_TECHNICAL_DOCUMENT_TYPES = ["technical_document", "process_standard", "equipment_manual", "defect_report"]
+_TROUBLESHOOTING_DOCUMENT_TYPES = ["troubleshooting"]
+
+
 @tool
 def search_technical_documents(query: str, top_k: int = 4) -> list[dict]:
-    """공정/모델링 기술 문서(technical_document, process_standard 등)를 의미 검색한다.
+    """공정/모델링 기술 문서, 공정 표준, 설비 매뉴얼, 결함 리포트를 의미 검색한다.
 
-    반환: [{text, source, heading, distance}, ...] (distance 작을수록 유사, 문서 원문 그대로)
-    현재는 troubleshooting 문서와 동일한 컬렉션에서 검색한다 -
-    document_type 기반 분리는 Day 4 RAG 통합에서 추가한다.
+    document_type이 technical_document/process_standard/equipment_manual/defect_report인
+    문서만 대상으로 한다 (troubleshooting 사례는 search_troubleshooting_cases 사용).
+    반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
+    (distance 작을수록 유사, 문서 원문 그대로)
     """
-    return retrieve(query, top_k=top_k)
+    return retrieve(query, top_k=top_k, document_types=_TECHNICAL_DOCUMENT_TYPES)
 
 
 @tool
 def search_troubleshooting_cases(query: str, top_k: int = 4) -> list[dict]:
     """과거 Troubleshooting 사례 문서를 의미 검색한다.
 
-    반환: [{text, source, heading, distance}, ...] (distance 작을수록 유사, 문서 원문 그대로)
-    현재는 기술 문서와 동일한 컬렉션에서 검색한다 -
-    document_type 기반 분리는 Day 4 RAG 통합에서 추가한다.
+    document_type이 troubleshooting인 문서만 대상으로 한다.
+    반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
+    (distance 작을수록 유사, 문서 원문 그대로)
     """
-    return retrieve(query, top_k=top_k)
+    return retrieve(query, top_k=top_k, document_types=_TROUBLESHOOTING_DOCUMENT_TYPES)
 
 
 ALL_TOOLS = [

@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from langchain_core.language_models.chat_models import BaseChatModel
+
+from agent.prompts import STRUCTURED_ROUTER_PROMPT
+from agent.schemas import ParsedQuery
+from services.analyst.dispatcher import AnalysisContext, AnalysisResult, dispatch, route_question
+from services.analyst.entity_parser import ParsedEntities, match_features_in_text
+from services.analyst.intent_router import Intent, classify_intent
+
+
+@dataclass
+class RoutingTrace:
+    """어떤 경로로 질문이 처리됐는지 UI/평가에서 확인할 수 있도록 남기는 기록."""
+
+    used_structured_router: bool
+    fallback_reason: str | None
+    parsed_query: ParsedQuery | None
+    rule_intent_for_debug: Intent | None = None
+
+
+def _normalize_point(point: str | None) -> str | None:
+    """LLM이 'Point_03', 'point 3', 'Point03' 등으로 쓸 수 있어 표준 'Point 03' 형식으로 정규화한다."""
+    if point is None:
+        return None
+    digits = "".join(ch for ch in point if ch.isdigit())
+    if not digits:
+        return None
+    return f"Point {int(digits):02d}"
+
+
+def _validate_parsed_query(
+    parsed: ParsedQuery, matched_features: list[str], ctx: AnalysisContext
+) -> str | None:
+    """structured output이 문법적으로는 성공해도 내용이 틀릴 수 있어 별도 검증한다.
+
+    features는 LLM이 뽑은 원문 그대로가 아니라, 원본 질문에 검증된 entity_parser
+    매칭 로직을 다시 돌린 matched_features로 검증한다(LLM은 정확한 컬럼명을
+    모를 수 있으므로 "SourceRFReflectedPower"처럼 접두사만 말해도 정상 신호로 본다).
+
+    검증 실패 시 실패 사유 문자열을 반환하고, 문제 없으면 None을 반환한다.
+    """
+    if parsed.date is not None and parsed.date not in ctx.available_dates:
+        return f"존재하지 않는 날짜: {parsed.date}"
+
+    # feature 매칭 실패는 SENSITIVITY에서만 치명적이다(분석 대상 feature가 없으면
+    # 계산 불가). 다른 intent에서 features 언급은 RAG 키워드거나 부가정보일 수 있으므로
+    # 매칭 실패해도 무시하고 진행한다(entities.features는 matched_features로만 채워짐).
+    if parsed.intent == Intent.SENSITIVITY and parsed.features and not matched_features:
+        return f"SENSITIVITY인데 LLM이 언급한 feature를 실제 컬럼과 매칭하지 못함: {parsed.features}"
+
+    normalized_point = _normalize_point(parsed.point)
+    if parsed.point is not None:
+        if normalized_point is None:
+            return f"point 형식을 해석할 수 없음: {parsed.point}"
+        known_points = ctx.history_dataset["point_id"].unique()
+        if normalized_point not in known_points:
+            return f"존재하지 않는 point_id: {normalized_point}"
+
+    if parsed.intent == Intent.UNKNOWN and (parsed.date or parsed.point or matched_features):
+        return "intent=UNKNOWN이지만 entity가 채워져 있어 신뢰할 수 없음"
+
+    if parsed.intent in (Intent.VALUE_LOOKUP, Intent.CHANGE_COMPARE, Intent.CAUSE_EXPLAIN):
+        if not parsed.date or not normalized_point:
+            return f"{parsed.intent.value}에 필요한 date/point가 비어 있음"
+
+    if parsed.intent == Intent.SENSITIVITY and not matched_features:
+        return "SENSITIVITY인데 features가 비어 있음"
+
+    return None
+
+
+def _to_parsed_entities(
+    parsed: ParsedQuery, matched_features: list[str], raw_question: str
+) -> ParsedEntities:
+    return ParsedEntities(
+        date=parsed.date,
+        lot_number=parsed.lot,
+        wafer_number=parsed.wafer,
+        point_id=_normalize_point(parsed.point),
+        features=matched_features,
+        raw_question=raw_question,
+    )
+
+
+def _route_with_rule_fallback(
+    question: str, ctx: AnalysisContext, reason: str
+) -> tuple[AnalysisResult, RoutingTrace]:
+    result = route_question(question, ctx)
+    return result, RoutingTrace(used_structured_router=False, fallback_reason=reason, parsed_query=None)
+
+
+def route_question_structured(
+    question: str, ctx: AnalysisContext, llm: BaseChatModel
+) -> tuple[AnalysisResult, RoutingTrace]:
+    """LangChain Structured Router로 질문을 분류하고, 실패 시 기존 Rule Router로 fallback한다.
+
+    정책 (계획서 Day 3):
+        LangChain Structured Router -> validation -> 문제 발생 시 -> 기존 Rule Router fallback
+
+    Structured 경로가 성공하면 entity를 기존 dispatcher의 처리 함수에 그대로 넘겨
+    분석 로직은 전혀 새로 작성하지 않는다(intent_router.classify_intent도 재사용해
+    entity 기반 intent와 LLM intent가 어긋나지 않는지 이중 확인한다).
+    """
+    structured_llm = llm.with_structured_output(ParsedQuery, include_raw=True)
+    prompt = STRUCTURED_ROUTER_PROMPT.format(question=question)
+
+    try:
+        raw_result = structured_llm.invoke(prompt)
+    except Exception as exc:  # noqa: BLE001 - LLM 호출 실패는 전부 fallback 대상
+        return _route_with_rule_fallback(question, ctx, f"LLM 호출 실패: {exc}")
+
+    parsing_error = raw_result.get("parsing_error")
+    parsed = raw_result.get("parsed")
+    if parsing_error is not None or parsed is None:
+        return _route_with_rule_fallback(question, ctx, f"structured output 파싱 실패: {parsing_error}")
+
+    # LLM이 언급한 feature 문구를 원본 질문 전체에 대해 검증된 매칭 로직으로 재확인한다.
+    matched_features = match_features_in_text(question, ctx.feature_columns)
+
+    validation_error = _validate_parsed_query(parsed, matched_features, ctx)
+    if validation_error is not None:
+        return _route_with_rule_fallback(question, ctx, validation_error)
+
+    entities = _to_parsed_entities(parsed, matched_features, question)
+
+    # validation을 통과했으면 LLM의 intent 판단을 그대로 채택한다(계획서 취지: 판단을
+    # LangChain/LLM 오케스트레이션에 맡김). Rule Router는 "주 라우터"가 아니라
+    # validation 실패 시에만 개입하는 안전망이므로, 여기서는 결과를 바꾸지 않고
+    # 디버깅/평가용 참고값으로만 rule_intent를 함께 기록한다.
+    rule_intent = classify_intent(question, entities)
+
+    # LLM은 needs_rag는 안정적으로 잡아내면서도 intent를 CAUSE_EXPLAIN/CHANGE_COMPARE 등
+    # 단일 값으로만 고르는 경향이 있다. needs_rag=true이면서 구조화 분석 대상(date+point)이
+    # 있으면 MIXED로 승격한다(dispatch()의 MIXED 처리는 CAUSE_EXPLAIN + needs_rag=True와
+    # 동일하므로 안전). date/point가 없는 순수 지식 질문은 KNOWLEDGE_RAG로 그대로 둔다
+    # (계획서 원칙: RAG는 구조화 분석 대상이 없을 때만 선택).
+    has_structured_target = bool(entities.date and entities.point_id)
+    if parsed.needs_rag and has_structured_target and parsed.intent != Intent.MIXED:
+        intent = Intent.MIXED
+    else:
+        intent = parsed.intent
+
+    result = dispatch(entities, intent, ctx)
+    trace = RoutingTrace(
+        used_structured_router=True,
+        fallback_reason=None,
+        parsed_query=parsed,
+        rule_intent_for_debug=rule_intent,
+    )
+    return result, trace

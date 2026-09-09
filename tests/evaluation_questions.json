@@ -1,0 +1,37 @@
+[
+  {"id": "vl_01", "question": "7월 9일 Point 3의 실제 Etch Depth는 얼마야?", "expected_intent": "VALUE_LOOKUP", "expected_date": "2024_07_09", "expected_point": "Point 03"},
+  {"id": "vl_02", "question": "8월 1일 Point 10 값 보여줘", "expected_intent": "VALUE_LOOKUP", "expected_date": "2024_08_01", "expected_point": "Point 10"},
+  {"id": "vl_03", "question": "7월 19일 Point 45는 얼마나 돼?", "expected_intent": "VALUE_LOOKUP", "expected_date": "2024_07_19", "expected_point": "Point 45"},
+  {"id": "vl_04", "question": "8월 21일 Point 1 값 알려줘", "expected_intent": "VALUE_LOOKUP", "expected_date": "2024_08_21", "expected_point": "Point 01"},
+  {"id": "vl_05", "question": "7월 2일 Point 89 실측값이 뭐야?", "expected_intent": "VALUE_LOOKUP", "expected_date": "2024_07_02", "expected_point": "Point 89"},
+
+  {"id": "cc_01", "question": "7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?", "expected_intent": "CHANGE_COMPARE", "expected_date": null, "expected_point": "Point 03", "note": "2024_07_23는 존재하지 않는 날짜 - fallback/에러 경로 검증용"},
+  {"id": "cc_02", "question": "7월 9일 Point 5는 이전 대비 얼마나 올랐어", "expected_intent": "CHANGE_COMPARE", "expected_date": "2024_07_09", "expected_point": "Point 05"},
+  {"id": "cc_03", "question": "8월 5일 Point 20 이전과 비교해줘", "expected_intent": "CHANGE_COMPARE", "expected_date": "2024_08_05", "expected_point": "Point 20"},
+  {"id": "cc_04", "question": "7월 11일 Point 7 직전 대비 변화량", "expected_intent": "CHANGE_COMPARE", "expected_date": "2024_07_11", "expected_point": "Point 07"},
+  {"id": "cc_05", "question": "8월 22일 Point 15는 직전 대비 얼마나 감소했어?", "expected_intent": "CHANGE_COMPARE", "expected_date": "2024_08_22", "expected_point": "Point 15"},
+
+  {"id": "ce_01", "question": "7월 9일 Point 3이 왜 올랐어?", "expected_intent": "CAUSE_EXPLAIN", "expected_date": "2024_07_09", "expected_point": "Point 03"},
+  {"id": "ce_02", "question": "8월 1일 Point 12 값이 왜 이렇게 됐어?", "expected_intent": "CAUSE_EXPLAIN", "expected_date": "2024_08_01", "expected_point": "Point 12"},
+  {"id": "ce_03", "question": "7월 19일 Point 30 변화 원인이 뭐야?", "expected_intent": "CAUSE_EXPLAIN", "expected_date": "2024_07_19", "expected_point": "Point 30"},
+  {"id": "ce_04", "question": "8월 7일 Point 50이 왜 감소했는지 이유를 알려줘", "expected_intent": "CAUSE_EXPLAIN", "expected_date": "2024_08_07", "expected_point": "Point 50"},
+  {"id": "ce_05", "question": "8월 21일 Point 8 값이 바뀐 이유가 뭐야?", "expected_intent": "CAUSE_EXPLAIN", "expected_date": "2024_08_21", "expected_point": "Point 08"},
+
+  {"id": "sn_01", "question": "Point 3은 Heater2Temp에 얼마나 민감해?", "expected_intent": "SENSITIVITY", "expected_features": ["Heater2Temp_mean_normal"]},
+  {"id": "sn_02", "question": "7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?", "expected_intent": "SENSITIVITY", "expected_date": "2024_07_09", "expected_point": "Point 03"},
+  {"id": "sn_03", "question": "Point 10은 HeliumBPPressure에 얼마나 민감해?", "expected_intent": "SENSITIVITY", "expected_features": ["HeliumBPPressure_mean_normal"]},
+  {"id": "sn_04", "question": "8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?", "expected_intent": "SENSITIVITY", "expected_date": "2024_08_01", "expected_point": "Point 05"},
+  {"id": "sn_05", "question": "Point 20은 Heater2Temp 관련 Feature에 얼마나 민감해?", "expected_intent": "SENSITIVITY", "expected_features": ["Heater2Temp_mean_normal", "Heater2Temp_std_normal"]},
+
+  {"id": "kr_01", "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?", "expected_intent": "KNOWLEDGE_RAG", "expected_needs_rag": true},
+  {"id": "kr_02", "question": "LOLO를 왜 사용했어?", "expected_intent": "KNOWLEDGE_RAG", "expected_needs_rag": true},
+  {"id": "kr_03", "question": "Chamber Pressure Drift는 어떤 증상이야?", "expected_intent": "KNOWLEDGE_RAG", "expected_needs_rag": true},
+  {"id": "kr_04", "question": "radial_position feature는 어떻게 계산해?", "expected_intent": "KNOWLEDGE_RAG", "expected_needs_rag": true},
+  {"id": "kr_05", "question": "SHAP이란 무엇이고 왜 중요해?", "expected_intent": "KNOWLEDGE_RAG", "expected_needs_rag": true},
+
+  {"id": "mx_01", "question": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.", "expected_intent": "MIXED", "expected_date": "2024_07_09", "expected_point": "Point 03", "expected_needs_rag": true},
+  {"id": "mx_02", "question": "8월 1일 Point 12가 왜 바뀌었는지, RF reflected power 관련 대응 방법도 같이 알려줘", "expected_intent": "MIXED", "expected_date": "2024_08_01", "expected_point": "Point 12", "expected_needs_rag": true},
+  {"id": "mx_03", "question": "7월 19일 Point 30 원인 분석하고 Chamber Pressure Drift 문서도 같이 찾아줘", "expected_intent": "MIXED", "expected_date": "2024_07_19", "expected_point": "Point 30", "expected_needs_rag": true},
+  {"id": "mx_04", "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘", "expected_intent": "MIXED", "expected_date": "2024_08_21", "expected_point": "Point 08", "expected_needs_rag": true},
+  {"id": "mx_05", "question": "8월 7일 Point 50 변화 원인과 관련 장비 알람 대응 가이드를 같이 보여줘", "expected_intent": "MIXED", "expected_date": "2024_08_07", "expected_point": "Point 50", "expected_needs_rag": true}
+]

@@ -9,3 +9,4 @@ requests>=2.31
 langchain>=1.4
 langchain-core>=1.6
 langchain-ollama>=1.1
+pytest>=8.0

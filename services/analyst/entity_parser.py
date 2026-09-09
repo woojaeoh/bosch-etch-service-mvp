@@ -106,3 +106,12 @@ def parse_entities(
         features=_match_features(question, feature_columns),
         raw_question=question,
     )
+
+
+def match_features_in_text(question: str, feature_columns: list[str]) -> list[str]:
+    """원본 질문 텍스트에서 실제 feature 컬럼명으로 매칭한다 (전체/접두사 매칭 재사용).
+
+    agent/router.py의 Structured Router에서, LLM이 뽑은 feature 언급(정확한 컬럼명이
+    아닐 수 있음)을 검증/보정할 때 이 검증된 매칭 로직을 그대로 쓰기 위해 공개한다.
+    """
+    return _match_features(question, feature_columns)
