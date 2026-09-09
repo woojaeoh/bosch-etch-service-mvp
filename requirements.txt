@@ -5,6 +5,7 @@ plotly>=5.20
 xgboost>=2.0
 chromadb>=0.5
 sentence-transformers>=3.0
+pyyaml>=6.0
 requests>=2.31
 langchain>=1.4
 langchain-core>=1.6
