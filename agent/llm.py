@@ -9,7 +9,7 @@ DEFAULT_MODEL = "qwen2.5:7b"
 DEFAULT_TIMEOUT_SEC = 60
 DEFAULT_TEMPERATURE = 0.2
 
-
+# 모델 객체를 가져오는 함수
 def get_llm(
     model: str | None = None,
     base_url: str | None = None,
@@ -35,7 +35,7 @@ def get_llm(
 class OllamaConnectionError(RuntimeError):
     """Ollama 로컬 서버에 연결할 수 없을 때 발생시키는 명시적 오류."""
 
-
+# 실제 질문을 보내는 함수
 def invoke_llm(llm: ChatOllama, prompt: str) -> str:
     """프롬프트를 전달해 텍스트 응답을 받는다. Ollama 미기동 시 명확한 오류로 변환한다."""
     try:
