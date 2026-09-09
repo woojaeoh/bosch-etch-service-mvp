@@ -1,0 +1,22 @@
+[
+  "radial_position",
+  "Y",
+  "X",
+  "PlatenRFTuningCapacitor_early_mean_normal",
+  "wafer_order",
+  "Heater2Temp_std_normal",
+  "HeliumBPPressure_mean_normal",
+  "PlatenRFLoadCapacitor_std_normal",
+  "SourceRFReflectedPower_late_mean_normal",
+  "HeliumBPPressure_std_normal",
+  "PlatenRFLoadPower_mean_normal",
+  "Heater2Temp_mean_normal",
+  "PlatenRFTuningCapacitor_late_mean_normal",
+  "PlatenRFTuningCapacitor_mean_normal",
+  "SourceRFReflectedPower_mean_normal",
+  "SourceRFPeakToPeak_mean_normal",
+  "Gas7Flow_mean_normal",
+  "PlatenRFReflectedPower_std_normal",
+  "SourceRFLoadPower_mean_normal",
+  "Gas2Flow_std_normal"
+]

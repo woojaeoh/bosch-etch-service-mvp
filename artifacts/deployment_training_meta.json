@@ -1,0 +1,7 @@
+{
+  "n_rows": 7832,
+  "n_wafers": 88,
+  "n_features": 20,
+  "target": "si_etch",
+  "model_path": "/Users/mac/Downloads/bosch_etch_service_mvp/artifacts/point_model_xgb.json"
+}

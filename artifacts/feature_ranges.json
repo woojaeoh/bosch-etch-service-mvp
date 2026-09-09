@@ -1,0 +1,162 @@
+{
+  "radial_position": {
+    "is_spatial": true,
+    "min": 0.0,
+    "p05": 19000.0,
+    "median": 68505.4742338158,
+    "p95": 96881.37075826291,
+    "max": 96881.37075826291
+  },
+  "Y": {
+    "is_spatial": true,
+    "min": -95000.0,
+    "p05": -76000.0,
+    "median": 0.0,
+    "p95": 76000.0,
+    "max": 95000.0
+  },
+  "X": {
+    "is_spatial": true,
+    "min": -95000.0,
+    "p05": -76000.0,
+    "median": 0.0,
+    "p95": 76000.0,
+    "max": 95000.0
+  },
+  "PlatenRFTuningCapacitor_early_mean_normal": {
+    "is_spatial": false,
+    "min": 28.118267,
+    "p05": 28.151888,
+    "median": 28.403468,
+    "p95": 28.558632,
+    "max": 28.58923
+  },
+  "wafer_order": {
+    "is_spatial": false,
+    "min": 1.0,
+    "p05": 1.0,
+    "median": 5.0,
+    "p95": 10.0,
+    "max": 10.0
+  },
+  "Heater2Temp_std_normal": {
+    "is_spatial": false,
+    "min": 0.09426531,
+    "p05": 0.11554466,
+    "median": 0.20905891,
+    "p95": 0.25109115,
+    "max": 0.29738888
+  },
+  "HeliumBPPressure_mean_normal": {
+    "is_spatial": false,
+    "min": 14.986803,
+    "p05": 14.986967,
+    "median": 14.987226249999999,
+    "p95": 14.987427,
+    "max": 14.987494
+  },
+  "PlatenRFLoadCapacitor_std_normal": {
+    "is_spatial": false,
+    "min": 3.643867,
+    "p05": 3.6892068,
+    "median": 3.8396492,
+    "p95": 5.716185,
+    "max": 5.9613953
+  },
+  "SourceRFReflectedPower_late_mean_normal": {
+    "is_spatial": false,
+    "min": 134.67256,
+    "p05": 136.78746,
+    "median": 140.41692,
+    "p95": 143.96353,
+    "max": 147.0041
+  },
+  "HeliumBPPressure_std_normal": {
+    "is_spatial": false,
+    "min": 0.00033851792,
+    "p05": 0.0003660805,
+    "median": 0.0004639275,
+    "p95": 0.00084308273,
+    "max": 0.0008743897
+  },
+  "PlatenRFLoadPower_mean_normal": {
+    "is_spatial": false,
+    "min": 44.129345,
+    "p05": 44.15335,
+    "median": 44.2020625,
+    "p95": 44.271458,
+    "max": 44.279278
+  },
+  "Heater2Temp_mean_normal": {
+    "is_spatial": false,
+    "min": 54.00133,
+    "p05": 54.01907,
+    "median": 54.720434999999995,
+    "p95": 55.0241,
+    "max": 55.04415
+  },
+  "PlatenRFTuningCapacitor_late_mean_normal": {
+    "is_spatial": false,
+    "min": 27.864498,
+    "p05": 27.920649,
+    "median": 28.196801,
+    "p95": 28.284151,
+    "max": 28.322853
+  },
+  "PlatenRFTuningCapacitor_mean_normal": {
+    "is_spatial": false,
+    "min": 27.931347,
+    "p05": 28.000896,
+    "median": 28.246074,
+    "p95": 28.331892,
+    "max": 28.344212
+  },
+  "SourceRFReflectedPower_mean_normal": {
+    "is_spatial": false,
+    "min": 139.41907,
+    "p05": 140.59787,
+    "median": 144.24482,
+    "p95": 147.59709,
+    "max": 148.2709
+  },
+  "SourceRFPeakToPeak_mean_normal": {
+    "is_spatial": false,
+    "min": 3269.3086,
+    "p05": 3272.6243,
+    "median": 3281.4891500000003,
+    "p95": 3289.171,
+    "max": 3291.759
+  },
+  "Gas7Flow_mean_normal": {
+    "is_spatial": false,
+    "min": 1.8751403,
+    "p05": 1.9095961,
+    "median": 2.06209515,
+    "p95": 2.1115394,
+    "max": 2.1191392
+  },
+  "PlatenRFReflectedPower_std_normal": {
+    "is_spatial": false,
+    "min": 0.4811453,
+    "p05": 0.531996,
+    "median": 0.62790361,
+    "p95": 0.94796175,
+    "max": 1.0571976
+  },
+  "SourceRFLoadPower_mean_normal": {
+    "is_spatial": false,
+    "min": 2791.048,
+    "p05": 2791.1968,
+    "median": 2791.41935,
+    "p95": 2791.765,
+    "max": 2791.913
+  },
+  "Gas2Flow_std_normal": {
+    "is_spatial": false,
+    "min": 0.056335934,
+    "p05": 0.05909533,
+    "median": 0.0817122755,
+    "p95": 0.102864206,
+    "max": 0.1050536
+  }
+}
