@@ -22,3 +22,26 @@ class ParsedQuery(BaseModel):
     equipment_id: str | None = Field(default=None, description="설비 ID, 없으면 null")
     recipe_id: str | None = Field(default=None, description="Recipe ID, 없으면 null")
     needs_rag: bool = Field(default=False, description="지식/문서 검색이 필요한지 여부")
+
+
+class AgentResponse(BaseModel):
+    """run_agent_query()의 공개 반환 타입. Streamlit과 Evaluation이 동일하게 사용한다.
+
+    V3 Phase 1 범위: Structured Router -> Validation -> Rule Fallback -> dispatch까지의
+    결과를 하나의 구조로 감싼다. Trace(request_id, 단계별 latency 등)는 Phase 2에서 확장한다.
+    """
+
+    question: str
+    answer: str = ""
+
+    intent: str | None = None
+    entities: dict = Field(default_factory=dict)
+
+    routing_source: str | None = None
+    fallback_reason: str | None = None
+
+    analysis_result: dict = Field(default_factory=dict)
+    sources: list[dict] = Field(default_factory=list)
+
+    status: str = "success"
+    error_type: str | None = None
