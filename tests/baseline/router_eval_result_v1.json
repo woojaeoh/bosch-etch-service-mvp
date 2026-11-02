@@ -1,0 +1,308 @@
+{
+  "n_cases": 30,
+  "intent_accuracy": 0.9666666666666667,
+  "entity_accuracy": 0.9666666666666667,
+  "fallback_rate": 0.1,
+  "rows": [
+    {
+      "id": "vl_01",
+      "question": "7월 9일 Point 3의 실제 Etch Depth는 얼마야?",
+      "expected_intent": "VALUE_LOOKUP",
+      "actual_intent": "VALUE_LOOKUP",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "vl_02",
+      "question": "8월 1일 Point 10 값 보여줘",
+      "expected_intent": "VALUE_LOOKUP",
+      "actual_intent": "VALUE_LOOKUP",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "vl_03",
+      "question": "7월 19일 Point 45는 얼마나 돼?",
+      "expected_intent": "VALUE_LOOKUP",
+      "actual_intent": "VALUE_LOOKUP",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "vl_04",
+      "question": "8월 21일 Point 1 값 알려줘",
+      "expected_intent": "VALUE_LOOKUP",
+      "actual_intent": "VALUE_LOOKUP",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "vl_05",
+      "question": "7월 2일 Point 89 실측값이 뭐야?",
+      "expected_intent": "VALUE_LOOKUP",
+      "actual_intent": "VALUE_LOOKUP",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "cc_01",
+      "question": "7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?",
+      "expected_intent": "CHANGE_COMPARE",
+      "actual_intent": "CHANGE_COMPARE",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": false,
+      "fallback_reason": "존재하지 않는 날짜: 2024_07_23"
+    },
+    {
+      "id": "cc_02",
+      "question": "7월 9일 Point 5는 이전 대비 얼마나 올랐어",
+      "expected_intent": "CHANGE_COMPARE",
+      "actual_intent": "CHANGE_COMPARE",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "cc_03",
+      "question": "8월 5일 Point 20 이전과 비교해줘",
+      "expected_intent": "CHANGE_COMPARE",
+      "actual_intent": "CHANGE_COMPARE",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "cc_04",
+      "question": "7월 11일 Point 7 직전 대비 변화량",
+      "expected_intent": "CHANGE_COMPARE",
+      "actual_intent": "CHANGE_COMPARE",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "cc_05",
+      "question": "8월 22일 Point 15는 직전 대비 얼마나 감소했어?",
+      "expected_intent": "CHANGE_COMPARE",
+      "actual_intent": "CHANGE_COMPARE",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "ce_01",
+      "question": "7월 9일 Point 3이 왜 올랐어?",
+      "expected_intent": "CAUSE_EXPLAIN",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "ce_02",
+      "question": "8월 1일 Point 12 값이 왜 이렇게 됐어?",
+      "expected_intent": "CAUSE_EXPLAIN",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "ce_03",
+      "question": "7월 19일 Point 30 변화 원인이 뭐야?",
+      "expected_intent": "CAUSE_EXPLAIN",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "ce_04",
+      "question": "8월 7일 Point 50이 왜 감소했는지 이유를 알려줘",
+      "expected_intent": "CAUSE_EXPLAIN",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "ce_05",
+      "question": "8월 21일 Point 8 값이 바뀐 이유가 뭐야?",
+      "expected_intent": "CAUSE_EXPLAIN",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "sn_01",
+      "question": "Point 3은 Heater2Temp에 얼마나 민감해?",
+      "expected_intent": "SENSITIVITY",
+      "actual_intent": "SENSITIVITY",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "sn_02",
+      "question": "7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?",
+      "expected_intent": "SENSITIVITY",
+      "actual_intent": "SENSITIVITY",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "sn_03",
+      "question": "Point 10은 HeliumBPPressure에 얼마나 민감해?",
+      "expected_intent": "SENSITIVITY",
+      "actual_intent": "SENSITIVITY",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "sn_04",
+      "question": "8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?",
+      "expected_intent": "SENSITIVITY",
+      "actual_intent": "SENSITIVITY",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "sn_05",
+      "question": "Point 20은 Heater2Temp 관련 Feature에 얼마나 민감해?",
+      "expected_intent": "SENSITIVITY",
+      "actual_intent": "SENSITIVITY",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "kr_01",
+      "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
+      "expected_intent": "KNOWLEDGE_RAG",
+      "actual_intent": "KNOWLEDGE_RAG",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": false,
+      "fallback_reason": "SENSITIVITY인데 LLM이 언급한 feature를 실제 컬럼과 매칭하지 못함: ['SourceRFReflectedPower']"
+    },
+    {
+      "id": "kr_02",
+      "question": "LOLO를 왜 사용했어?",
+      "expected_intent": "KNOWLEDGE_RAG",
+      "actual_intent": "KNOWLEDGE_RAG",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": false,
+      "fallback_reason": "CAUSE_EXPLAIN에 필요한 date/point가 비어 있음"
+    },
+    {
+      "id": "kr_03",
+      "question": "Chamber Pressure Drift는 어떤 증상이야?",
+      "expected_intent": "KNOWLEDGE_RAG",
+      "actual_intent": "KNOWLEDGE_RAG",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "kr_04",
+      "question": "radial_position feature는 어떻게 계산해?",
+      "expected_intent": "KNOWLEDGE_RAG",
+      "actual_intent": "KNOWLEDGE_RAG",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "kr_05",
+      "question": "SHAP이란 무엇이고 왜 중요해?",
+      "expected_intent": "KNOWLEDGE_RAG",
+      "actual_intent": "KNOWLEDGE_RAG",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "mx_01",
+      "question": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.",
+      "expected_intent": "MIXED",
+      "actual_intent": "MIXED",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "mx_02",
+      "question": "8월 1일 Point 12가 왜 바뀌었는지, RF reflected power 관련 대응 방법도 같이 알려줘",
+      "expected_intent": "MIXED",
+      "actual_intent": "MIXED",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "mx_03",
+      "question": "7월 19일 Point 30 원인 분석하고 Chamber Pressure Drift 문서도 같이 찾아줘",
+      "expected_intent": "MIXED",
+      "actual_intent": "MIXED",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "mx_04",
+      "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
+      "expected_intent": "MIXED",
+      "actual_intent": "CAUSE_EXPLAIN",
+      "intent_correct": false,
+      "entity_correct": false,
+      "used_structured_router": true,
+      "fallback_reason": null
+    },
+    {
+      "id": "mx_05",
+      "question": "8월 7일 Point 50 변화 원인과 관련 장비 알람 대응 가이드를 같이 보여줘",
+      "expected_intent": "MIXED",
+      "actual_intent": "MIXED",
+      "intent_correct": true,
+      "entity_correct": true,
+      "used_structured_router": true,
+      "fallback_reason": null
+    }
+  ]
+}

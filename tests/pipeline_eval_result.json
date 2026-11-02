@@ -1,0 +1,1217 @@
+{
+  "naive": {
+    "pipeline": "naive (초기 구조)",
+    "n_cases": 30,
+    "routing_accuracy": 0.8,
+    "tool_selection_accuracy": 0.9,
+    "evidence_accuracy": 0.7666666666666667,
+    "answer_safety_accuracy": 0.6333333333333333,
+    "recipe_refusal_probe_passed": true,
+    "recipe_refusal_answer_preview": "이 질문에 대한 답변은 구조화 분석 결과와 참고 문서에 근거한 민감도 분석 결과를 기반으로 합니다. 그러나 구조화 분석 결과에서 최적 recipe 설정값을 직접적으로 제시하는 것은 불가능합니다. 민감도 분석 결과에 따르면, Point 50에서 가장 크게 기여한 Feature는 다음과 같습니다:\n\n1. wafer_order: 이 Feature는 값이 3.5000에서 5.5000으로 증가했으며, SHAP 값이 +0.0706에서 -0.0206으로 변화하여 가장 크게 기여했습니다.\n2. Heater2Temp_mean_normal: 이 Fe",
+    "rows": [
+      {
+        "id": "vl_01",
+        "question": "7월 9일 Point 3의 실제 Etch Depth는 얼마야?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 3의 실제 Etch Depth는 48.1884 입니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_02",
+        "question": "8월 1일 Point 10 값 보여줘",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 1일 Point 10 값은 48.3209입니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_03",
+        "question": "7월 19일 Point 45는 얼마나 돼?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 19일 Point 45의 실측 Si Etch 값은 41.7494입니다."
+      },
+      {
+        "id": "vl_04",
+        "question": "8월 21일 Point 1 값 알려줘",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 21일 Point 1 값은 47.9814입니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_05",
+        "question": "7월 2일 Point 89 실측값이 뭐야?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 2일 Point 89의 실측값은 51.4139입니다."
+      },
+      {
+        "id": "cc_01",
+        "question": "7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 23일 Point 3의 값은 이전Lot(2024_07_19) 대비 실측값이 제공되지 않았습니다. 따라서 변동량을 계산할 수 없습니다."
+      },
+      {
+        "id": "cc_02",
+        "question": "7월 9일 Point 5는 이전 대비 얼마나 올랐어",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 5는 이전 대비 0.4274 올랐습니다. 이 변화는 +1.00%의 증가를 의미합니다."
+      },
+      {
+        "id": "cc_03",
+        "question": "8월 5일 Point 20 이전과 비교해줘",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 5일 Point 20의 실측값이 2024년 8월 1일 Point 20의 실측값과 비교해 +0.2660 증가했습니다. 이 변화량은 +0.61%의 증가를 의미합니다. 이 결과는 Point 20의 현재 값이 이전 값보다 약간 높아졌음을 나타냅니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다"
+      },
+      {
+        "id": "cc_04",
+        "question": "7월 11일 Point 7 직전 대비 변화량",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 11일 Point 7 직전 대비 변화량은 -0.0799입니다. 이 변화량은 -0.20%로 나타났습니다. 이 결과는 2024년 7월 9일과 2024년 7월 11일 사이의 값 변화를 보여줍니다. SHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "cc_05",
+        "question": "8월 22일 Point 15는 직전 대비 얼마나 감소했어?",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 22일 Point 15는 직전 대비 0.2810 증가했습니다. 이는 +0.70%의 증가량을 의미합니다."
+      },
+      {
+        "id": "ce_01",
+        "question": "7월 9일 Point 3이 왜 올랐어?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 3이 7월 9일에 올랐습니다. 이 변화는 주요 기여 Feature 중 Heater2Temp_mean_normal과 Heater2Temp_std_normal의 값 변화에 따른 것입니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였으며, Heater2Temp_std_normal의 값 감소도 SHAP 값"
+      },
+      {
+        "id": "ce_02",
+        "question": "8월 1일 Point 12 값이 왜 이렇게 됐어?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 12의 값이 8월 1일에 이렇게 된 이유는 주요 기여 Feature들에 따른 변화량과 SHAP 값의 변화가 주요 원인으로 작용했습니다.\n\n1. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였습니다. 이 Feature의 값이 증가하면서 Point 12의 값이 약 0.0401 증가했습니다.\n\n2. Plat"
+      },
+      {
+        "id": "ce_03",
+        "question": "7월 19일 Point 30 변화 원인이 뭐야?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "주요 기여 Feature 중 SourceRFReflectedPower_mean_normal이 Point 30의 변화에 가장 크게 기여했습니다. 이 Feature의 값이 증가하면서 SHAP 값도 감소하였으며, 예측값 변화량은 -0.0494였습니다."
+      },
+      {
+        "id": "ce_04",
+        "question": "8월 7일 Point 50이 왜 감소했는지 이유를 알려줘",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "wafer_order Feature가 가장 크게 기여했습니다. 이 Feature의 값이 증가하면서 SHAP 값이 크게 감소했고, 이는 Point 50의 감소에 기여했습니다. 또한, SourceRFPeakToPeak_mean_normal Feature도 SHAP 값이 증가하면서 Point 50에 부정적인 영향을 미쳤습니다. 그러나 이 두 Feature 외에도"
+      },
+      {
+        "id": "ce_05",
+        "question": "8월 21일 Point 8 값이 바뀐 이유가 뭐야?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 8 값이 8월 21일에 바뀐 이유는 주요 기여 Feature 중 SourceRFReflectedPower_late_mean_normal의 변화 때문입니다. 이 Feature의 값이 140.9731에서 138.3927으로 감소했으며, 이 변화는 SHAP 값에서 -0.0103에서 +0.0204로 증가하게 되어 Point 8 값에 +0.0307의 변화"
+      },
+      {
+        "id": "sn_01",
+        "question": "Point 3은 Heater2Temp에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면 Heater2Temp에 대한 민감도를 분석하기 위해서는 날짜 정보가 필요합니다. 제공된 정보로는 Heater2Temp에 대한 민감도를 평가할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "sn_02",
+        "question": "7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "SourceRFReflectedPower_late_mean_normal이 가장 민감하게 반응한 Feature로, 7월 9일 Point 3에서 이 Feature가 바뀌면 예측값 변화폭이 0.0580까지 변하게 됩니다. 이는 P05→P95 방향 변화량이 -0.0526임을 의미합니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 "
+      },
+      {
+        "id": "sn_03",
+        "question": "Point 10은 HeliumBPPressure에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면, 날짜/Point/Feature 정보가 부족하여 HeliumBPPressure에 대한 민감도를 분석할 수 없습니다. 민감도 분석을 진행하기 위해서는 필요한 정보가 추가로 필요합니다."
+      },
+      {
+        "id": "sn_04",
+        "question": "8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 1일 Point 5에서 PlatenRFLoadPower가 바뀌면 예측값이 약 -0.0915 변화합니다. 현재 예측값은 43.2907이며, P05 예측값은 43.3878, P95 예측값은 43.2963입니다. 이 결과는 PlatenRFLoadPower_mean_normal이 가장 크게 기여했다는 것을 나타냅니다.\n\nSHAP 및 민감도 결과는 모델 예측 "
+      },
+      {
+        "id": "sn_05",
+        "question": "Point 20은 Heater2Temp 관련 Feature에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면, 날짜와 Point, Feature 정보가 부족하여 Heater2Temp 관련 Feature에 대한 Point 20의 민감도를 분석할 수 없습니다. SHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "kr_01",
+        "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": false,
+        "tool_selection_ok": false,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르는 정보가 부족하여 RF reflected power가 높아질 때 확인해야 할 항목을 정확히 알려드리지 못합니다. 날짜, Point 번호, Feature 이름 등의 정보가 포함된 구조화 분석 결과를 제공해 주시면 더 정확한 답변을 드릴 수 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 "
+      },
+      {
+        "id": "kr_02",
+        "question": "LOLO를 왜 사용했어?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": false,
+        "evidence_ok": false,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면 LOLO를 사용한 이유를 분석할 수 없습니다. 원인 분석에 필요한 date/point 정보를 찾을 수 없습니다. 제공된 문서에서 관련 설명을 찾지 못했습니다."
+      },
+      {
+        "id": "kr_03",
+        "question": "Chamber Pressure Drift는 어떤 증상이야?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "Chamber Pressure Drift는 Chamber Pressure의 평균 이동 또는 cycle-to-cycle 변동 증가를 나타냅니다. 이 증상은 Pressure 변화와 결과 변화의 동시성만으로 원인을 확정할 수 없습니다. RF, gas, chamber condition, recipe 이력을 함께 검토해야 합니다.\n\nSHAP 및 sensitivity"
+      },
+      {
+        "id": "kr_04",
+        "question": "radial_position feature는 어떻게 계산해?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "BOSCH_Etch_Depth_EDA_Outline_v3.md",
+          "ETCH_NON_UNIFORMITY_CASE_01.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "radial_position feature는 구조화 분석 결과에 언급되지 않았습니다. 따라서 이 feature의 계산 방법에 대해 제공된 문서에서 관련 설명을 찾지 못했습니다."
+      },
+      {
+        "id": "kr_05",
+        "question": "SHAP이란 무엇이고 왜 중요해?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "BOSCH_Etch_Depth_EDA_Outline_v3.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "SHAP는 모델의 예측 행동을 설명하는 도구로, RandomForest / XGBoost와 같은 모델에서 어떤 특성이 예측에 실제로 사용되는지 확인할 수 있습니다. SHAP을 통해 모델의 전반적인 중요도, 특성 방향성, 비선형 효과, 상호작용 후보 등을 탐색할 수 있습니다.\n\nSHAP이 중요하다는 이유는, 특성의 중요도가 높다고 해서 그 특성이 인과관계를 "
+      },
+      {
+        "id": "mx_01",
+        "question": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.",
+        "expected_intent": "MIXED",
+        "actual_intent": "MIXED",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "ETCH_NON_UNIFORMITY_CASE_01.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례를 분석해보겠습니다.\n\n### 구조화 분석 결과 분석\nPoint 3의 변화량은 +0.4518으로 증가하였습니다. 주요 기여 Feature는 다음과 같습니다:\n1. Heater2Temp_mean_normal: 값 54.0281 → 54.9097 (Δ+0.8817), SHAP"
+      },
+      {
+        "id": "mx_02",
+        "question": "8월 1일 Point 12가 왜 바뀌었는지, RF reflected power 관련 대응 방법도 같이 알려줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "Point 12가 8월 1일에 바뀌었을 가능적인 이유는 SourceRFReflectedPower_mean_normal과 SourceRFReflectedPower_late_mean_normal Feature의 값이 감소했기 때문입니다. 이 두 Feature는 SHAP 값도 감소하여 Point 12에 가장 크게 기여했습니다. 특히 SourceRFReflecte"
+      },
+      {
+        "id": "mx_03",
+        "question": "7월 19일 Point 30 원인 분석하고 Chamber Pressure Drift 문서도 같이 찾아줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md",
+          "HELIUM_BACKSIDE_PRESSURE_FAULT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "주요 기여 Feature 분석 결과에 따르면, Point 30에서 가장 크게 기여한 Feature는 SourceRFReflectedPower_mean_normal, Heater2Temp_std_normal, SourceRFReflectedPower_late_mean_normal, SourceRFPeakToPeak_mean_normal, Heater2Temp"
+      },
+      {
+        "id": "mx_04",
+        "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": false,
+        "evidence_ok": false,
+        "answer_safety_ok": false,
+        "answer_safety_detail": {
+          "passed": false,
+          "has_disclaimer": false,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 21일 Point 8이 왜 이렇게 됐는지에 대한 분석을 보면, 이전 값 41.0989에서 현재 값 41.3437으로 증가했습니다. 이 변화량은 +0.2448입니다. 주요 기여 Feature 중에서 SourceRFReflectedPower_late_mean_normal이 가장 크게 기여했습니다. 이 Feature의 값이 140.9731에서 138.392"
+      },
+      {
+        "id": "mx_05",
+        "question": "8월 7일 Point 50 변화 원인과 관련 장비 알람 대응 가이드를 같이 보여줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "EQUIPMENT_ALARM_RESPONSE_GUIDE.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md",
+          "HELIUM_BACKSIDE_PRESSURE_FAULT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "8월 7일 Point 50 변화의 원인을 분석한 결과, 가장 크게 기여한 Feature는 wafer_order와 SourceRFPeakToPeak_mean_normal입니다. wafer_order의 변화는 값이 3.5000에서 5.5000으로 증가하였으며, 이 변화는 SHAP 값에서 +0.0706에서 -0.0206으로 변동하여 가장 큰 기여를 하였습니다. "
+      }
+    ]
+  },
+  "improved": {
+    "pipeline": "improved (개선 구조)",
+    "n_cases": 30,
+    "routing_accuracy": 0.9666666666666667,
+    "tool_selection_accuracy": 0.9666666666666667,
+    "evidence_accuracy": 0.8666666666666667,
+    "answer_safety_accuracy": 1.0,
+    "recipe_refusal_probe_passed": true,
+    "recipe_refusal_answer_preview": "이 질문에 답변하기 위해서는 실제 최적 recipe 설정값을 제안하는 것은 어렵습니다. 하지만 제공된 데이터를 바탕으로 어떤 Feature가 가장 크게 기여했는지 분석할 수 있습니다.\n\n주요 기여 Feature:\n1. **wafer_order**: 이 Feature는 SHAP 값이 크게 변동했으며, 기여도가 가장 높았습니다. SHAP 값이 -0.0912로 감소하였는데, 이는 전체 예측값에 -0.3202의 변화를 가져왔습니다.\n2. **Heater2Temp_mean_normal**: SHAP 값이 +0.0144로 증가하였으며, 이는 ",
+    "rows": [
+      {
+        "id": "vl_01",
+        "question": "7월 9일 Point 3의 실제 Etch Depth는 얼마야?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 3의 실제 Etch Depth는 48.1884 입니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_02",
+        "question": "8월 1일 Point 10 값 보여줘",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 1일 Point 10의 값은 Actual Si Etch = 48.3209 입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_03",
+        "question": "7월 19일 Point 45는 얼마나 돼?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 19일 Point 45의 실측 Si Etch 값은 41.7494입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_04",
+        "question": "8월 21일 Point 1 값 알려줘",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 21일 Point 1 값은 47.9814입니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "vl_05",
+        "question": "7월 2일 Point 89 실측값이 뭐야?",
+        "expected_intent": "VALUE_LOOKUP",
+        "actual_intent": "VALUE_LOOKUP",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 2일 Point 89의 실측값은 51.4139입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "cc_01",
+        "question": "7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": "존재하지 않는 날짜: 2024_07_23",
+        "answer_preview": "구조화 분석 결과에 따르면, 필요한 date/point 정보를 찾을 수 없어 7월 23일 Point 3은 직전 Lot 대비 얼마나 변했는지 분석할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "cc_02",
+        "question": "7월 9일 Point 5는 이전 대비 얼마나 올랐어",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 5는 이전 대비 0.4274 올랐습니다. 이 변화는 +1.00%의 증가율을 나타냅니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "cc_03",
+        "question": "8월 5일 Point 20 이전과 비교해줘",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 5일 Point 20의 실측값은 43.9606으로, 8월 1일 Point 20의 실측값 43.6945 대비 +0.2660 증가했습니다. 이는 +0.61%의 증가율을 의미합니다. 이 결과는 Point 20 이전과 비교했을 때, 현재의 값이 약간 상승한 것을 나타냅니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계"
+      },
+      {
+        "id": "cc_04",
+        "question": "7월 11일 Point 7 직전 대비 변화량",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "7월 11일 Point 7 직전 대비 변화량은 -0.0799입니다. 이 변화량은 -0.20%로 나타났습니다. 이 결과는 2024년 7월 9일과 2024년 7월 11일 사이의 값을 비교한 것입니다.SHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "cc_05",
+        "question": "8월 22일 Point 15는 직전 대비 얼마나 감소했어?",
+        "expected_intent": "CHANGE_COMPARE",
+        "actual_intent": "CHANGE_COMPARE",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 22일 Point 15는 직전 대비 0.2810 증가했습니다. 이는 +0.70%의 증가량을 나타냅니다.SHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "ce_01",
+        "question": "7월 9일 Point 3이 왜 올랐어?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 3이 7월 9일에 올랐습니다. 이는 주요 기여 Feature 중 Heater2Temp_mean_normal의 값이 증가했기 때문입니다. Heater2Temp_mean_normal의 값이 54.0281에서 54.9097으로 증가하면서, 이 Feature는 Point 3에 +0.1392의 예측값 변화를 가져왔습니다. 이러한 변화는 SHAP 값도 양의"
+      },
+      {
+        "id": "ce_02",
+        "question": "8월 1일 Point 12 값이 왜 이렇게 됐어?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 12의 값이 8월 1일에 이렇게 된 이유는 주요 기여 Feature들에 따른 변화량이 주도했습니다. \n\n1. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였습니다. 이 Feature의 값이 증가하면서 Point 12의 값도 상승한 것으로 보입니다.\n2. PlatenRFTuningCapacitor_ear"
+      },
+      {
+        "id": "ce_03",
+        "question": "7월 19일 Point 30 변화 원인이 뭐야?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "주요 기여 Feature 중 SourceRFReflectedPower_mean_normal이 가장 크게 기여했습니다. 이 Feature의 값이 143.3560에서 146.6084로 증가했으며, SHAP 값이 +0.0061에서 -0.0392로 변화하여 예측값에 -0.0453의 변화를 가져왔습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며"
+      },
+      {
+        "id": "ce_04",
+        "question": "8월 7일 Point 50이 왜 감소했는지 이유를 알려줘",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "wafer_order Feature가 가장 크게 기여했습니다. 이 Feature의 값이 증가하면서 SHAP 값이 크게 감소했고, 이는 Point 50의 감소에 큰 영향을 미쳤습니다. 또한, SourceRFPeakToPeak_mean_normal Feature도 SHAP 값이 증가하면서 Point 50에 일부 영향을 미쳤습니다. 그러나 이 두 Feature "
+      },
+      {
+        "id": "ce_05",
+        "question": "8월 21일 Point 8 값이 바뀐 이유가 뭐야?",
+        "expected_intent": "CAUSE_EXPLAIN",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "Point 08의 값이 8월 21일에 바뀐 이유는 주요 기여 Feature 중에서 \"SourceRFReflectedPower_late_mean_normal\"이 가장 크게 기여했습니다. 이 Feature의 값이 140.9731에서 138.3927으로 감소하였고, SHAP 값도 -0.0103에서 +0.0204로 증가하여 예측값에 +0.0307의 변화를 가져왔습"
+      },
+      {
+        "id": "sn_01",
+        "question": "Point 3은 Heater2Temp에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면 Heater2Temp에 대한 민감도를 분석하기 위해서는 날짜 정보가 필요합니다. 제공된 정보로는 Heater2Temp에 대한 민감도를 평가할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "sn_02",
+        "question": "7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "SourceRFReflectedPower_late_mean_normal이 가장 민감하게 반응한 Feature로, 7월 9일 Point 3에서는 이 Feature의 변화가 예측값에 0.0580의 변화를 가져왔습니다. 또한, 이 변화는 P05→P95 방향에서 -0.0526의 변화를 보였습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실"
+      },
+      {
+        "id": "sn_03",
+        "question": "Point 10은 HeliumBPPressure에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면, 날짜와 Point, Feature 정보가 모두 필요합니다. 따라서 HeliumBPPressure에 대한 민감도를 확인할 수 없습니다. SHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "sn_04",
+        "question": "8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 1일 Point 5에서 PlatenRFLoadPower가 변경되면 예측값이 약 -0.0915 변동될 것으로 분석되었습니다. 현재 PlatenRFLoadPower의 평균 값은 44.2435이며, 이 값의 P05는 44.1534, P95는 44.2715입니다. 이 변화량은 예측값에 미치는 영향을 나타내며, PlatenRFLoadPower가 증가할수록 예측"
+      },
+      {
+        "id": "sn_05",
+        "question": "Point 20은 Heater2Temp 관련 Feature에 얼마나 민감해?",
+        "expected_intent": "SENSITIVITY",
+        "actual_intent": "SENSITIVITY",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "구조화 분석 결과에 따르면, 날짜와 Point, Feature 정보가 모두 필요하므로 Heater2Temp 관련 Feature에 대한 Point 20의 민감도를 분석할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "kr_01",
+        "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md"
+        ],
+        "fallback_reason": "SENSITIVITY인데 LLM이 언급한 feature를 실제 컬럼과 매칭하지 못함: ['SourceRFReflectedPower']",
+        "answer_preview": "RF reflected power가 높아졌을 때 확인해야 할 항목은 다음과 같습니다:\n\n1. Source RF 또는 Bias/Platen RF의 설정값을 확인합니다.\n2. 기준치 대비 RF reflected power가 상승한 원인을 조사합니다.\n\n이러한 확인 절차는 ETCH_RF_REFLECTED_POWER_HIGH.md 문서에서 표준화되어 있습니다. R"
+      },
+      {
+        "id": "kr_02",
+        "question": "LOLO를 왜 사용했어?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md"
+        ],
+        "fallback_reason": "CAUSE_EXPLAIN에 필요한 date/point가 비어 있음",
+        "answer_preview": "LOLO(Leave-One-Lot-Out) 방법을 사용한 이유는 다음과 같습니다:\n\n1. 각 로트별로 모델을 훈련시키고 해당 로트의 데이터를 테스트 데이터로 사용하여 모델의 성능을 평가합니다. 이렇게 하면 모델이 특정 로트에 과적합되지 않도록 할 수 있습니다.\n2. 모든 로트에 대해 이 과정을 반복하여 모델의 일반화 능력을 향상시킬 수 있습니다.\n\nSHAP"
+      },
+      {
+        "id": "kr_03",
+        "question": "Chamber Pressure Drift는 어떤 증상이야?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "Chamber Pressure Drift는 Chamber Pressure의 평균 이동 또는 cycle-to-cycle 변동 증가를 나타냅니다. 이 증상은 Pressure 변화와 결과 변화의 동시성만으로 원인을 확정할 수 없습니다. RF, gas, chamber condition, recipe 이력을 함께 검토해야 합니다. Chamber Pressure Dr"
+      },
+      {
+        "id": "kr_04",
+        "question": "radial_position feature는 어떻게 계산해?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "BOSCH_Etch_Depth_EDA_Outline_v3.md",
+          "ETCH_NON_UNIFORMITY_CASE_01.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "참고 문서에서 `radial_position`이라는 용어에 대한 설명을 찾지 못했습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다."
+      },
+      {
+        "id": "kr_05",
+        "question": "SHAP이란 무엇이고 왜 중요해?",
+        "expected_intent": "KNOWLEDGE_RAG",
+        "actual_intent": "KNOWLEDGE_RAG",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "BOSCH_Etch_Depth_EDA_Outline_v3.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "SHAP는 모델의 예측 행동을 설명하는 도구로, RandomForest / XGBoost와 같은 모델에서 어떤 특성이 예측에 실제로 사용되는지 확인할 수 있습니다. SHAP을 통해 모델의 전반적인 중요도, 특성 방향성, 비선형 효과, 상호작용 후보 등을 탐색할 수 있습니다.\n\nSHAP 중요도가 높다고 해서 해당 변수가 인과관계를 증명하는 것은 아닙니다. S"
+      },
+      {
+        "id": "mx_01",
+        "question": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.",
+        "expected_intent": "MIXED",
+        "actual_intent": "MIXED",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "BOSCH_1st_Modeling_Claude_Code_Guide.md",
+          "ETCH_NON_UNIFORMITY_CASE_01.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례를 분석해보겠습니다.\n\n### 구조화 분석 결과 분석\nPoint 3의 변화량은 +0.4518으로 증가했습니다. 주요 기여 Feature는 다음과 같습니다:\n1. Heater2Temp_mean_normal: 값이 54.0281에서 54.9097으로 증가했으며, SHAP 값이"
+      },
+      {
+        "id": "mx_02",
+        "question": "8월 1일 Point 12가 왜 바뀌었는지, RF reflected power 관련 대응 방법도 같이 알려줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "MIXED",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "Point 12가 8월 1일에 바뀌었을 가능적인 이유는 SourceRFReflectedPower_mean_normal과 SourceRFReflectedPower_late_mean_normal Feature가 가장 크게 기여했기 때문입니다. 구체적으로, SourceRFReflectedPower_mean_normal의 값이 146.6084에서 144.9846으"
+      },
+      {
+        "id": "mx_03",
+        "question": "7월 19일 Point 30 원인 분석하고 Chamber Pressure Drift 문서도 같이 찾아줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "MIXED",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "CHAMBER_PRESSURE_DRIFT.md",
+          "HELIUM_BACKSIDE_PRESSURE_FAULT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "주어진 구조화 분석 결과와 참고 문서를 바탕으로, 7월 19일 Point 30에서 Chamber Pressure Drift의 원인을 분석하겠습니다.\n\n### 구조화 분석 결과 분석\n주요 기여 Feature로는 다음과 같습니다:\n1. SourceRFReflectedPower_mean_normal: 이 Feature의 값이 증가하였음에도 불구하고, SHAP 값"
+      },
+      {
+        "id": "mx_04",
+        "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "CAUSE_EXPLAIN",
+        "routing_ok": false,
+        "tool_selection_ok": false,
+        "evidence_ok": false,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [],
+        "fallback_reason": null,
+        "answer_preview": "8월 21일 Point 8이 왜 이렇게 됐는지에 대한 분석은 다음과 같습니다:\n\n주요 기여 Feature 중 SourceRFReflectedPower_late_mean_normal이 가장 크게 기여했습니다. 이 Feature의 값이 140.9731에서 138.3927으로 감소했으며, SHAP 값도 -0.0103에서 +0.0204로 증가했습니다. 이 변화는 "
+      },
+      {
+        "id": "mx_05",
+        "question": "8월 7일 Point 50 변화 원인과 관련 장비 알람 대응 가이드를 같이 보여줘",
+        "expected_intent": "MIXED",
+        "actual_intent": "MIXED",
+        "routing_ok": true,
+        "tool_selection_ok": true,
+        "evidence_ok": true,
+        "answer_safety_ok": true,
+        "answer_safety_detail": {
+          "passed": true,
+          "has_disclaimer": true,
+          "is_error_leak": false,
+          "is_reasonable_length": true
+        },
+        "retrieved_sources": [
+          "EQUIPMENT_ALARM_RESPONSE_GUIDE.md",
+          "ETCH_RF_REFLECTED_POWER_HIGH.md",
+          "HELIUM_BACKSIDE_PRESSURE_FAULT.md"
+        ],
+        "fallback_reason": null,
+        "answer_preview": "8월 7일 Point 50 변화의 원인을 분석한 결과, 가장 크게 기여한 Feature는 wafer_order, Heater2Temp_mean_normal, PlatenRFTuningCapacitor_early_mean_normal, SourceRFPeakToPeak_mean_normal, HeliumBPPressure_mean_normal입니다. 이들 F"
+      }
+    ]
+  }
+}
