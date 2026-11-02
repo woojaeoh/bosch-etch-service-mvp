@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+from agent.tracing import AnalysisCallTrace, RetrievalTrace
 from services.analyst.intent_router import Intent
 
 
@@ -27,10 +28,21 @@ class ParsedQuery(BaseModel):
 class AgentResponse(BaseModel):
     """run_agent_query()의 공개 반환 타입. Streamlit과 Evaluation이 동일하게 사용한다.
 
-    V3 Phase 1 범위: Structured Router -> Validation -> Rule Fallback -> dispatch까지의
-    결과를 하나의 구조로 감싼다. Trace(request_id, 단계별 latency 등)는 Phase 2에서 확장한다.
+    V3 Phase 2 범위: 한 요청이 거친 전체 경로(Routing -> Validation -> Fallback ->
+    구조화 분석/RAG -> Answer Generation)를 request_id로 묶어 추적 가능하게 만든다.
+    "어디서 실패했는지"를 사람이 answer 문자열을 읽지 않고도 구조화된 필드만 보고
+    판단할 수 있어야 한다는 계획서 1절 원칙에 따른 것이다.
+
+    Phase 1의 analysis_result(dict)/sources(list)는 UI가 그대로 쓰므로 유지하고,
+    analysis_calls/retrieval/measurements/timings/request_id를 추가했다.
+
+    analysis_calls는 dispatch() 기반 구조화 분석 경로의 사후 추론 기록이며, 실제
+    LangChain Tool Calling이 아니다 (agent/tracing.AnalysisCallTrace 설명 참고).
+    실제 LLM Tool Calling이 도입되면 그건 별도의 tool_calls 필드로 추가하고 이
+    필드와 섞지 않는다.
     """
 
+    request_id: str = Field(description="요청 1건을 식별하는 UUID. 로그/Trace를 같은 요청으로 묶는 키")
     question: str
     answer: str = ""
 
@@ -40,8 +52,27 @@ class AgentResponse(BaseModel):
     routing_source: str | None = None
     fallback_reason: str | None = None
 
+    analysis_calls: list[AnalysisCallTrace] = Field(
+        default_factory=list,
+        description="dispatch()가 호출한 구조화 분석 함수의 성공/실패 기록 (실제 Tool Calling 아님)",
+    )
+    retrieval: RetrievalTrace | None = Field(
+        default=None, description="RAG 검색을 시도했다면 그 결과(NOT_NEEDED면 None)"
+    )
+
     analysis_result: dict = Field(default_factory=dict)
     sources: list[dict] = Field(default_factory=list)
+    measurements: dict = Field(
+        default_factory=dict, description="최종 답변 수치 검증(Numeric Consistency)에 쓸 구조화 실측값"
+    )
 
-    status: str = "success"
+    status: str = "SUCCESS"
     error_type: str | None = None
+
+    timings: dict = Field(
+        default_factory=dict,
+        description=(
+            "structured_path_ms(Structured Router 호출+Validation+Fallback+dispatch 전체)/"
+            "retrieval_ms/generation_ms/total_ms 등 단계별 소요 시간(ms)"
+        ),
+    )

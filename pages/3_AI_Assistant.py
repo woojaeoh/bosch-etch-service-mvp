@@ -62,6 +62,9 @@ if response.intent in (Intent.KNOWLEDGE_RAG.value, Intent.MIXED.value) and rag_c
         st.caption(f"- {source}")
 
 with st.expander("🔍 분석 상세 보기"):
+    st.markdown("**Request ID**")
+    st.code(response.request_id)
+
     st.markdown("**Intent**")
     st.code(response.intent)
 
@@ -73,9 +76,20 @@ with st.expander("🔍 분석 상세 보기"):
     st.markdown("**Parsed Entities**")
     st.json(response.entities)
 
-    if response.status == "error":
+    if response.analysis_calls:
+        st.markdown("**Analysis Calls** (dispatch() 기반 구조화 분석 - 실제 LLM Tool Calling 아님)")
+        st.json([ac.model_dump() for ac in response.analysis_calls])
+
+    if response.retrieval is not None:
+        st.markdown("**Retrieval**")
+        st.json(response.retrieval.model_dump(exclude={"sources"}))
+
+    st.markdown("**Timings (ms)**")
+    st.json(response.timings)
+
+    if response.status != "SUCCESS":
         st.markdown("**Error**")
-        st.warning(f"{response.error_type}: {response.answer}")
+        st.warning(f"status={response.status} error_type={response.error_type}: {response.answer}")
 
     if analysis_data:
         if "actual_comparison" in analysis_data:
