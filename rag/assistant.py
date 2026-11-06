@@ -2,12 +2,18 @@ from __future__ import annotations
 
 import requests
 
+from agent.llm import DEFAULT_MODEL, DEFAULT_OLLAMA_BASE_URL
 from services.analyst.dispatcher import AnalysisResult
 from services.analyst.intent_router import Intent
 from services.analyst.result_formatter import DISCLAIMER, format_analysis_result
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-DEFAULT_MODEL = "qwen2.5:7b"
+# Phase 6: Structured Router(agent.llm.get_llm, LangChain ChatOllama)와 Answer
+# Generation(이 모듈, requests 직접 호출)이 서로 다른 base_url/model 상수를 따로
+# 들고 있어 한쪽만 끊겼을 때 혼합 동작이 났던 문제(Phase 4 OLLAMA_UNAVAILABLE에서
+# 확인)를 최소한으로 정리한다. agent.llm의 상수를 그대로 가져와 같은 곳에서
+# base_url/model을 결정하게 하되, 두 접점을 하나로 통합하는 더 큰 리팩터는
+# 이번 Phase 범위 밖이다(지시사항: 전체 LLM 구조를 새로 만들지 않음).
+OLLAMA_URL = f"{DEFAULT_OLLAMA_BASE_URL}/api/generate"
 REQUEST_TIMEOUT_SEC = 60
 
 _SYSTEM_INSTRUCTION = """당신은 BOSCH 반도체 식각(Etch) 공정 분석 어시스턴트입니다.
@@ -81,7 +87,7 @@ def call_ollama(prompt: str, model: str = DEFAULT_MODEL, timeout: int = REQUEST_
         return response.json().get("response", "").strip()
     except requests.exceptions.ConnectionError:
         return (
-            "[Ollama 연결 실패] 로컬 Ollama 서버(http://localhost:11434)에 연결할 수 없습니다. "
+            f"[Ollama 연결 실패] 로컬 Ollama 서버({OLLAMA_URL})에 연결할 수 없습니다. "
             "`ollama serve`가 실행 중인지 확인하세요."
         )
     except requests.exceptions.RequestException as exc:

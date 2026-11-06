@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import time
 import uuid
 
@@ -11,6 +12,15 @@ from agent.tracing import AnalysisCallTrace, RetrievalTrace
 from services.analyst.intent_router import Intent
 from rag.assistant import generate_response
 from rag.retrieval import retrieve
+
+logger = logging.getLogger(__name__)
+
+_SAFE_USER_FACING_ERROR_MESSAGE = (
+    "[내부 오류] 질문을 처리하는 중 예기치 않은 문제가 발생했습니다. 다시 시도해 주세요."
+)
+_SAFE_TIMEOUT_MESSAGE = (
+    "[분석 시간 초과] 분석이 제한 시간 내에 끝나지 않았습니다. 잠시 후 다시 시도해 주세요."
+)
 
 # rag/assistant.call_ollama()가 연결 실패/호출 오류를 예외 대신 이 두 접두사 문자열로
 # 변환해 돌려준다(기존 함수 수정 금지 범위이므로 그대로 둠). Phase 1까지는
@@ -48,12 +58,46 @@ _INTENT_ANALYSIS_FUNCTION_NAME = {
 
 
 def run_agent_query(question: str) -> AgentResponse:
-    """실제 사용자 질문 처리의 공개 진입점.
+    """실제 사용자 질문 처리의 공개 진입점이자, 이 서비스의 공개 Runtime 경계다.
 
     Streamlit과 Evaluation이 모두 이 함수를 통해 동일한 경로
     (Structured Router -> Validation -> Rule Fallback -> dispatch -> RAG -> Ollama)를 거치도록
     통합한다 (V3 계획서 Phase 1). 분석 로직(services/analyst/*)과 Structured Router 자체
     (agent/router.py)는 수정하지 않고 그대로 호출만 감싼다.
+
+    Phase 6: 이 경계 안에서 발생하는 어떤 예외도 밖으로 그대로 새지 않도록 최소한의
+    구조화된 예외 처리를 추가한다 (Phase 4/5에서 TimeoutError/내부 예외가 그대로
+    전파되는 것을 FAIL로 확인한 것에 대한 수정). TimeoutError는 status="TIMEOUT",
+    error_type="ANALYSIS_TIMEOUT"으로, 그 외 예외는 status="ERROR"로 변환한다.
+    사용자에게 보이는 answer에는 고정된 안전 문구만 넣고, 실제 예외 타입/메시지는
+    logger.exception()으로 서버 로그에만 남긴다(Stack Trace/내부 경로/컬럼명이
+    브라우저 화면까지 노출되지 않도록 분리).
+    """
+    request_id = str(uuid.uuid4())
+    try:
+        return _run_agent_query_inner(question, request_id)
+    except TimeoutError:
+        logger.exception("run_agent_query timeout (request_id=%s)", request_id)
+        return AgentResponse(
+            request_id=request_id,
+            question=question,
+            answer=_SAFE_TIMEOUT_MESSAGE,
+            status="TIMEOUT",
+            error_type="ANALYSIS_TIMEOUT",
+        )
+    except Exception:  # noqa: BLE001 - 이 함수는 서비스의 공개 경계이므로 어떤 예외도 밖으로 새면 안 됨
+        logger.exception("run_agent_query unhandled exception (request_id=%s)", request_id)
+        return AgentResponse(
+            request_id=request_id,
+            question=question,
+            answer=_SAFE_USER_FACING_ERROR_MESSAGE,
+            status="ERROR",
+            error_type="INTERNAL_EXCEPTION",
+        )
+
+
+def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
+    """run_agent_query()의 실제 처리 로직. 예외 처리 경계는 run_agent_query()에만 둔다.
 
     Phase 2에서는 이 호출 과정 자체를 request_id로 묶어 추적 가능하게 만든다:
     - structured_path_ms: route_question_structured() 호출 전체(Structured Router LLM
@@ -64,7 +108,6 @@ def run_agent_query(question: str) -> AgentResponse:
     - retrieval_ms / generation_ms: RAG 검색, Ollama 응답 생성 각각의 소요 시간.
     - total_ms: 전체 소요 시간.
     """
-    request_id = str(uuid.uuid4())
     t_start = time.perf_counter()
 
     ctx = get_analysis_context()
