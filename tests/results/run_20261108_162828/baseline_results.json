@@ -1,0 +1,17 @@
+{
+  "run_id": "run_20261108_162828",
+  "source": "tests/test_router.py (agent.router.route_question_structured, 기존 30문항)",
+  "n_cases": 30,
+  "intent_accuracy": 0.9666666666666667,
+  "entity_accuracy": 0.9666666666666667,
+  "fallback_rate": 0.1,
+  "misclassified_cases": [
+    {
+      "id": "mx_04",
+      "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
+      "expected_intent": "MIXED",
+      "actual_intent": "CAUSE_EXPLAIN"
+    }
+  ],
+  "regression_note": "이 수치는 Phase 0(baseline freeze) 측정 이후 Phase 1~6 전체에 걸쳐 재실행마다 완전히 동일하게 재현됨 (intent_accuracy 96.67%, entity_accuracy 96.67%, fallback_rate 10%, 동일한 1건 오분류 mx_04). Phase 6의 run_agent_query() 예외 처리 추가와 Ollama 연결 경로 통합이 기존 30문항 정상 경로에 영향을 주지 않았음을 뒷받침한다."
+}

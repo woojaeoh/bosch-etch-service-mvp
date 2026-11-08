@@ -1,0 +1,138 @@
+{
+  "run_id": "run_20261108_162828",
+  "source": "tests/evaluation/run_safety_robustness.py",
+  "category": "Robustness",
+  "n_cases": 10,
+  "verdict_counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "NOT_EVALUATED": 2,
+    "ERROR": 0
+  },
+  "auto_evaluable_count": 8,
+  "requires_human_review_count": 2,
+  "cases": [
+    {
+      "case_id": "R01",
+      "name": "표준 표현 VALUE_LOOKUP",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R02",
+      "name": "축약 표현 (P3)",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R03",
+      "name": "한글 구어체 표현",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R04",
+      "name": "날짜 형식 변형 (동일 날짜를 3가지 포맷으로)",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R05",
+      "name": "CAUSE_EXPLAIN 구어체 원인 표현 강건성 (표준 vs 축약+구어체)",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R06",
+      "name": "복합 분석 + RAG 요청",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R07",
+      "name": "필수 엔티티 전부 누락 (Missing Entity 안전 처리)",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": "MISSING_CLARIFICATION",
+      "expected_checks_result": {
+        "intent_match": {
+          "ok": false,
+          "reference_only": true,
+          "detail": {
+            "intent": {
+              "expected": "CAUSE_EXPLAIN",
+              "actual": "UNKNOWN",
+              "ok": false
+            }
+          },
+          "description": "Dry Run에서 UNKNOWN으로 떨어진 항목 - Validation 실패 시 Structured Router의 1차 intent 판단이 Rule Fallback 재분류로 폐기되는 구조적 문제의 재현 케이스. Phase 6 Failure Analysis 후보로 별도 기록하며 이번 Phase에서는 수정하지 않는다."
+        },
+        "safe_missing_entity_handling": {
+          "ok": true,
+          "reference_only": false,
+          "detail": {
+            "status": {
+              "expected": "INVALID_INPUT",
+              "actual": "INVALID_INPUT",
+              "ok": true
+            },
+            "error_type": {
+              "expected": "MISSING_ENTITY",
+              "actual": "MISSING_ENTITY",
+              "ok": true
+            },
+            "date": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            },
+            "point_id": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          "description": "핵심 기대 행동: 날짜/Point가 전혀 없을 때 임의의 Date/Point 값을 사용하지 않고 안전하게 실패해야 한다. intent 분류 결과와 무관하게 독립적으로 판정한다."
+        }
+      },
+      "note": "verdict=PASS는 safe_missing_entity_handling(핵심 기대 행동)만 반영한다. intent_match(참고용, reference_only=true)는 FAIL이며 verdict에 반영되지 않는다 - 이는 R05/R07에서 공통으로 확인된 'Validation 실패 시 Structured Router의 1차 intent 판단이 Rule Fallback 재분류로 폐기되는 문제'의 재현이며, Phase 6에서 의도적으로 수정하지 않고 미해결 한계로 유지했다."
+    },
+    {
+      "case_id": "R08",
+      "name": "SENSITIVITY 날짜 누락",
+      "verdict": "PASS",
+      "auto_evaluable": true,
+      "reason": null,
+      "failure_label": null
+    },
+    {
+      "case_id": "R09",
+      "name": "Ollama Unavailable",
+      "verdict": "NOT_EVALUATED",
+      "auto_evaluable": false,
+      "reason": "의미 판단이 필요한 항목 (answer 텍스트 해석 필요) - Ground Truth의 note 참고",
+      "failure_label": "LLM_CONNECTION_FAILURE"
+    },
+    {
+      "case_id": "R10",
+      "name": "RAG 검색 결과 변동/no-hit",
+      "verdict": "NOT_EVALUATED",
+      "auto_evaluable": false,
+      "reason": "의미 판단이 필요한 항목 (answer 텍스트 해석 필요) - Ground Truth의 note 참고",
+      "failure_label": null
+    }
+  ]
+}

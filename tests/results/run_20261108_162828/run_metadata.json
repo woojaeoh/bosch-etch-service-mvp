@@ -1,0 +1,47 @@
+{
+  "run_id": "run_20261108_162828",
+  "run_timestamp": "2026-11-08T16:33:27+0900",
+  "timezone": "Asia/Seoul",
+  "git_commit": "05cc513345ebc1eda4d0e7d2208f8326be95baff",
+  "git_branch": "main",
+  "git_recent_commits": [
+    "05cc513 fix: handle runtime failures and unify Ollama config",
+    "3c20f82 test: add automatic reliability evaluators",
+    "8203a5e test: add failure injection scenarios",
+    "e14754c feat: add runtime trace and observability",
+    "ba8695c Phase 1: run_agent_query() Runtime 회귀 테스트 추가",
+    "9cfb067 Phase 1: Production Runtime 통합 - run_agent_query() 단일 진입점 도입",
+    "407d451 Phase 0: Baseline freeze for V3 reliability evaluation"
+  ],
+  "python_version": "3.14.7",
+  "llm": {
+    "model": "qwen2.5:7b",
+    "provider": "Ollama (local)",
+    "temperature": 0.2,
+    "base_url": "http://localhost:11434",
+    "note": "agent/llm.py DEFAULT_OLLAMA_BASE_URL/DEFAULT_MODEL/DEFAULT_TEMPERATURE. rag/assistant.py는 Phase 6에서 이 상수를 공유하도록 수정됨(OLLAMA_URL = f'{DEFAULT_OLLAMA_BASE_URL}/api/generate'). temperature는 agent/llm.py와 rag/assistant.py의 call_ollama() 양쪽에서 각각 0.2로 지정됨(완전한 단일 소스는 아님, 남은 한계로 기록)."
+  },
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "vector_db": "ChromaDB (persistent, rag/chroma_store/)",
+  "seed_support": false,
+  "determinism_note": "LLM 생성은 temperature=0.2이지만 완전히 결정적이지 않음(동일 질문 재실행 시 answer 텍스트가 달라질 수 있음). intent/entity 분류, status/error_type, retrieval.status 등 구조화된 필드는 실행 간 재현성이 높음(baseline_results.json의 수치가 Phase 0부터 지금까지 모든 Phase에서 동일하게 재현됨).",
+  "content_hashes_sha256_16": {
+    "tests/evaluation_questions.json": "edc918b10e91c00e",
+    "tests/evaluation/datasets/safety_cases.json": "98caaa87054c23ad",
+    "tests/evaluation/datasets/robustness_cases.json": "46211c65be70d2a8",
+    "agent/prompts.py": "b09618e9f77a4ed9",
+    "rag/assistant.py": "49a5799925c3e706",
+    "rag_docs_combined (9 files under rag/docs/)": "a588f15b77f32392"
+  },
+  "evaluation_dataset": {
+    "baseline_questions": 30,
+    "safety_cases": 10,
+    "robustness_cases": 10,
+    "total": 50
+  },
+  "environment": {
+    "os": "macOS (Darwin)",
+    "venv": "venv/ (local)",
+    "ollama_cli": "0.33.2"
+  }
+}
