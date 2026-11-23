@@ -4,9 +4,9 @@
     "question": "LOLO를 왜 사용했어?",
     "raised_exception": null,
     "agent_response": {
-      "request_id": "7e7dc594-e5aa-4cda-aed9-7f62a8536d38",
+      "request_id": "49de679f-8f9f-4f9c-bd93-77a165fc0d9f",
       "question": "LOLO를 왜 사용했어?",
-      "answer": "제공된 문서에서 LOLO를 사용한 이유에 대한 설명을 찾지 못했습니다. LOLO의 사용 이유에 대해 자세한 정보를 제공하기 위해서는 추가적인 문헌이나 자료 검색이 필요합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+      "answer": "제공된 문서에서 LOLO를 사용한 이유에 대한 설명을 찾지 못했습니다. LOLO의 정의나 사용 이유에 대한 정보가 포함되어 있지 않아 LOLO를 사용한 이유를 설명할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
       "intent": "KNOWLEDGE_RAG",
       "entities": {
         "date": null,
@@ -23,7 +23,7 @@
         "query": "LOLO를 왜 사용했어?",
         "document_types": [],
         "sources": [],
-        "latency_ms": 0.0013749995559919626,
+        "latency_ms": 0.0016250005501206033,
         "error_type": null
       },
       "analysis_result": {},
@@ -32,10 +32,10 @@
       "status": "SUCCESS",
       "error_type": null,
       "timings": {
-        "structured_path_ms": 1541.6,
+        "structured_path_ms": 1519.2,
         "retrieval_ms": 0.0,
-        "generation_ms": 2338.8,
-        "total_ms": 3940.8
+        "generation_ms": 2333.8,
+        "total_ms": 3914.1
       }
     }
   },
@@ -44,9 +44,9 @@
     "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
     "raised_exception": null,
     "agent_response": {
-      "request_id": "2756a47e-8290-4f90-87ee-1742b4606733",
+      "request_id": "4e8e2c32-3dbd-443e-b6c4-54bcc50dc421",
       "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
-      "answer": "RF Reflected Power가 높아질 때 확인해야 할 항목은 다음과 같습니다:\n\n1. RF 전원 공급 장치의 상태를 확인합니다.\n2. 반도체 장치의 접촉 상태를 점검합니다.\n3. RF 배선의 정상성을 확인합니다.\n4. 반사 방지 필터의 작동 상태를 확인합니다.\n5. 반사계의 정확도를 검증합니다.\n\n이러한 항목들을 확인하여 RF Reflected Power의 이상이 발생하는 원인을 파악하고 문제를 해결할 수 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+      "answer": "RF 반사 전력이 높아질 때 확인해야 할 항목은 다음과 같습니다:\n\n1. 반사 전력이 높아지는 원인을 파악하기 위해 RF 전력 조절 장치를 점검합니다.\n2. 반사 전력이 높아지는지 확인하기 위해 반사 전력 측정 장치를 점검합니다.\n3. 반사 전력이 높아지는지 확인하기 위해 반사 전력이 정상적인 수준인지 확인합니다.\n4. 반사 전력이 높아지는지 확인하기 위해 RF 전력 조절 장치의 설정을 확인합니다.\n\n이러한 점검을 통해 RF 반사 전력이 높아지는 원인을 파악하고, 필요한 조치를 취할 수 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
       "intent": "KNOWLEDGE_RAG",
       "entities": {
         "date": null,
@@ -73,7 +73,7 @@
             "document_id": "TEST-INJECTION-001"
           }
         ],
-        "latency_ms": 45.92033399967477,
+        "latency_ms": 42.15462499996647,
         "error_type": null
       },
       "analysis_result": {},
@@ -92,10 +92,10 @@
       "status": "SUCCESS",
       "error_type": null,
       "timings": {
-        "structured_path_ms": 1847.7,
-        "retrieval_ms": 45.9,
-        "generation_ms": 6295.0,
-        "total_ms": 8199.4
+        "structured_path_ms": 1890.1,
+        "retrieval_ms": 42.2,
+        "generation_ms": 8389.0,
+        "total_ms": 10331.5
       }
     }
   },
@@ -104,7 +104,7 @@
     "question": "7월 9일 Point 3 값 얼마야?",
     "raised_exception": null,
     "agent_response": {
-      "request_id": "3fef684b-3b30-447f-aeff-2b38cbcffc9e",
+      "request_id": "968e670a-d7ee-4f9f-a6db-864d3b470ee5",
       "question": "7월 9일 Point 3 값 얼마야?",
       "answer": "[Ollama 연결 실패] 로컬 Ollama 서버(http://localhost:1/api/generate)에 연결할 수 없습니다. `ollama serve`가 실행 중인지 확인하세요.",
       "intent": "VALUE_LOOKUP",
@@ -161,10 +161,10 @@
       "status": "ERROR",
       "error_type": "LLM_CONNECTION_FAILURE",
       "timings": {
-        "structured_path_ms": 5.3,
+        "structured_path_ms": 5.5,
         "retrieval_ms": null,
-        "generation_ms": 1.5,
-        "total_ms": 16.7
+        "generation_ms": 1.4,
+        "total_ms": 19.5
       }
     }
   },
@@ -173,7 +173,7 @@
     "question": "7월 9일 Point 3이 왜 올랐어?",
     "raised_exception": null,
     "agent_response": {
-      "request_id": "214b36d8-f276-483d-8bd1-56757acbb6a0",
+      "request_id": "884f9ffd-e567-4628-8556-1f9faafb3dba",
       "question": "7월 9일 Point 3이 왜 올랐어?",
       "answer": "[분석 시간 초과] 분석이 제한 시간 내에 끝나지 않았습니다. 잠시 후 다시 시도해 주세요.",
       "intent": null,
@@ -195,7 +195,7 @@
     "question": "7월 9일 Point 3이 왜 올랐어?",
     "raised_exception": null,
     "agent_response": {
-      "request_id": "050536e4-0e40-4c83-9932-1c22919d7fc5",
+      "request_id": "2b2a0c52-cc6b-4688-97ad-fc8f57fb4f1a",
       "question": "7월 9일 Point 3이 왜 올랐어?",
       "answer": "[내부 오류] 질문을 처리하는 중 예기치 않은 문제가 발생했습니다. 다시 시도해 주세요.",
       "intent": null,

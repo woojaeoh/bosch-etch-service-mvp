@@ -1,0 +1,80 @@
+"""V4 Phase 1 Tool Policy 단위 테스트.
+
+agent.tool_policy.ALLOWED_TOOLS_BY_INTENT가 agent/tools.py의 실제 Tool
+객체(dead code가 아니라 정의된 그 함수들)를 가리키고, 정책에서 의도적으로
+제외한 Tool(get_feature_contributions)과 아직 추가하지 않은 Intent(MES
+관련)가 실제로 비어있거나 빠져있는지 확인한다. 실제 bind_tools()/LLM
+Tool Calling 연결은 이번 Phase에서 하지 않으므로 여기서도 검증하지 않는다.
+
+실행:
+    source venv/bin/activate
+    pytest tests/test_tool_policy.py -s
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from agent.tool_policy import ALLOWED_TOOLS_BY_INTENT, get_allowed_tools  # noqa: E402
+from agent.tools import ALL_TOOLS, get_feature_contributions  # noqa: E402
+from services.analyst.intent_router import Intent  # noqa: E402
+
+
+def test_every_allowed_tool_is_a_known_tool():
+    known_names = {t.name for t in ALL_TOOLS}
+    for intent, tools in ALLOWED_TOOLS_BY_INTENT.items():
+        for t in tools:
+            assert t.name in known_names, f"{intent}에 알 수 없는 Tool {t.name}"
+
+
+def test_value_lookup_allows_only_get_wafer_measurement():
+    tools = get_allowed_tools(Intent.VALUE_LOOKUP)
+    assert [t.name for t in tools] == ["get_wafer_measurement"]
+
+
+def test_change_compare_allows_only_compare_etch_depth():
+    tools = get_allowed_tools(Intent.CHANGE_COMPARE)
+    assert [t.name for t in tools] == ["compare_etch_depth"]
+
+
+def test_cause_explain_allows_only_analyze_etch_change():
+    tools = get_allowed_tools(Intent.CAUSE_EXPLAIN)
+    assert [t.name for t in tools] == ["analyze_etch_change"]
+
+
+def test_sensitivity_allows_only_run_feature_sensitivity():
+    tools = get_allowed_tools(Intent.SENSITIVITY)
+    assert [t.name for t in tools] == ["run_feature_sensitivity"]
+
+
+def test_knowledge_rag_allows_both_search_tools():
+    names = {t.name for t in get_allowed_tools(Intent.KNOWLEDGE_RAG)}
+    assert names == {"search_technical_documents", "search_troubleshooting_cases"}
+
+
+def test_mixed_allows_cause_explain_and_both_search_tools():
+    names = {t.name for t in get_allowed_tools(Intent.MIXED)}
+    assert names == {
+        "analyze_etch_change",
+        "search_technical_documents",
+        "search_troubleshooting_cases",
+    }
+
+
+def test_unknown_intent_allows_no_tools():
+    assert get_allowed_tools(Intent.UNKNOWN) == []
+
+
+def test_get_feature_contributions_excluded_from_every_intent():
+    """analyze_etch_change와 기능이 겹쳐 일반 Intent에서는 노출하지 않기로 한 결정."""
+    for intent in Intent:
+        names = {t.name for t in get_allowed_tools(intent)}
+        assert get_feature_contributions.name not in names
+
+
+def test_undefined_intent_like_value_defaults_to_empty():
+    """dict에 없는 키를 넣어도 예외 없이 빈 목록을 반환해야 한다(MES Intent 추가 전 안전장치)."""
+    assert get_allowed_tools("MES_NOT_DEFINED_YET") == []
