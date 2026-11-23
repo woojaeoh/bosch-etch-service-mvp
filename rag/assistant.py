@@ -113,10 +113,19 @@ def generate_response(
     analysis_result: AnalysisResult,
     rag_chunks: list[dict] | None = None,
     model: str = DEFAULT_MODEL,
+    structured_text_override: str | None = None,
 ) -> str:
     """AnalysisResult(+필요 시 RAG 컨텍스트)를 Ollama에 전달해 최종 자연어 답변을 만든다.
 
-    숫자는 analysis_result에서만 가져오고 LLM은 이를 자연어로 설명하는 역할만 한다.
+    숫자는 analysis_result(또는 structured_text_override)에서만 가져오고 LLM은 이를
+    자연어로 설명하는 역할만 한다.
+
+    structured_text_override: V4 Phase 2(Actual Tool Calling) 경로에서 agent.tool_calling이
+    만든 텍스트를 그대로 쓰기 위한 선택적 인자. agent/tools.py의 Tool들은 JSON 직렬화를 위해
+    DataFrame을 list[dict]로 이미 변환해 반환하므로, format_analysis_result()가 기대하는
+    DataFrame 구조(.empty/.iterrows())와 맞지 않는다. 이 값이 주어지면 이쪽을 그대로 쓰고
+    format_analysis_result() 호출은 건너뛴다 - 기존 dispatch() 경로(이 인자를 넘기지 않는
+    모든 호출)의 동작은 전혀 바뀌지 않는다.
     """
     if analysis_result.intent == Intent.UNKNOWN and not rag_chunks:
         return (
@@ -124,10 +133,13 @@ def generate_response(
             "예: '7월 23일 Point 3 Etch Depth 얼마야?' 처럼 구체적으로 질문해 주세요."
         )
 
-    structured_text = (
-        "" if analysis_result.intent == Intent.KNOWLEDGE_RAG
-        else format_analysis_result(analysis_result)
-    )
+    if structured_text_override is not None:
+        structured_text = structured_text_override
+    else:
+        structured_text = (
+            "" if analysis_result.intent == Intent.KNOWLEDGE_RAG
+            else format_analysis_result(analysis_result)
+        )
 
     rag_chunks = rag_chunks or []
     prompt = _build_prompt(question, structured_text, rag_chunks)

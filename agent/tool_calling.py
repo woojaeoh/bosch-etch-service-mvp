@@ -1,0 +1,344 @@
+from __future__ import annotations
+
+import logging
+import time
+
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+
+from agent.tool_policy import get_allowed_tools
+from agent.tracing import ToolCallTrace
+from services.analyst.dispatcher import AnalysisResult
+from services.analyst.entity_parser import ParsedEntities
+from services.analyst.intent_router import Intent
+
+logger = logging.getLogger(__name__)
+
+# Tool 함수 이름 -> AnalysisResult.data에 결과를 담을 때 쓸 key. 이 매핑은 services/analyst
+# 함수들이 이미 반환하는 dict 구조(_handle_value_lookup 등 dispatcher.py의 기존 구조)와
+# 동일하게 맞춰, agent/services/analyst/result_formatter.format_analysis_result()와
+# agent/runtime._extract_measurements()를 전혀 수정하지 않고 그대로 재사용하기 위함이다.
+_RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
+
+_TOOL_CALLING_PROMPT = """당신은 BOSCH 반도체 식각(Etch) 공정 분석 어시스턴트의 Tool 선택기입니다.
+사용자 질문에 답하기 위해 아래 제공된 Tool 중 필요한 것만 호출하세요.
+- Tool에 없는 기능은 추측하지 말고, 제공된 Tool로만 답을 구성하세요.
+- 질문에 날짜/Point/Lot/Wafer가 명시돼 있으면 그 값을 그대로 Tool 인자로 넘기세요.
+- date는 'YYYY_MM_DD' 형식, point_id는 'Point 03' 형식으로 넘기세요.
+
+참고(질문 분류기가 이미 추출한 entity, 비어있으면 null):
+date={date}, point_id={point_id}, lot_number={lot_number}, wafer_number={wafer_number}, features={features}
+
+질문: {question}
+"""
+
+
+def _entities_prompt_values(entities: ParsedEntities) -> dict:
+    return {
+        "date": entities.date,
+        "point_id": entities.point_id,
+        "lot_number": entities.lot_number,
+        "wafer_number": entities.wafer_number,
+        "features": entities.features,
+    }
+
+
+def _tool_result_to_analysis_data(tool_name: str, tool_result: dict) -> dict:
+    """Tool 실행 결과(JSON-like dict)를 기존 AnalysisResult.data 구조로 감싼다.
+
+    agent/tools.py의 각 Tool은 services/analyst/dispatcher.py의 _handle_*()가 만드는
+    것과 동일한 원본 함수를 호출하므로, 반환값을 어떤 key로 감싸야 하는지는
+    dispatcher.py를 그대로 참고한 고정 매핑이다. 분석 계산 자체는 다시 하지 않는다.
+
+    주의: agent/tools.py의 Tool들은 LangChain tool_result 직렬화를 위해 DataFrame을
+    이미 list[dict]로 변환해 반환한다(_df_to_records). services/analyst/result_formatter의
+    기존 포매터(format_cause_explain 등)는 DataFrame(.empty/.iterrows())을 기대하므로
+    그 포매터는 그대로 두고, Tool Calling 경로에서는 _format_tool_analysis_data()로
+    별도 텍스트 변환을 한다(포맷팅은 분석 로직이 아니므로 재구현 금지 원칙과 무관하다).
+    """
+    if tool_name == "get_wafer_measurement":
+        if "mean" in tool_result:
+            return {"wafer_average": tool_result}
+        return {"actual_value": tool_result}
+    if tool_name == "compare_etch_depth":
+        return {"comparison": tool_result}
+    if tool_name == "analyze_etch_change":
+        return dict(tool_result)
+    if tool_name == "run_feature_sensitivity":
+        return {"sensitivity": tool_result}
+    return {"tool_result": tool_result}
+
+
+def _fmt(value, digits: int = 4) -> str:
+    if value is None:
+        return "N/A"
+    return f"{value:.{digits}f}"
+
+
+def format_tool_analysis_data(data: dict) -> str:
+    """Tool Calling 경로의 analysis_data(list[dict] 기반)를 사람이 읽는 텍스트로 변환한다.
+
+    services/analyst/result_formatter.format_analysis_result()와 동일한 수치/문구를
+    내지만, 입력이 DataFrame이 아니라 Tool이 이미 JSON화한 list[dict]라는 차이만 반영한다.
+    """
+    if "actual_value" in data:
+        v = data["actual_value"]
+        basis = "Lot 내 Wafer 평균" if v.get("is_lot_average") else f"Wafer {v.get('wafer_number')}"
+        return (
+            f"[실측 조회 결과]\n"
+            f"date={v.get('date')}, lot={v.get('lot_number')}, point={v.get('point_id')} ({basis})\n"
+            f"Actual Si Etch = {_fmt(v.get('value'))} (n_wafers={v.get('n_wafers')})"
+        )
+    if "wafer_average" in data:
+        v = data["wafer_average"]
+        return (
+            f"[Wafer 평균 조회 결과]\n"
+            f"date={v.get('date')}, lot={v.get('lot_number')}, wafer={v.get('wafer_number')}\n"
+            f"mean={_fmt(v.get('mean'))}, std={_fmt(v.get('std'))}, n_points={v.get('n_points')}"
+        )
+    if "comparison" in data:
+        comp = data["comparison"]
+        cur, prev = comp.get("current") or {}, comp.get("previous") or {}
+        lines = [
+            "[실측값 비교 결과]",
+            f"Point {cur.get('point_id')}",
+            f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}",
+            f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}",
+        ]
+        if comp.get("delta") is not None:
+            lines.append(f"변화량: {comp['delta']:+.4f} ({comp.get('percent_delta', 0):+.2f}%)")
+        return "\n".join(lines)
+    if "sensitivity" in data:
+        sens = data["sensitivity"]
+        dist, summary = sens.get("distribution", {}), sens.get("summary", {})
+        lines = [
+            "[Feature Sensitivity 결과]",
+            f"date={sens.get('date')}, point={sens.get('point_id')}, feature={sens.get('target_feature')}",
+            f"현재 값={_fmt(dist.get('current_value'))} (P05={_fmt(dist.get('p05'))}, P95={_fmt(dist.get('p95'))})",
+            f"Current Prediction={_fmt(summary.get('current_prediction'))}",
+            f"P05 Prediction={_fmt(summary.get('p05_prediction'))}, "
+            f"P95 Prediction={_fmt(summary.get('p95_prediction'))}",
+            f"P05→P95 변화량={summary.get('p05_to_p95_delta', 0):+.4f}",
+        ]
+        if dist.get("out_of_range"):
+            lines.append("주의: 현재 값이 학습 데이터 P05~P95 범위를 벗어납니다.")
+        return "\n".join(lines)
+    if "top_contributing_features" in data or "actual_comparison" in data:
+        lines = ["[원인 분석 결과]"]
+        comp = data.get("actual_comparison")
+        if comp:
+            cur, prev = comp.get("current") or {}, comp.get("previous") or {}
+            lines.append(f"Point {data.get('point_id')}")
+            lines.append(f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}")
+            lines.append(f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}")
+            if comp.get("delta") is not None:
+                lines.append(f"실측 변화량: {comp['delta']:+.4f}")
+
+        top_features = data.get("top_contributing_features") or []
+        if top_features:
+            lines.append("\n주요 기여 Feature (SHAP + 변화량 기준 랭킹):")
+            for row in top_features:
+                lines.append(
+                    f"{int(row['rank'])}. {row['feature']}: "
+                    f"값 {row['previous_value']:.4f} → {row['current_value']:.4f} "
+                    f"(Δ{row['delta']:+.4f}), "
+                    f"SHAP {row['previous_shap']:+.4f} → {row['current_shap']:+.4f} "
+                    f"(ΔSHAP{row['shap_delta']:+.4f})"
+                )
+
+        for sens in data.get("sensitivity_results") or []:
+            summary = sens["summary"]
+            lines.append(
+                f"\nSensitivity ({sens['target_feature']}): "
+                f"P05~P95 구간에서 예측값이 {summary['p05_to_p95_delta']:+.4f} 변화"
+            )
+        return "\n".join(lines)
+
+    return "[표시할 구조화 분석 결과 없음]"
+
+
+def _summarize_tool_result(tool_result) -> str:
+    text = str(tool_result)
+    return text if len(text) <= 300 else text[:300] + "...(truncated)"
+
+
+def run_tool_calling(
+    question: str,
+    intent: Intent,
+    entities: ParsedEntities,
+    llm: BaseChatModel,
+) -> tuple[AnalysisResult | None, list[dict], list[ToolCallTrace], dict]:
+    """Intent Policy로 제한된 Tool만 LLM에 노출해 실제 LangChain Tool Calling을 수행한다.
+
+    흐름: Human -> AI(tool_calls 생성) -> Tool 실행 -> ToolMessage -> (필요 시) AI 재호출.
+    자유 ReAct가 아니라 "Intent -> allowed tools -> 1회 선택 -> 실행"으로 제한한다
+    (멀티스텝 추론 루프 없음 - 이번 Phase 범위는 단일 selection/execution이다).
+
+    반환:
+        (AnalysisResult | None, rag_chunks, tool_calls, llm_call_stats)
+        - 구조화 분석 계열 tool이 성공하면 AnalysisResult를 만들어 반환(기존
+          format_analysis_result/measurements 추출 경로를 그대로 재사용하기 위함).
+        - RAG 계열 tool 결과는 rag_chunks 리스트로 모아 반환(기존 retrieve() 반환 형식과 동일).
+        - 호출할 tool이 없거나(UNKNOWN), LLM이 tool_calls를 전혀 생성하지 않으면
+          (None, [], [], llm_call_stats)를 반환해 호출자가 legacy dispatch() fallback으로
+          넘어가게 한다.
+        - llm_call_stats: {"llm_call_count": int, "first_call_ms": float,
+          "second_call_ms": float | None} - V4 Phase 3 평가에서 LLM Call Count/
+          Latency Baseline을 측정하기 위한 계측치(Known Limitation인 2차 호출 포함).
+    """
+    allowed_tools = get_allowed_tools(intent)
+    if not allowed_tools:
+        return None, [], [], {"llm_call_count": 0, "first_call_ms": None, "second_call_ms": None}
+
+    allowed_by_name = {t.name: t for t in allowed_tools}
+    llm_with_tools = llm.bind_tools(allowed_tools)
+
+    prompt = _TOOL_CALLING_PROMPT.format(question=question, **_entities_prompt_values(entities))
+    messages = [HumanMessage(content=prompt)]
+
+    t_first_call_start = time.perf_counter()
+    try:
+        ai_message: AIMessage = llm_with_tools.invoke(messages)
+    except Exception as exc:  # noqa: BLE001 - LLM 호출 실패는 전부 legacy fallback 대상
+        logger.warning("Tool Calling LLM invoke 실패, legacy dispatch로 fallback: %s", exc)
+        first_call_ms = (time.perf_counter() - t_first_call_start) * 1000
+        return None, [], [], {"llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None}
+    first_call_ms = (time.perf_counter() - t_first_call_start) * 1000
+
+    tool_calls = ai_message.tool_calls or []
+    if not tool_calls:
+        return None, [], [], {"llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None}
+
+    messages.append(ai_message)
+
+    traces: list[ToolCallTrace] = []
+    analysis_data: dict = {}
+    rag_chunks: list[dict] = []
+    any_success = False
+
+    for call in tool_calls:
+        tool_name = call["name"]
+        tool_args = call.get("args", {})
+
+        # 허용 Tool schema만 LLM에 노출하고(bind_tools(allowed_tools)), 실행 직전에
+        # allowlist를 한 번 더 재검사한다. 자유 ReAct 금지의 구조적 강제 지점은 이
+        # 재검사이며, LLM이 어떤 이름을 생성해 오든 allowed_by_name에 없으면 실행하지
+        # 않고 아래에서 FORBIDDEN으로 기록만 남긴다.
+        if tool_name not in allowed_by_name:
+            traces.append(
+                ToolCallTrace(
+                    tool_name=tool_name,
+                    arguments=tool_args,
+                    allowed=False,
+                    success=False,
+                    status="FORBIDDEN",
+                    error_type="TOOL_NOT_ALLOWED_FOR_INTENT",
+                )
+            )
+            continue
+
+        tool = allowed_by_name[tool_name]
+        t_start = time.perf_counter()
+        try:
+            tool_result = tool.invoke(tool_args)
+        except Exception as exc:  # noqa: BLE001 - Tool 실행 실패를 Trace로 남기고 계속 진행
+            latency_ms = (time.perf_counter() - t_start) * 1000
+            traces.append(
+                ToolCallTrace(
+                    tool_name=tool_name,
+                    arguments=tool_args,
+                    allowed=True,
+                    success=False,
+                    status="ERROR",
+                    latency_ms=round(latency_ms, 1),
+                    error_type=str(exc),
+                )
+            )
+            messages.append(
+                ToolMessage(content=f"[tool error] {exc}", tool_call_id=call["id"])
+            )
+            continue
+        latency_ms = (time.perf_counter() - t_start) * 1000
+
+        # Tool 실행 결과를 LLM에 그대로 돌려준다(Human -> AI tool_calls -> Tool 실행 ->
+        # ToolMessage 흐름). 이 메시지들은 최종 답변 생성에는 쓰지 않지만("무엇을 호출했고
+        # 무엇을 받았는지"를 LLM 컨텍스트에 실제로 왕복시키는 것 자체가 이번 Phase 확인
+        # 항목이다), 숫자 왜곡 방지 가드레일이 있는 rag/assistant.generate_response()를
+        # 최종 답변 생성 경로로 그대로 재사용하기 위해 별도 2차 AI 호출로 답을 뽑지는 않는다.
+        messages.append(
+            ToolMessage(content=_summarize_tool_result(tool_result), tool_call_id=call["id"])
+        )
+
+        is_error_result = isinstance(tool_result, dict) and "error" in tool_result
+        is_error_result = is_error_result or (
+            isinstance(tool_result, list) and tool_result and isinstance(tool_result[0], dict)
+            and "error" in tool_result[0]
+        )
+        status = "ERROR" if is_error_result else ("EMPTY" if not tool_result else "SUCCESS")
+
+        traces.append(
+            ToolCallTrace(
+                tool_name=tool_name,
+                arguments=tool_args,
+                allowed=True,
+                success=not is_error_result and bool(tool_result),
+                status=status,
+                tool_result_summary=_summarize_tool_result(tool_result),
+                latency_ms=round(latency_ms, 1),
+            )
+        )
+
+        if status != "SUCCESS":
+            continue
+
+        if tool_name in _RAG_TOOL_NAMES:
+            rag_chunks.extend(tool_result)
+        else:
+            analysis_data.update(_tool_result_to_analysis_data(tool_name, tool_result))
+        any_success = True
+
+    if not any_success:
+        return None, [], traces, {
+            "llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None,
+        }
+
+    # KNOWN LIMITATION (V4 Phase 2, 사용자 확인 하에 이번 Phase에서는 그대로 유지):
+    # Tool 실행 결과(ToolMessage)를 실제로 LLM에 왕복시킨다 - Human -> AI(tool_calls)
+    # -> Tool 실행 -> ToolMessage -> 2차 AI 호출 흐름이 "구성됐을 뿐"이 아니라 실제로
+    # 일어났음을 보장하기 위함이다. 이 2차 응답(AIMessage)은 어디에도 쓰지 않고 버린다 -
+    # 최종 사용자 답변은 숫자 왜곡 방지 가드레일이 있는 rag/assistant.generate_response()가
+    # 그대로 맡는다(이 가드레일을 거치지 않은 별도 텍스트가 최종 답변에 섞이면 안 되므로).
+    # 즉 이 호출은 현재 "Tool 결과가 LLM 컨텍스트에 전달됐다"는 사실만 만들고 그 응답은
+    # 버려지는, 측정 가능한 기술부채다. 다음이 아직 리팩터링하지 않은 한계다:
+    #   - 이 2차 호출의 AIMessage는 최종 답변에 전혀 사용되지 않는다.
+    #   - 질문 1건당 LLM Call Count가 최소 1회 더 늘어난다(불필요한 호출 가능성).
+    #   - End-to-End Latency가 이 호출만큼 추가로 늘어난다.
+    #   - 향후 리팩토링 후보: 이 2차 호출을 제거하고 Tool Result -> generate_response()를
+    #     직접 연결하는 구조와 LLM Call Count/Latency를 비교해 실제 병목인지 측정한 뒤 결정한다.
+    # second_llm_call_ms로 이 호출의 소요 시간을 측정해 반환한다(Phase 3 평가에서
+    # LLM Call Count/End-to-End Latency/P95 Latency를 Before/After로 비교하기 위함).
+    t_second_call_start = time.perf_counter()
+    try:
+        llm_with_tools.invoke(messages)
+    except Exception as exc:  # noqa: BLE001 - 이 2차 호출 실패는 최종 답변 경로를 막지 않는다
+        logger.warning("Tool 결과를 LLM에 재전달하는 2차 호출 실패(무시): %s", exc)
+    second_llm_call_ms = (time.perf_counter() - t_second_call_start) * 1000
+    logger.info("Tool Calling 2차 LLM 호출(결과 미사용) 소요 시간: %.1fms", second_llm_call_ms)
+
+    analysis_result = None
+    if analysis_data:
+        analysis_result = AnalysisResult(intent=intent, entities=entities, data=analysis_data)
+
+    llm_call_stats = {
+        "llm_call_count": 2,
+        "first_call_ms": round(first_call_ms, 1),
+        "second_call_ms": round(second_llm_call_ms, 1),
+    }
+    return analysis_result, rag_chunks, traces, llm_call_stats
+
+
+def format_tool_analysis_result(result: AnalysisResult) -> str:
+    """Tool Calling 경로의 AnalysisResult를 텍스트로 변환한다 (format_analysis_result 대응)."""
+    if result.error:
+        return f"[분석 실패] {result.error}"
+    return format_tool_analysis_data(result.data)

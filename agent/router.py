@@ -92,17 +92,35 @@ def _route_with_rule_fallback(
     return result, RoutingTrace(used_structured_router=False, fallback_reason=reason, parsed_query=None)
 
 
-def route_question_structured(
+@dataclass
+class ResolvedIntent:
+    """Structured Router가 dispatch() 없이 확정한 intent/entity만 담는다.
+
+    V4 Phase 2: Actual Tool Calling을 LLM이 선택한 Tool로 수행하려면 "Intent/Entity가
+    확정된 시점"과 "그걸로 실제 분석을 실행하는 시점" 사이에 경계가 필요하다. 기존
+    route_question_structured()는 이 둘이 한 함수 안에 묶여 있어(V4 Phase 0/1에서 식별한
+    구조적 제약), Router/Validation/Rule Fallback 로직 자체는 한 글자도 바꾸지 않고
+    _resolve_intent_and_entities()로 "확정" 부분만 뽑아 재사용한다.
+    """
+
+    intent: Intent
+    entities: ParsedEntities
+    trace: RoutingTrace
+    fallback_result: AnalysisResult | None = None
+
+
+def resolve_intent_and_entities(
     question: str, ctx: AnalysisContext, llm: BaseChatModel
-) -> tuple[AnalysisResult, RoutingTrace]:
-    """LangChain Structured Router로 질문을 분류하고, 실패 시 기존 Rule Router로 fallback한다.
+) -> ResolvedIntent:
+    """route_question_structured()와 완전히 동일한 Routing/Validation/Fallback 판단을 거쳐
+    intent/entities만 확정한다.
 
-    정책 (계획서 Day 3):
-        LangChain Structured Router -> validation -> 문제 발생 시 -> 기존 Rule Router fallback
-
-    Structured 경로가 성공하면 entity를 기존 dispatcher의 처리 함수에 그대로 넘겨
-    분석 로직은 전혀 새로 작성하지 않는다(intent_router.classify_intent도 재사용해
-    entity 기반 intent와 LLM intent가 어긋나지 않는지 이중 확인한다).
+    기존 route_question_structured()가 하던 일을 지우거나 중복 구현하지 않고, 이 함수가
+    그 전반부(LLM 호출 -> validation -> rule fallback -> intent 승격 규칙)를 그대로
+    수행한 뒤 route_question_structured()가 이 함수를 호출해 dispatch()만 추가하도록
+    재배선한다(아래 route_question_structured() 참고). Rule Fallback이 일어난 경우
+    _route_with_rule_fallback()가 이미 route_question()(dispatch 포함)까지 실행해 둔
+    결과를 fallback_result에 담아, dispatch()를 다시 호출하지 않도록 한다(중복 실행 금지).
     """
     structured_llm = llm.with_structured_output(ParsedQuery, include_raw=True)
     prompt = STRUCTURED_ROUTER_PROMPT.format(question=question)
@@ -110,19 +128,24 @@ def route_question_structured(
     try:
         raw_result = structured_llm.invoke(prompt)
     except Exception as exc:  # noqa: BLE001 - LLM 호출 실패는 전부 fallback 대상
-        return _route_with_rule_fallback(question, ctx, f"LLM 호출 실패: {exc}")
+        fallback_result, trace = _route_with_rule_fallback(question, ctx, f"LLM 호출 실패: {exc}")
+        return ResolvedIntent(fallback_result.intent, fallback_result.entities, trace, fallback_result)
 
     parsing_error = raw_result.get("parsing_error")
     parsed = raw_result.get("parsed")
     if parsing_error is not None or parsed is None:
-        return _route_with_rule_fallback(question, ctx, f"structured output 파싱 실패: {parsing_error}")
+        fallback_result, trace = _route_with_rule_fallback(
+            question, ctx, f"structured output 파싱 실패: {parsing_error}"
+        )
+        return ResolvedIntent(fallback_result.intent, fallback_result.entities, trace, fallback_result)
 
     # LLM이 언급한 feature 문구를 원본 질문 전체에 대해 검증된 매칭 로직으로 재확인한다.
     matched_features = match_features_in_text(question, ctx.feature_columns)
 
     validation_error = _validate_parsed_query(parsed, matched_features, ctx)
     if validation_error is not None:
-        return _route_with_rule_fallback(question, ctx, validation_error)
+        fallback_result, trace = _route_with_rule_fallback(question, ctx, validation_error)
+        return ResolvedIntent(fallback_result.intent, fallback_result.entities, trace, fallback_result)
 
     entities = _to_parsed_entities(parsed, matched_features, question)
 
@@ -143,11 +166,37 @@ def route_question_structured(
     else:
         intent = parsed.intent
 
-    result = dispatch(entities, intent, ctx)
     trace = RoutingTrace(
         used_structured_router=True,
         fallback_reason=None,
         parsed_query=parsed,
         rule_intent_for_debug=rule_intent,
     )
-    return result, trace
+    return ResolvedIntent(intent, entities, trace)
+
+
+def route_question_structured(
+    question: str, ctx: AnalysisContext, llm: BaseChatModel
+) -> tuple[AnalysisResult, RoutingTrace]:
+    """LangChain Structured Router로 질문을 분류하고, 실패 시 기존 Rule Router로 fallback한다.
+
+    정책 (계획서 Day 3):
+        LangChain Structured Router -> validation -> 문제 발생 시 -> 기존 Rule Router fallback
+
+    Structured 경로가 성공하면 entity를 기존 dispatcher의 처리 함수에 그대로 넘겨
+    분석 로직은 전혀 새로 작성하지 않는다(intent_router.classify_intent도 재사용해
+    entity 기반 intent와 LLM intent가 어긋나지 않는지 이중 확인한다).
+
+    V4 Phase 2: 이 함수는 기존과 동일하게 "확정 + dispatch 실행"을 한 번에 수행하는
+    legacy/fallback 진입점으로 유지한다(Tool Calling 실패 시 agent/runtime.py가 이 함수를
+    다시 불러 안전하게 되돌아간다). 정상 경로(Actual Tool Calling)는
+    _resolve_intent_and_entities()만 먼저 호출해 dispatch() 실행 전에 분기한다.
+    """
+    resolved = resolve_intent_and_entities(question, ctx, llm)
+    if resolved.fallback_result is not None:
+        # rule fallback이 이미 일어난 경우, _route_with_rule_fallback()가 만든 result를
+        # 다시 계산하지 않고 그대로 재사용한다(동일 분석 중복 실행 금지).
+        return resolved.fallback_result, resolved.trace
+
+    result = dispatch(resolved.entities, resolved.intent, ctx)
+    return result, resolved.trace

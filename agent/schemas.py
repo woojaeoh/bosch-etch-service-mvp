@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from agent.tracing import AnalysisCallTrace, RetrievalTrace
+from agent.tracing import AnalysisCallTrace, RetrievalTrace, ToolCallTrace
 from services.analyst.intent_router import Intent
 
 
@@ -54,7 +54,15 @@ class AgentResponse(BaseModel):
 
     analysis_calls: list[AnalysisCallTrace] = Field(
         default_factory=list,
-        description="dispatch()가 호출한 구조화 분석 함수의 성공/실패 기록 (실제 Tool Calling 아님)",
+        description=(
+            "dispatch()가 호출한 구조화 분석 함수의 성공/실패 기록 (실제 Tool Calling 아님). "
+            "V4 Phase 2부터는 정상 경로에서 Actual Tool Calling이 성공하면 비어 있고, "
+            "Tool Calling이 실패해 dispatch() legacy fallback으로 넘어간 경우에만 채워진다."
+        ),
+    )
+    tool_calls: list[ToolCallTrace] = Field(
+        default_factory=list,
+        description="LLM이 Tool Policy로 제한된 후보 중 실제로 선택/호출한 LangChain Tool 기록",
     )
     retrieval: RetrievalTrace | None = Field(
         default=None, description="RAG 검색을 시도했다면 그 결과(NOT_NEEDED면 None)"

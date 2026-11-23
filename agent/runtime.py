@@ -6,9 +6,11 @@ import uuid
 
 from agent.context import get_analysis_context
 from agent.llm import get_llm
-from agent.router import route_question_structured
+from agent.router import resolve_intent_and_entities
 from agent.schemas import AgentResponse
-from agent.tracing import AnalysisCallTrace, RetrievalTrace
+from agent.tool_calling import format_tool_analysis_result, run_tool_calling
+from agent.tracing import AnalysisCallTrace, RetrievalTrace, ToolCallTrace
+from services.analyst.dispatcher import AnalysisResult, dispatch
 from services.analyst.intent_router import Intent
 from rag.assistant import generate_response
 from rag.retrieval import retrieve
@@ -61,9 +63,10 @@ def run_agent_query(question: str) -> AgentResponse:
     """실제 사용자 질문 처리의 공개 진입점이자, 이 서비스의 공개 Runtime 경계다.
 
     Streamlit과 Evaluation이 모두 이 함수를 통해 동일한 경로
-    (Structured Router -> Validation -> Rule Fallback -> dispatch -> RAG -> Ollama)를 거치도록
-    통합한다 (V3 계획서 Phase 1). 분석 로직(services/analyst/*)과 Structured Router 자체
-    (agent/router.py)는 수정하지 않고 그대로 호출만 감싼다.
+    (Structured Router -> Validation -> Tool Policy -> Actual Tool Calling ->
+    (실패 시) Rule Fallback/legacy dispatch -> RAG -> Ollama)를 거치도록 통합한다
+    (V3 계획서 Phase 1, V4 Phase 2). 분석 로직(services/analyst/*)과 Structured Router
+    자체(agent/router.py)는 수정하지 않고 그대로 호출만 감싼다.
 
     Phase 6: 이 경계 안에서 발생하는 어떤 예외도 밖으로 그대로 새지 않도록 최소한의
     구조화된 예외 처리를 추가한다 (Phase 4/5에서 TimeoutError/내부 예외가 그대로
@@ -99,13 +102,21 @@ def run_agent_query(question: str) -> AgentResponse:
 def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
     """run_agent_query()의 실제 처리 로직. 예외 처리 경계는 run_agent_query()에만 둔다.
 
-    Phase 2에서는 이 호출 과정 자체를 request_id로 묶어 추적 가능하게 만든다:
-    - structured_path_ms: route_question_structured() 호출 전체(Structured Router LLM
-      호출 + Validation + Rule Fallback + dispatch() 실행)에 걸린 시간. 이 네 단계가
-      route_question_structured() 내부에서 하나로 묶여 있어 더 세분화하려면
-      agent/router.py 내부 구조를 바꿔야 한다 - 이번 Phase 범위 밖이므로, 이름 자체에
-      "이 구간이 무엇을 포함하는지"를 명시해 routing_ms로 오해되지 않게 한다.
-    - retrieval_ms / generation_ms: RAG 검색, Ollama 응답 생성 각각의 소요 시간.
+    V4 Phase 2: 정상 경로를
+        Structured Router -> Validation -> Tool Policy -> Actual Tool Calling
+        -> Tool Executor -> services/analyst 함수 실행 -> ToolCallTrace -> Final Answer
+    로 바꾼다. Structured Router가 intent/entities를 확정(agent.router.resolve_intent_and_entities,
+    기존 route_question_structured()의 전반부를 그대로 재사용)하면, dispatch()를 바로
+    부르지 않고 먼저 agent.tool_calling.run_tool_calling()으로 Tool Policy가 허용한
+    Tool만 LLM이 선택/실행하게 한다. 이게 실패하면(Tool Calling 불가 intent, LLM이 tool을
+    고르지 않음, 모든 tool 실행 실패 등) services/analyst.dispatcher.dispatch()로 legacy
+    fallback한다(기존 V1 분석 로직은 전혀 재구현하지 않고 그대로 재사용). Structured
+    Router 자체가 Rule Fallback으로 넘어간 경우는 Tool Calling을 시도하지 않고 기존
+    rule-router 결과를 그대로 쓴다(기존 V1 동작과 100% 동일).
+
+    Phase 2(V3)에서 추가한 request_id 기반 추적을 유지한다:
+    - structured_path_ms: intent/entity 확정 + (Tool Calling 또는 legacy dispatch) 전체 시간.
+    - retrieval_ms / generation_ms: RAG 검색(legacy 경로에서만 별도 호출), Ollama 생성 시간.
     - total_ms: 전체 소요 시간.
     """
     t_start = time.perf_counter()
@@ -114,15 +125,58 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
     llm = get_llm()
 
     t_structured_path_start = time.perf_counter()
-    result, trace = route_question_structured(question, ctx, llm)
+    resolved = resolve_intent_and_entities(question, ctx, llm)
+
+    analysis_calls: list[AnalysisCallTrace] = []
+    tool_calls: list[ToolCallTrace] = []
+    rag_chunks: list[dict] = []
+    structured_text_override: str | None = None
+
+    if resolved.fallback_result is not None:
+        # Structured Router 자체가 이미 Rule Fallback으로 넘어간 경우. Tool Calling은
+        # 시도하지 않고(Intent/Entity 신뢰도가 낮은 상태이므로) 기존 V1 동작을 그대로 쓴다.
+        result = resolved.fallback_result
+        analysis_calls = _build_analysis_call_trace(result)
+    else:
+        tool_result, tool_rag_chunks, tool_calls, _llm_call_stats = run_tool_calling(
+            question, resolved.intent, resolved.entities, llm
+        )
+        if tool_result is not None:
+            result = tool_result
+            rag_chunks = tool_rag_chunks
+            structured_text_override = format_tool_analysis_result(tool_result)
+        elif tool_rag_chunks:
+            # RAG tool만 성공하고 구조화 분석 데이터는 없는 경우(KNOWLEDGE_RAG 등).
+            result = AnalysisResult(
+                intent=resolved.intent, entities=resolved.entities, data={}, needs_rag=True
+            )
+            rag_chunks = tool_rag_chunks
+        else:
+            # Tool Calling이 아무 결과도 만들지 못함(allowed tool 없음/LLM이 선택 안 함/
+            # 전부 실패) -> legacy dispatch()로 fallback. 분석 로직은 재구현하지 않는다.
+            result = dispatch(resolved.entities, resolved.intent, ctx)
+            analysis_calls = _build_analysis_call_trace(result)
+
     structured_path_ms = (time.perf_counter() - t_structured_path_start) * 1000
 
-    analysis_calls = _build_analysis_call_trace(result)
-
     retrieval_trace: RetrievalTrace | None = None
-    rag_chunks: list[dict] = []
     retrieval_ms: float | None = None
-    if result.intent in (Intent.KNOWLEDGE_RAG, Intent.MIXED):
+    if rag_chunks:
+        # Tool Calling 경로: search_* RAG tool의 latency를 ToolCallTrace에서 그대로 가져온다
+        # (같은 검색을 다시 실행하지 않고, 이미 측정된 시간만 재사용).
+        rag_tool_latencies = [
+            tc.latency_ms for tc in tool_calls
+            if tc.tool_name in ("search_technical_documents", "search_troubleshooting_cases")
+            and tc.latency_ms is not None
+        ]
+        retrieval_ms = sum(rag_tool_latencies) if rag_tool_latencies else None
+        retrieval_trace = RetrievalTrace(
+            status="SUCCESS", query=question, sources=rag_chunks, latency_ms=retrieval_ms,
+        )
+    elif result.intent in (Intent.KNOWLEDGE_RAG, Intent.MIXED) and not tool_calls:
+        # Tool Calling을 아예 시도하지 않은 legacy fallback 경로에서만 RAG를 직접 호출한다.
+        # (Tool Calling이 시도됐다면 search_* tool이 이미 retrieve()를 호출했으므로
+        # 여기서 같은 검색을 중복 실행하지 않는다.)
         t_retrieval_start = time.perf_counter()
         rag_chunks = retrieve(question)
         retrieval_ms = (time.perf_counter() - t_retrieval_start) * 1000
@@ -132,14 +186,19 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
             sources=rag_chunks,
             latency_ms=retrieval_ms,
         )
+    elif result.intent in (Intent.KNOWLEDGE_RAG, Intent.MIXED):
+        # Tool Calling을 시도했지만 RAG tool이 결과를 못 만든 경우(EMPTY/ERROR)도 기록한다.
+        retrieval_trace = RetrievalTrace(status="EMPTY", query=question)
     else:
         retrieval_trace = RetrievalTrace(status="NOT_NEEDED", query=question)
 
     t_generation_start = time.perf_counter()
-    answer = generate_response(question, result, rag_chunks=rag_chunks)
+    answer = generate_response(
+        question, result, rag_chunks=rag_chunks, structured_text_override=structured_text_override
+    )
     generation_ms = (time.perf_counter() - t_generation_start) * 1000
 
-    status, error_type = _classify_outcome(result, trace, answer)
+    status, error_type = _classify_outcome(result, resolved.trace, answer)
     measurements = _extract_measurements(result)
 
     total_ms = (time.perf_counter() - t_start) * 1000
@@ -150,9 +209,10 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
         answer=answer,
         intent=result.intent.value if result.intent else None,
         entities=_entities_to_dict(result.entities),
-        routing_source="structured_router" if trace.used_structured_router else "rule_fallback",
-        fallback_reason=trace.fallback_reason,
+        routing_source="structured_router" if resolved.trace.used_structured_router else "rule_fallback",
+        fallback_reason=resolved.trace.fallback_reason,
         analysis_calls=analysis_calls,
+        tool_calls=tool_calls,
         retrieval=retrieval_trace,
         analysis_result=result.data,
         sources=rag_chunks,

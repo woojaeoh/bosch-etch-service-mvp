@@ -39,3 +39,24 @@ class AnalysisCallTrace(BaseModel):
     status: str = Field(description="SUCCESS | EMPTY | INVALID_INPUT | ERROR")
     latency_ms: float | None = None
     error_type: str | None = None
+
+
+class ToolCallTrace(BaseModel):
+    """LLM이 실제로 선택하고 호출한 LangChain Tool(agent/tools.py의 @tool 함수) 1건의 기록.
+
+    AnalysisCallTrace와 반드시 분리한다: AnalysisCallTrace는 dispatch()가 Python 코드로
+    직접 분석 함수를 호출한 기록(실제 Tool Calling 아님)이고, 이 클래스는 LLM이
+    agent/tool_policy.get_allowed_tools(intent)로 제한된 후보 중에서 이름/args를
+    스스로 생성해 호출한 기록이다. tool_name/arguments는 LLM이 생성한 그대로 남기고,
+    실행 결과는 요약(tool_result_summary)만 남긴다 - 원본 결과는 analysis_result에
+    이미 있으므로 Trace에 중복 저장하지 않는다.
+    """
+
+    tool_name: str
+    arguments: dict = Field(default_factory=dict)
+    allowed: bool = Field(description="Tool Policy가 이 tool_name을 해당 intent에서 허용했는지")
+    success: bool
+    status: str = Field(description="SUCCESS | EMPTY | INVALID_INPUT | FORBIDDEN | ERROR")
+    tool_result_summary: str | None = None
+    latency_ms: float | None = None
+    error_type: str | None = None
