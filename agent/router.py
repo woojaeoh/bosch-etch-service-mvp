@@ -69,6 +69,9 @@ def _validate_parsed_query(
     if parsed.intent == Intent.SENSITIVITY and not matched_features:
         return "SENSITIVITY인데 features가 비어 있음"
 
+    if parsed.intent == Intent.MES_LOOKUP and parsed.lot is None:
+        return "MES_LOOKUP인데 lot_number가 비어 있음"
+
     return None
 
 

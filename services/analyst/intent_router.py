@@ -12,6 +12,11 @@ class Intent(str, Enum):
     SENSITIVITY = "SENSITIVITY"
     KNOWLEDGE_RAG = "KNOWLEDGE_RAG"
     MIXED = "MIXED"
+    # V4 Phase 6: BOSCH 공개 데이터셋 분석/RAG와 의미가 다른 "MES-like Mock DB 조회"를
+    # 위한 전용 Intent. VALUE_LOOKUP(Si Etch Depth 실측값 조회)에 끼워 넣으면 Tool
+    # Policy가 서로 다른 성격의 Tool을 한 Intent 아래 섞게 돼 의미가 흐려진다고 판단해
+    # 별도로 신설했다(MES Tool 4종만 allowed로 묶는다).
+    MES_LOOKUP = "MES_LOOKUP"
     UNKNOWN = "UNKNOWN"
 
 
@@ -25,6 +30,11 @@ _KNOWLEDGE_TOPIC_HINTS = [
     "bosch cycle", "lolo", "radial_position", "센서", "feature engineering",
     "모델 구조", "xgboost", "shap이란", "왜 중요",
 ]
+
+# MES-like Mock DB(mes_db/) 조회 질문을 가리키는 키워드. "MES", "설비 이벤트",
+# "Recipe", "수율"처럼 Lot 단위 MES 조회를 명시적으로 가리키는 표현만 포함한다
+# (date/point 기반 BOSCH 분석 키워드와 겹치지 않도록 좁게 잡음).
+_MES_KEYWORDS = ["mes", "설비 이벤트", "알람", "recipe가", "레시피가", "수율"]
 
 
 def _has_any(question: str, keywords: list[str]) -> bool:
@@ -50,6 +60,12 @@ def classify_intent(question: str, entities: ParsedEntities) -> Intent:
     is_knowledge_topic = _has_any(question, _KNOWLEDGE_TOPIC_HINTS)
 
     signals = sum([is_cause, is_sensitivity, is_change, is_value and not has_target])
+
+    # MES_LOOKUP: lot_number가 있고 MES 조회 키워드가 명시적으로 있을 때만 분류한다.
+    # date/point 기반 BOSCH 분석 키워드(_CAUSE_KEYWORDS 등)와 겹치지 않는 좁은 키워드
+    # 집합이라 다른 분류 규칙보다 먼저 확인해도 기존 case들을 가로채지 않는다.
+    if entities.lot_number is not None and _has_any(question, _MES_KEYWORDS):
+        return Intent.MES_LOOKUP
 
     if is_sensitivity and has_feature:
         if is_cause or is_change:

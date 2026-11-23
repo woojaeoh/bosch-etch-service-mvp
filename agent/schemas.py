@@ -16,7 +16,13 @@ class ParsedQuery(BaseModel):
 
     intent: Intent = Field(description="질문의 의도 분류")
     date: str | None = Field(default=None, description="YYYY_MM_DD 형식 날짜, 없으면 null")
-    lot: int | None = Field(default=None, description="Lot 번호, 없으면 null")
+    lot: int | None = Field(
+        default=None,
+        description=(
+            "질문에 'Lot 7', 'lot 7'처럼 숫자로 언급된 Lot 번호를 정수로 추출(예: 7). "
+            "MES_LOOKUP intent에서는 이 필드가 반드시 채워져야 한다. 없으면 null."
+        ),
+    )
     wafer: int | None = Field(default=None, description="Wafer 번호, 없으면 null")
     point: str | None = Field(default=None, description="'Point 03'과 같은 형식, 없으면 null")
     features: list[str] = Field(default_factory=list, description="언급된 process feature 이름 목록")

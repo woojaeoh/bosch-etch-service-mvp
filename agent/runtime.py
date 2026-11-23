@@ -6,7 +6,7 @@ import uuid
 
 from agent.context import get_analysis_context
 from agent.llm import get_llm
-from agent.router import resolve_intent_and_entities
+from agent.router import RoutingTrace, resolve_intent_and_entities
 from agent.schemas import AgentResponse
 from agent.tool_calling import format_tool_analysis_result, run_tool_calling
 from agent.tracing import AnalysisCallTrace, RetrievalTrace, ToolCallTrace
@@ -132,29 +132,68 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
     rag_chunks: list[dict] = []
     structured_text_override: str | None = None
 
-    if resolved.fallback_result is not None:
-        # Structured Router 자체가 이미 Rule Fallback으로 넘어간 경우. Tool Calling은
-        # 시도하지 않고(Intent/Entity 신뢰도가 낮은 상태이므로) 기존 V1 동작을 그대로 쓴다.
+    # V4 Phase 6: MES_LOOKUP은 예외적으로 Rule Fallback 경로에서도 Tool Calling을
+    # 시도한다. Structured Router(LLM)가 date/point 같은 필드를 추측하는 경향과
+    # 달리, Rule Fallback이 쓰는 services/analyst/entity_parser.parse_entities()는
+    # "Lot 7"을 정규식으로 그대로 뽑으므로 lot_number만큼은 LLM보다 더 신뢰할 수
+    # 있다. 다른 Intent(VALUE_LOOKUP 등)의 Rule Fallback 동작은 전혀 바꾸지 않는다 -
+    # 이 조건은 result.intent == MES_LOOKUP && lot_number가 있을 때만 해당된다.
+    mes_fallback_result = (
+        resolved.fallback_result
+        if resolved.fallback_result is not None
+        and resolved.fallback_result.intent == Intent.MES_LOOKUP
+        and resolved.fallback_result.entities.lot_number is not None
+        else None
+    )
+
+    # _classify_outcome()에 넘길 trace. 기본은 resolved.trace(Structured Router의
+    # 실제 Routing/Validation 결과)를 그대로 쓴다. MES Fallback 예외 경로에서
+    # Tool Calling이 성공한 경우에만 아래에서 별도로 교체한다(바로 다음 설명 참고).
+    classify_trace = resolved.trace
+
+    if resolved.fallback_result is not None and mes_fallback_result is None:
+        # Structured Router 자체가 이미 Rule Fallback으로 넘어간 경우(MES_LOOKUP
+        # 예외 제외). Tool Calling은 시도하지 않고(Intent/Entity 신뢰도가 낮은
+        # 상태이므로) 기존 V1 동작을 그대로 쓴다.
         result = resolved.fallback_result
         analysis_calls = _build_analysis_call_trace(result)
     else:
+        tool_calling_intent = (
+            mes_fallback_result.intent if mes_fallback_result is not None else resolved.intent
+        )
+        tool_calling_entities = (
+            mes_fallback_result.entities if mes_fallback_result is not None else resolved.entities
+        )
         tool_result, tool_rag_chunks, tool_calls, _llm_call_stats = run_tool_calling(
-            question, resolved.intent, resolved.entities, llm
+            question, tool_calling_intent, tool_calling_entities, llm
         )
         if tool_result is not None:
             result = tool_result
             rag_chunks = tool_rag_chunks
             structured_text_override = format_tool_analysis_result(tool_result)
+            if mes_fallback_result is not None:
+                # MES Fallback 예외 경로: Structured Router가 애초에 실패한 이유
+                # (resolved.trace.fallback_reason, 예: 날짜 hallucination으로 인한
+                # "존재하지 않는 날짜")는 "그 시도"에 대한 실패 사유일 뿐, 그 뒤
+                # Rule Fallback의 entity_parser가 lot_number를 정확히 뽑아 MES
+                # Tool Calling이 실제로 성공한 이 결과와는 무관하다. 그대로 두면
+                # _classify_outcome()이 과거의 fallback_reason을 보고 성공한
+                # 결과를 INVALID_INPUT/INVALID_DATE로 잘못 분류한다(V4 Phase 6에서
+                # 실제로 발견한 버그) - 그래서 이 경로에서만 fallback_reason을
+                # 지운 trace로 교체한다.
+                classify_trace = RoutingTrace(
+                    used_structured_router=False, fallback_reason=None, parsed_query=None
+                )
         elif tool_rag_chunks:
             # RAG tool만 성공하고 구조화 분석 데이터는 없는 경우(KNOWLEDGE_RAG 등).
             result = AnalysisResult(
-                intent=resolved.intent, entities=resolved.entities, data={}, needs_rag=True
+                intent=tool_calling_intent, entities=tool_calling_entities, data={}, needs_rag=True
             )
             rag_chunks = tool_rag_chunks
         else:
             # Tool Calling이 아무 결과도 만들지 못함(allowed tool 없음/LLM이 선택 안 함/
             # 전부 실패) -> legacy dispatch()로 fallback. 분석 로직은 재구현하지 않는다.
-            result = dispatch(resolved.entities, resolved.intent, ctx)
+            result = dispatch(tool_calling_entities, tool_calling_intent, ctx)
             analysis_calls = _build_analysis_call_trace(result)
 
     structured_path_ms = (time.perf_counter() - t_structured_path_start) * 1000
@@ -198,7 +237,7 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
     )
     generation_ms = (time.perf_counter() - t_generation_start) * 1000
 
-    status, error_type = _classify_outcome(result, resolved.trace, answer)
+    status, error_type = _classify_outcome(result, classify_trace, answer)
     measurements = _extract_measurements(result)
 
     total_ms = (time.perf_counter() - t_start) * 1000

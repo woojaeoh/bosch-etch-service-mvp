@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+from agent.mes_tools import (
+    get_mes_equipment_events,
+    get_mes_lot_summary,
+    get_mes_recipe,
+    get_mes_yield,
+)
 from agent.tools import (
     analyze_etch_change,
     compare_etch_depth,
@@ -17,8 +23,12 @@ from services.analyst.intent_router import Intent
 # analyze_etch_change(CAUSE_EXPLAIN 본체)가 내부적으로 이미 SHAP 비교를 포함하므로
 # 기능이 겹친다. 별도 SHAP 전용 사용자 요구가 생기면 그때 다시 검토한다.
 #
-# MES 관련 Intent/Tool은 여기 없다. PostgreSQL/Repository/MES Tool이 실제로
-# 생기는 Phase 4~6에서 이 dict에 함께 추가한다.
+# MES_LOOKUP(V4 Phase 6 신설 Intent)에는 4개 MES Tool만 allowed로 둔다. BOSCH
+# Analysis Tool/RAG Tool은 여기 없음 - MES_LOOKUP은 Si Etch Depth 실측값이 아니라
+# Mock MES DB(장비/Recipe/이벤트/수율) 조회만을 위한 Intent이기 때문이다(기존
+# VALUE_LOOKUP 등의 의미를 그대로 유지하기 위해 별도 Intent로 분리했다 - Phase 6
+# Intent 분석 보고 참고). 다른 Intent의 allowed_tools에는 MES Tool을 추가하지
+# 않는다 - Multi-Source 결합(BOSCH+MES+RAG 동시 호출)은 Phase 7 이후 범위다.
 ALLOWED_TOOLS_BY_INTENT = {
     Intent.VALUE_LOOKUP: [get_wafer_measurement],
     Intent.CHANGE_COMPARE: [compare_etch_depth],
@@ -29,6 +39,12 @@ ALLOWED_TOOLS_BY_INTENT = {
         analyze_etch_change,
         search_technical_documents,
         search_troubleshooting_cases,
+    ],
+    Intent.MES_LOOKUP: [
+        get_mes_lot_summary,
+        get_mes_equipment_events,
+        get_mes_recipe,
+        get_mes_yield,
     ],
     Intent.UNKNOWN: [],
 }

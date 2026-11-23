@@ -81,6 +81,22 @@ def dispatch(entities: ParsedEntities, intent: Intent, ctx: AnalysisContext) -> 
         cause_result.needs_rag = True
         return cause_result
 
+    if intent == Intent.MES_LOOKUP:
+        # V4 Phase 6: MES_LOOKUP은 Mock MES DB(PostgreSQL) 조회 전용 Intent라
+        # 이 함수(BOSCH 공개 데이터셋 분석)가 처리할 대상이 없다. dispatch()는
+        # BOSCH 분석 로직만 담당하므로 여기서 새로 MES 조회를 구현하지 않고,
+        # Intent를 UNKNOWN으로 덮어쓰지도 않는다(원인이 가려지지 않도록) - 대신
+        # "legacy dispatch에서는 MES Tool Calling만 지원한다"는 사실을 명시적
+        # error로 남긴다. 정상 경로에서는 agent/tool_calling.run_tool_calling()이
+        # MES Tool을 직접 호출하므로 여기까지 오지 않는다(Tool Calling 자체가
+        # 실패해 이 legacy fallback까지 떨어진 경우에만 보이는 메시지다).
+        return AnalysisResult(
+            intent=intent,
+            entities=entities,
+            data={},
+            error="MES_LOOKUP은 Mock MES DB Tool Calling으로만 처리됩니다. (legacy dispatch 미지원)",
+        )
+
     return AnalysisResult(
         intent=Intent.UNKNOWN,
         entities=entities,

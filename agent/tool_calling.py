@@ -20,6 +20,14 @@ logger = logging.getLogger(__name__)
 # agent/runtime._extract_measurements()를 전혀 수정하지 않고 그대로 재사용하기 위함이다.
 _RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
 
+# V4 Phase 6: MES Tool은 BOSCH 분석 Tool과 반환 구조가 다르다(status/source_type/
+# data_provenance/data/error로 이미 감싸져 있음 - agent/mes_tools.py 참고). 분석
+# Tool처럼 특정 분석 key로 다시 감싸지 않고 "mes_result"라는 고정 key 하나로만
+# 담는다(여러 MES Tool이 한 번에 호출돼도 서로 덮어쓰지 않도록 Phase 7에서 필요하면
+# 리스트로 확장할 수 있지만, 이번 Phase는 MES_LOOKUP에서 Tool 1개만 선택되는 것을
+# 전제로 한다).
+_MES_TOOL_NAMES = {"get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"}
+
 _TOOL_CALLING_PROMPT = """당신은 BOSCH 반도체 식각(Etch) 공정 분석 어시스턴트의 Tool 선택기입니다.
 사용자 질문에 답하기 위해 아래 제공된 Tool 중 필요한 것만 호출하세요.
 - Tool에 없는 기능은 추측하지 말고, 제공된 Tool로만 답을 구성하세요.
@@ -66,6 +74,8 @@ def _tool_result_to_analysis_data(tool_name: str, tool_result: dict) -> dict:
         return dict(tool_result)
     if tool_name == "run_feature_sensitivity":
         return {"sensitivity": tool_result}
+    if tool_name in _MES_TOOL_NAMES:
+        return {"mes_result": tool_result, "mes_tool_name": tool_name}
     return {"tool_result": tool_result}
 
 
@@ -154,7 +164,67 @@ def format_tool_analysis_data(data: dict) -> str:
             )
         return "\n".join(lines)
 
+    if "mes_result" in data:
+        return _format_mes_result(data["mes_tool_name"], data["mes_result"])
+
     return "[표시할 구조화 분석 결과 없음]"
+
+
+def _format_mes_result(tool_name: str, mes_result: dict) -> str:
+    """MES Tool 결과(agent/mes_tools.py가 반환하는 status/source_type/data_provenance/
+    data/error 구조)를 텍스트로 변환한다. 어떤 분기를 타든 [MOCK MES ...] 라는
+    접두사와 data_provenance를 항상 남겨, 최종 답변 생성 단계(rag/assistant.py)가
+    이 수치를 실제 공장 이력처럼 서술하지 않도록 provenance를 텍스트에도 보존한다.
+    """
+    status = mes_result.get("status")
+    provenance = mes_result.get("data_provenance", "MOCK_GENERATED")
+
+    if status != "SUCCESS":
+        requested = mes_result.get("requested", {})
+        return (
+            f"[MOCK MES 조회 결과: {status}] ({provenance})\n"
+            f"요청: {requested}\n"
+            f"{mes_result.get('error')}"
+        )
+
+    data = mes_result.get("data")
+    if tool_name == "get_mes_lot_summary":
+        lot = data.get("lot", {})
+        equipment = data.get("equipment") or {}
+        recipe = data.get("recipe") or {}
+        yield_info = data.get("yield") or {}
+        return (
+            f"[MOCK MES Lot Summary] ({provenance})\n"
+            f"lot_number={lot.get('lot_number')}, process_date={lot.get('process_date')}, "
+            f"scenario_tag={lot.get('scenario_tag')}\n"
+            f"장비: {equipment.get('equipment_name')} ({equipment.get('equipment_id')})\n"
+            f"Recipe: {recipe.get('recipe_name')} ({recipe.get('recipe_id')})\n"
+            f"수율: {yield_info.get('yield_rate_percent')}% "
+            f"(good {yield_info.get('good_wafers')}/{yield_info.get('total_wafers')})"
+        )
+    if tool_name == "get_mes_equipment_events":
+        if not data:
+            return f"[MOCK MES 설비 이벤트] ({provenance})\n해당 Lot에서 기록된 이벤트가 없습니다."
+        lines = [f"[MOCK MES 설비 이벤트] ({provenance})"]
+        for ev in data:
+            lines.append(
+                f"- {ev.get('event_timestamp')} [{ev.get('severity')}] {ev.get('event_type')}: "
+                f"{ev.get('description')}"
+            )
+        return "\n".join(lines)
+    if tool_name == "get_mes_recipe":
+        return (
+            f"[MOCK MES Recipe] ({provenance})\n"
+            f"recipe_id={data.get('recipe_id')}, recipe_name={data.get('recipe_name')}, "
+            f"version={data.get('version')}, target_etch_depth_um={data.get('target_etch_depth_um')}"
+        )
+    if tool_name == "get_mes_yield":
+        return (
+            f"[MOCK MES Yield] ({provenance})\n"
+            f"yield_rate_percent={data.get('yield_rate_percent')}%, "
+            f"good_wafers={data.get('good_wafers')}/{data.get('total_wafers')}"
+        )
+    return f"[MOCK MES 조회 결과] ({provenance})\n{data}"
 
 
 def _summarize_tool_result(tool_result) -> str:
@@ -269,12 +339,28 @@ def run_tool_calling(
             ToolMessage(content=_summarize_tool_result(tool_result), tool_call_id=call["id"])
         )
 
-        is_error_result = isinstance(tool_result, dict) and "error" in tool_result
+        # "error" 키의 존재가 아니라 값으로 판단한다. BOSCH Analysis Tool은 실패 시에만
+        # error 키를 채워 넣지만, MES Tool(agent/mes_tools.py)은 성공해도 항상
+        # {"error": None, ...} 형태로 키 자체를 갖고 있다 - 키 존재만 보면 MES Tool의
+        # 모든 성공 결과가 ERROR로 잘못 분류된다(V4 Phase 6에서 실제로 발견한 버그).
+        is_error_result = isinstance(tool_result, dict) and bool(tool_result.get("error"))
         is_error_result = is_error_result or (
             isinstance(tool_result, list) and tool_result and isinstance(tool_result[0], dict)
-            and "error" in tool_result[0]
+            and bool(tool_result[0].get("error"))
         )
-        status = "ERROR" if is_error_result else ("EMPTY" if not tool_result else "SUCCESS")
+        # MES Tool은 status 필드로 이미 SUCCESS/NOT_FOUND/INVALID_INPUT/DB_ERROR를
+        # 구분해 반환한다(agent/mes_tools.py). NOT_FOUND는 "정상적으로 없음을
+        # 확인한 것"이므로 EMPTY로, 그 외 실패 상태는 ERROR로 재해석한다.
+        if isinstance(tool_result, dict) and tool_result.get("source_type") == "MES_DB":
+            mes_status = tool_result.get("status")
+            if mes_status == "NOT_FOUND":
+                status = "EMPTY"
+            elif mes_status == "SUCCESS":
+                status = "SUCCESS"
+            else:
+                status = "ERROR"
+        else:
+            status = "ERROR" if is_error_result else ("EMPTY" if not tool_result else "SUCCESS")
 
         traces.append(
             ToolCallTrace(
@@ -288,7 +374,16 @@ def run_tool_calling(
             )
         )
 
-        if status != "SUCCESS":
+        is_mes_tool = tool_name in _MES_TOOL_NAMES
+        # MES Tool의 NOT_FOUND(status=="EMPTY"로 재해석됨)는 "LLM이 올바른 Tool을
+        # 골랐고 PostgreSQL 조회도 정상 실행됐지만 해당 Lot이 없다"는 정상적으로
+        # 끝난 결과다. legacy dispatch() fallback으로 넘기면 "Tool Calling 자체가
+        # 실패했다"는 전제의 엉뚱한 에러 메시지("legacy dispatch 미지원")로 덮여
+        # 사용자가 원래 알아야 할 "lot_number 없음" 정보가 가려진다. 그래서 MES
+        # Tool은 SUCCESS/EMPTY(NOT_FOUND) 모두 analysis_data로 채워 그대로 쓴다
+        # (DB_ERROR/INVALID_INPUT일 때만 fallback - 이건 재시도할 다른 수단이
+        # 없으므로 fallback해도 동일하게 에러로 끝난다).
+        if status != "SUCCESS" and not (is_mes_tool and status == "EMPTY"):
             continue
 
         if tool_name in _RAG_TOOL_NAMES:

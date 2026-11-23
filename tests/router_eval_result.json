@@ -1,7 +1,7 @@
 {
   "n_cases": 30,
-  "intent_accuracy": 0.9666666666666667,
-  "entity_accuracy": 0.9666666666666667,
+  "intent_accuracy": 1.0,
+  "entity_accuracy": 1.0,
   "fallback_rate": 0.1,
   "rows": [
     {
@@ -288,9 +288,9 @@
       "id": "mx_04",
       "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
       "expected_intent": "MIXED",
-      "actual_intent": "CAUSE_EXPLAIN",
-      "intent_correct": false,
-      "entity_correct": false,
+      "actual_intent": "MIXED",
+      "intent_correct": true,
+      "entity_correct": true,
       "used_structured_router": true,
       "fallback_reason": null
     },
