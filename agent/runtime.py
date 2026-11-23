@@ -165,7 +165,8 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
             mes_fallback_result.entities if mes_fallback_result is not None else resolved.entities
         )
         tool_result, tool_rag_chunks, tool_calls, _llm_call_stats = run_tool_calling(
-            question, tool_calling_intent, tool_calling_entities, llm
+            question, tool_calling_intent, tool_calling_entities, llm,
+            needs_rag=resolved.needs_rag, needs_mes=resolved.needs_mes,
         )
         if tool_result is not None:
             result = tool_result
@@ -238,6 +239,9 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
     generation_ms = (time.perf_counter() - t_generation_start) * 1000
 
     status, error_type = _classify_outcome(result, classify_trace, answer)
+    status = _apply_multi_source_status(
+        status, tool_calls, needs_rag=resolved.needs_rag, needs_mes=resolved.needs_mes
+    )
     measurements = _extract_measurements(result)
 
     total_ms = (time.perf_counter() - t_start) * 1000
@@ -355,6 +359,44 @@ def _classify_outcome(result, trace, answer: str) -> tuple[str, str | None]:
         )
 
     return "SUCCESS", None
+
+
+def _apply_multi_source_status(
+    status: str, tool_calls: list[ToolCallTrace], needs_rag: bool, needs_mes: bool
+) -> str:
+    """V4 Phase 7: 여러 데이터 소스(ANALYSIS/MES_DB/RAG)가 함께 요청된 Multi-Source
+    질문에서, 일부 소스만 실패했다고 전체를 ERROR로 만들지 않는다. 요청된 소스
+    조합 중 1개 이상이 성공하고 1개 이상이 실패/누락이면 PARTIAL_SUCCESS로
+    재분류한다. needs_rag/needs_mes가 둘 다 False인 단일 소스 질문은 이 함수가
+    아무것도 바꾸지 않는다(기존 _classify_outcome() 결과를 그대로 유지) - 이번
+    Phase가 건드리는 범위는 Multi-Source 질문뿐이다.
+    """
+    if not (needs_rag or needs_mes):
+        return status
+    if status not in ("SUCCESS", "ERROR"):
+        return status
+
+    requested_sources = {"ANALYSIS"}
+    if needs_rag:
+        requested_sources.add("RAG")
+    if needs_mes:
+        requested_sources.add("MES_DB")
+
+    succeeded_sources = {
+        tc.source_type for tc in tool_calls if tc.allowed and tc.status == "SUCCESS"
+    }
+    attempted_sources = {tc.source_type for tc in tool_calls if tc.allowed}
+
+    missing_or_failed = requested_sources - succeeded_sources
+    if not missing_or_failed:
+        return "SUCCESS"
+    if succeeded_sources and (succeeded_sources & requested_sources):
+        return "PARTIAL_SUCCESS"
+    if not attempted_sources:
+        # Tool Calling이 아예 시도되지 않은 경우(legacy dispatch로 떨어진 케이스) -
+        # 이미 _classify_outcome()이 판단한 상태를 그대로 믿는다.
+        return status
+    return "ERROR"
 
 
 def _extract_measurements(result) -> dict:

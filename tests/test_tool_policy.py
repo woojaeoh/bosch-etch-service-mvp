@@ -57,12 +57,43 @@ def test_knowledge_rag_allows_both_search_tools():
     assert names == {"search_technical_documents", "search_troubleshooting_cases"}
 
 
-def test_mixed_allows_cause_explain_and_both_search_tools():
+def test_mixed_default_allows_only_analyze_etch_change():
+    """V4 Phase 7: needs_rag/needs_mes를 명시하지 않으면 MIXED도 분석 Tool 1개만 허용한다
+    (모든 Tool을 항상 노출하지 않는다는 원칙 - agent/tool_policy.get_allowed_tools() 참고)."""
     names = {t.name for t in get_allowed_tools(Intent.MIXED)}
+    assert names == {"analyze_etch_change"}
+
+
+def test_mixed_with_needs_rag_allows_analysis_and_rag_tools():
+    names = {t.name for t in get_allowed_tools(Intent.MIXED, needs_rag=True)}
     assert names == {
         "analyze_etch_change",
         "search_technical_documents",
         "search_troubleshooting_cases",
+    }
+
+
+def test_mixed_with_needs_mes_allows_analysis_and_mes_tools():
+    names = {t.name for t in get_allowed_tools(Intent.MIXED, needs_mes=True)}
+    assert names == {
+        "analyze_etch_change",
+        "get_mes_lot_summary",
+        "get_mes_equipment_events",
+        "get_mes_recipe",
+        "get_mes_yield",
+    }
+
+
+def test_mixed_with_needs_rag_and_needs_mes_allows_all_three_sources():
+    names = {t.name for t in get_allowed_tools(Intent.MIXED, needs_rag=True, needs_mes=True)}
+    assert names == {
+        "analyze_etch_change",
+        "search_technical_documents",
+        "search_troubleshooting_cases",
+        "get_mes_lot_summary",
+        "get_mes_equipment_events",
+        "get_mes_recipe",
+        "get_mes_yield",
     }
 
 
@@ -92,8 +123,9 @@ def test_mes_lookup_allows_only_mes_tools():
     }
 
 
-def test_mes_tools_excluded_from_every_non_mes_intent():
-    """MES Tool은 MES_LOOKUP 외 어떤 Intent에서도 노출되지 않아야 한다."""
+def test_mes_tools_excluded_from_every_non_mes_intent_by_default():
+    """MES_LOOKUP과 MIXED(needs_mes=True일 때)를 제외하면 MES Tool이 노출되지 않아야 한다.
+    기본 호출(needs_mes=False)에서의 경계만 확인한다 - MIXED+needs_mes 조합은 별도 테스트."""
     mes_names = {t.name for t in ALL_MES_TOOLS}
     for intent in Intent:
         if intent == Intent.MES_LOOKUP:

@@ -85,89 +85,133 @@ def _fmt(value, digits: int = 4) -> str:
     return f"{value:.{digits}f}"
 
 
+def _format_actual_value_section(data: dict) -> str | None:
+    if "actual_value" not in data:
+        return None
+    v = data["actual_value"]
+    basis = "Lot 내 Wafer 평균" if v.get("is_lot_average") else f"Wafer {v.get('wafer_number')}"
+    return (
+        f"[실측 조회 결과]\n"
+        f"date={v.get('date')}, lot={v.get('lot_number')}, point={v.get('point_id')} ({basis})\n"
+        f"Actual Si Etch = {_fmt(v.get('value'))} (n_wafers={v.get('n_wafers')})"
+    )
+
+
+def _format_wafer_average_section(data: dict) -> str | None:
+    if "wafer_average" not in data:
+        return None
+    v = data["wafer_average"]
+    return (
+        f"[Wafer 평균 조회 결과]\n"
+        f"date={v.get('date')}, lot={v.get('lot_number')}, wafer={v.get('wafer_number')}\n"
+        f"mean={_fmt(v.get('mean'))}, std={_fmt(v.get('std'))}, n_points={v.get('n_points')}"
+    )
+
+
+def _format_comparison_section(data: dict) -> str | None:
+    if "comparison" not in data:
+        return None
+    comp = data["comparison"]
+    cur, prev = comp.get("current") or {}, comp.get("previous") or {}
+    lines = [
+        "[실측값 비교 결과]",
+        f"Point {cur.get('point_id')}",
+        f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}",
+        f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}",
+    ]
+    if comp.get("delta") is not None:
+        lines.append(f"변화량: {comp['delta']:+.4f} ({comp.get('percent_delta', 0):+.2f}%)")
+    return "\n".join(lines)
+
+
+def _format_sensitivity_section(data: dict) -> str | None:
+    if "sensitivity" not in data:
+        return None
+    sens = data["sensitivity"]
+    dist, summary = sens.get("distribution", {}), sens.get("summary", {})
+    lines = [
+        "[Feature Sensitivity 결과]",
+        f"date={sens.get('date')}, point={sens.get('point_id')}, feature={sens.get('target_feature')}",
+        f"현재 값={_fmt(dist.get('current_value'))} (P05={_fmt(dist.get('p05'))}, P95={_fmt(dist.get('p95'))})",
+        f"Current Prediction={_fmt(summary.get('current_prediction'))}",
+        f"P05 Prediction={_fmt(summary.get('p05_prediction'))}, "
+        f"P95 Prediction={_fmt(summary.get('p95_prediction'))}",
+        f"P05→P95 변화량={summary.get('p05_to_p95_delta', 0):+.4f}",
+    ]
+    if dist.get("out_of_range"):
+        lines.append("주의: 현재 값이 학습 데이터 P05~P95 범위를 벗어납니다.")
+    return "\n".join(lines)
+
+
+def _format_cause_explain_section(data: dict) -> str | None:
+    if "top_contributing_features" not in data and "actual_comparison" not in data:
+        return None
+    lines = ["[원인 분석 결과]"]
+    comp = data.get("actual_comparison")
+    if comp:
+        cur, prev = comp.get("current") or {}, comp.get("previous") or {}
+        lines.append(f"Point {data.get('point_id')}")
+        lines.append(f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}")
+        lines.append(f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}")
+        if comp.get("delta") is not None:
+            lines.append(f"실측 변화량: {comp['delta']:+.4f}")
+
+    top_features = data.get("top_contributing_features") or []
+    if top_features:
+        lines.append("\n주요 기여 Feature (SHAP + 변화량 기준 랭킹):")
+        for row in top_features:
+            lines.append(
+                f"{int(row['rank'])}. {row['feature']}: "
+                f"값 {row['previous_value']:.4f} → {row['current_value']:.4f} "
+                f"(Δ{row['delta']:+.4f}), "
+                f"SHAP {row['previous_shap']:+.4f} → {row['current_shap']:+.4f} "
+                f"(ΔSHAP{row['shap_delta']:+.4f})"
+            )
+
+    for sens in data.get("sensitivity_results") or []:
+        summary = sens["summary"]
+        lines.append(
+            f"\nSensitivity ({sens['target_feature']}): "
+            f"P05~P95 구간에서 예측값이 {summary['p05_to_p95_delta']:+.4f} 변화"
+        )
+    return "\n".join(lines)
+
+
+def _format_mes_section(data: dict) -> str | None:
+    if "mes_result" not in data:
+        return None
+    return _format_mes_result(data["mes_tool_name"], data["mes_result"])
+
+
+# V4 Phase 7: Multi-Source 질문에서는 analysis_data가 여러 Tool의 결과를 동시에
+#담을 수 있다(예: analyze_etch_change + get_mes_lot_summary가 한 질문에서 함께
+# 성공). 기존 if/elif 체인은 첫 번째로 매칭되는 섹션만 반환해 나머지 출처가
+# 조용히 사라지는 버그가 있었다(V4 Phase 7에서 실제로 발견) - 그래서 매칭되는
+# 모든 섹션을 각각 포매팅해 순서대로 이어붙인다. 각 섹션은 서로 다른 데이터
+# 출처([실측 조회 결과]=ANALYSIS, [MOCK MES ...]=MES_DB)이므로 구분된 블록으로
+# 유지해야 provenance가 섞이지 않는다.
+_SECTION_FORMATTERS = [
+    _format_actual_value_section,
+    _format_wafer_average_section,
+    _format_comparison_section,
+    _format_sensitivity_section,
+    _format_cause_explain_section,
+    _format_mes_section,
+]
+
+
 def format_tool_analysis_data(data: dict) -> str:
     """Tool Calling 경로의 analysis_data(list[dict] 기반)를 사람이 읽는 텍스트로 변환한다.
 
     services/analyst/result_formatter.format_analysis_result()와 동일한 수치/문구를
     내지만, 입력이 DataFrame이 아니라 Tool이 이미 JSON화한 list[dict]라는 차이만 반영한다.
+    여러 Tool 결과가 동시에 있으면(Multi-Source) 매칭되는 모든 섹션을 순서대로 이어붙인다.
     """
-    if "actual_value" in data:
-        v = data["actual_value"]
-        basis = "Lot 내 Wafer 평균" if v.get("is_lot_average") else f"Wafer {v.get('wafer_number')}"
-        return (
-            f"[실측 조회 결과]\n"
-            f"date={v.get('date')}, lot={v.get('lot_number')}, point={v.get('point_id')} ({basis})\n"
-            f"Actual Si Etch = {_fmt(v.get('value'))} (n_wafers={v.get('n_wafers')})"
-        )
-    if "wafer_average" in data:
-        v = data["wafer_average"]
-        return (
-            f"[Wafer 평균 조회 결과]\n"
-            f"date={v.get('date')}, lot={v.get('lot_number')}, wafer={v.get('wafer_number')}\n"
-            f"mean={_fmt(v.get('mean'))}, std={_fmt(v.get('std'))}, n_points={v.get('n_points')}"
-        )
-    if "comparison" in data:
-        comp = data["comparison"]
-        cur, prev = comp.get("current") or {}, comp.get("previous") or {}
-        lines = [
-            "[실측값 비교 결과]",
-            f"Point {cur.get('point_id')}",
-            f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}",
-            f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}",
-        ]
-        if comp.get("delta") is not None:
-            lines.append(f"변화량: {comp['delta']:+.4f} ({comp.get('percent_delta', 0):+.2f}%)")
-        return "\n".join(lines)
-    if "sensitivity" in data:
-        sens = data["sensitivity"]
-        dist, summary = sens.get("distribution", {}), sens.get("summary", {})
-        lines = [
-            "[Feature Sensitivity 결과]",
-            f"date={sens.get('date')}, point={sens.get('point_id')}, feature={sens.get('target_feature')}",
-            f"현재 값={_fmt(dist.get('current_value'))} (P05={_fmt(dist.get('p05'))}, P95={_fmt(dist.get('p95'))})",
-            f"Current Prediction={_fmt(summary.get('current_prediction'))}",
-            f"P05 Prediction={_fmt(summary.get('p05_prediction'))}, "
-            f"P95 Prediction={_fmt(summary.get('p95_prediction'))}",
-            f"P05→P95 변화량={summary.get('p05_to_p95_delta', 0):+.4f}",
-        ]
-        if dist.get("out_of_range"):
-            lines.append("주의: 현재 값이 학습 데이터 P05~P95 범위를 벗어납니다.")
-        return "\n".join(lines)
-    if "top_contributing_features" in data or "actual_comparison" in data:
-        lines = ["[원인 분석 결과]"]
-        comp = data.get("actual_comparison")
-        if comp:
-            cur, prev = comp.get("current") or {}, comp.get("previous") or {}
-            lines.append(f"Point {data.get('point_id')}")
-            lines.append(f"이전 ({prev.get('date')}): {_fmt(prev.get('value'))}")
-            lines.append(f"현재 ({cur.get('date')}): {_fmt(cur.get('value'))}")
-            if comp.get("delta") is not None:
-                lines.append(f"실측 변화량: {comp['delta']:+.4f}")
-
-        top_features = data.get("top_contributing_features") or []
-        if top_features:
-            lines.append("\n주요 기여 Feature (SHAP + 변화량 기준 랭킹):")
-            for row in top_features:
-                lines.append(
-                    f"{int(row['rank'])}. {row['feature']}: "
-                    f"값 {row['previous_value']:.4f} → {row['current_value']:.4f} "
-                    f"(Δ{row['delta']:+.4f}), "
-                    f"SHAP {row['previous_shap']:+.4f} → {row['current_shap']:+.4f} "
-                    f"(ΔSHAP{row['shap_delta']:+.4f})"
-                )
-
-        for sens in data.get("sensitivity_results") or []:
-            summary = sens["summary"]
-            lines.append(
-                f"\nSensitivity ({sens['target_feature']}): "
-                f"P05~P95 구간에서 예측값이 {summary['p05_to_p95_delta']:+.4f} 변화"
-            )
-        return "\n".join(lines)
-
-    if "mes_result" in data:
-        return _format_mes_result(data["mes_tool_name"], data["mes_result"])
-
-    return "[표시할 구조화 분석 결과 없음]"
+    sections = [fmt(data) for fmt in _SECTION_FORMATTERS]
+    sections = [s for s in sections if s is not None]
+    if not sections:
+        return "[표시할 구조화 분석 결과 없음]"
+    return "\n\n".join(sections)
 
 
 def _format_mes_result(tool_name: str, mes_result: dict) -> str:
@@ -232,17 +276,33 @@ def _summarize_tool_result(tool_result) -> str:
     return text if len(text) <= 300 else text[:300] + "...(truncated)"
 
 
+def _source_type_for_tool(tool_name: str) -> str:
+    """ToolCallTrace.source_type 값을 Tool 이름으로 결정한다(ANALYSIS/MES_DB/RAG 중 하나)."""
+    if tool_name in _MES_TOOL_NAMES:
+        return "MES_DB"
+    if tool_name in _RAG_TOOL_NAMES:
+        return "RAG"
+    return "ANALYSIS"
+
+
 def run_tool_calling(
     question: str,
     intent: Intent,
     entities: ParsedEntities,
     llm: BaseChatModel,
+    needs_rag: bool = False,
+    needs_mes: bool = False,
 ) -> tuple[AnalysisResult | None, list[dict], list[ToolCallTrace], dict]:
     """Intent Policy로 제한된 Tool만 LLM에 노출해 실제 LangChain Tool Calling을 수행한다.
 
     흐름: Human -> AI(tool_calls 생성) -> Tool 실행 -> ToolMessage -> (필요 시) AI 재호출.
     자유 ReAct가 아니라 "Intent -> allowed tools -> 1회 선택 -> 실행"으로 제한한다
     (멀티스텝 추론 루프 없음 - 이번 Phase 범위는 단일 selection/execution이다).
+
+    V4 Phase 7: needs_rag/needs_mes는 Intent.MIXED일 때만 의미를 가진다(어떤
+    데이터 소스 Tool 조합을 추가로 노출할지 agent.tool_policy.get_allowed_tools()가
+    결정하는 데 쓰임). 멀티스텝 루프가 아니므로 LLM은 한 번의 tool_calls 응답에서
+    필요한 Tool들을 모두 선택해야 한다(Analysis+MES+RAG 최대 3개까지).
 
     반환:
         (AnalysisResult | None, rag_chunks, tool_calls, llm_call_stats)
@@ -256,7 +316,7 @@ def run_tool_calling(
           "second_call_ms": float | None} - V4 Phase 3 평가에서 LLM Call Count/
           Latency Baseline을 측정하기 위한 계측치(Known Limitation인 2차 호출 포함).
     """
-    allowed_tools = get_allowed_tools(intent)
+    allowed_tools = get_allowed_tools(intent, needs_rag=needs_rag, needs_mes=needs_mes)
     if not allowed_tools:
         return None, [], [], {"llm_call_count": 0, "first_call_ms": None, "second_call_ms": None}
 
@@ -302,6 +362,7 @@ def run_tool_calling(
                     allowed=False,
                     success=False,
                     status="FORBIDDEN",
+                    source_type=_source_type_for_tool(tool_name),
                     error_type="TOOL_NOT_ALLOWED_FOR_INTENT",
                 )
             )
@@ -320,6 +381,7 @@ def run_tool_calling(
                     allowed=True,
                     success=False,
                     status="ERROR",
+                    source_type=_source_type_for_tool(tool_name),
                     latency_ms=round(latency_ms, 1),
                     error_type=str(exc),
                 )
@@ -369,6 +431,7 @@ def run_tool_calling(
                 allowed=True,
                 success=not is_error_result and bool(tool_result),
                 status=status,
+                source_type=_source_type_for_tool(tool_name),
                 tool_result_summary=_summarize_tool_result(tool_result),
                 latency_ms=round(latency_ms, 1),
             )

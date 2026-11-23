@@ -29,6 +29,15 @@ class ParsedQuery(BaseModel):
     equipment_id: str | None = Field(default=None, description="설비 ID, 없으면 null")
     recipe_id: str | None = Field(default=None, description="Recipe ID, 없으면 null")
     needs_rag: bool = Field(default=False, description="지식/문서 검색이 필요한지 여부")
+    needs_mes: bool = Field(
+        default=False,
+        description=(
+            "Mock MES DB(장비/Recipe/설비 이벤트/수율) 조회가 함께 필요한지 여부. "
+            "V4 Phase 7: 질문이 BOSCH 분석/RAG와 MES 정보를 동시에 요구하면 true로 "
+            "설정한다(예: 'Lot 7 수율이 낮은데 Point 3 변화도 같이 봐줘'). MES_LOOKUP "
+            "intent에서는 이 필드가 항상 true로 취급된다."
+        ),
+    )
 
 
 class AgentResponse(BaseModel):
@@ -68,7 +77,13 @@ class AgentResponse(BaseModel):
     )
     tool_calls: list[ToolCallTrace] = Field(
         default_factory=list,
-        description="LLM이 Tool Policy로 제한된 후보 중 실제로 선택/호출한 LangChain Tool 기록",
+        description=(
+            "LLM이 Tool Policy로 제한된 후보 중 실제로 선택/호출한 LangChain Tool 기록. "
+            "V4 Phase 7: ToolCallTrace.source_type(ANALYSIS|MES_DB|RAG)이 이 리스트를 "
+            "그대로 Multi-Source Evidence로 쓸 수 있게 한다 - 별도 Evidence 클래스를 "
+            "새로 만들지 않고, 이미 존재하는 tool_name/arguments/status/latency_ms에 "
+            "source_type만 추가해 과도한 설계를 피했다."
+        ),
     )
     retrieval: RetrievalTrace | None = Field(
         default=None, description="RAG 검색을 시도했다면 그 결과(NOT_NEEDED면 None)"

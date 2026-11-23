@@ -110,6 +110,8 @@ class ResolvedIntent:
     entities: ParsedEntities
     trace: RoutingTrace
     fallback_result: AnalysisResult | None = None
+    needs_rag: bool = False
+    needs_mes: bool = False
 
 
 def resolve_intent_and_entities(
@@ -163,8 +165,21 @@ def resolve_intent_and_entities(
     # 있으면 MIXED로 승격한다(dispatch()의 MIXED 처리는 CAUSE_EXPLAIN + needs_rag=True와
     # 동일하므로 안전). date/point가 없는 순수 지식 질문은 KNOWLEDGE_RAG로 그대로 둔다
     # (계획서 원칙: RAG는 구조화 분석 대상이 없을 때만 선택).
-    has_structured_target = bool(entities.date and entities.point_id)
-    if parsed.needs_rag and has_structured_target and parsed.intent != Intent.MIXED:
+    #
+    # V4 Phase 7: needs_mes도 동일한 승격 원칙을 따른다. "질문 유형(Intent)"과
+    # "필요 데이터 소스(needs_rag/needs_mes)"를 분리한다는 설계 - MIXED라는 Intent
+    # 이름 하나에 모든 조합 의미를 담지 않고, MIXED + needs_rag/needs_mes 플래그
+    # 조합으로 Analysis/MES/RAG 중 필요한 조합을 표현한다(agent/tool_policy.py가
+    # 이 플래그들을 보고 실제 allowed_tools를 동적으로 구성한다).
+    #
+    # 승격 대상("분석할 무언가가 있다")은 date+point(BOSCH 구조화 분석 대상) 또는
+    # lot_number(MES 조회 대상) 중 하나라도 있으면 된다 - "Lot 3에서 RF 관련
+    # 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘"처럼 date/point
+    # 없이 lot_number만으로 MES+RAG 조합을 요구하는 질문도 MIXED로 승격돼야
+    # 하기 때문이다(V4 Phase 7에서 실제로 발견: has_structured_target을 date+point로만
+    # 좁히면 이런 MES+RAG 질문이 MES_LOOKUP 단독으로 묶여 RAG Tool이 노출되지 않는다).
+    has_structured_target = bool(entities.date and entities.point_id) or bool(entities.lot_number)
+    if (parsed.needs_rag or parsed.needs_mes) and has_structured_target and parsed.intent != Intent.MIXED:
         intent = Intent.MIXED
     else:
         intent = parsed.intent
@@ -175,7 +190,11 @@ def resolve_intent_and_entities(
         parsed_query=parsed,
         rule_intent_for_debug=rule_intent,
     )
-    return ResolvedIntent(intent, entities, trace)
+    return ResolvedIntent(
+        intent, entities, trace,
+        needs_rag=parsed.needs_rag or intent == Intent.MIXED,
+        needs_mes=parsed.needs_mes or intent == Intent.MES_LOOKUP,
+    )
 
 
 def route_question_structured(

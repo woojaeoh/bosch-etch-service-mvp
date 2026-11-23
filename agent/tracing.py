@@ -57,6 +57,15 @@ class ToolCallTrace(BaseModel):
     allowed: bool = Field(description="Tool Policy가 이 tool_name을 해당 intent에서 허용했는지")
     success: bool
     status: str = Field(description="SUCCESS | EMPTY | INVALID_INPUT | FORBIDDEN | ERROR")
+    source_type: str = Field(
+        default="ANALYSIS",
+        description=(
+            "이 Tool이 어떤 데이터 소스에 속하는지: ANALYSIS(BOSCH 공개 데이터셋 분석) | "
+            "MES_DB(Mock MES PostgreSQL) | RAG(ChromaDB 문서 검색). V4 Phase 7: Multi-Source "
+            "질문에서 호출 순서/소스별 성공 여부를 한 눈에 구분하기 위한 최소 필드 - 별도 "
+            "Evidence 클래스를 새로 만들지 않고 이 필드만 추가했다."
+        ),
+    )
     tool_result_summary: str | None = None
     latency_ms: float | None = None
     error_type: str | None = None

@@ -25,3 +25,19 @@ def resolve_lot_number_from_bosch_date(bosch_date: str) -> int | None:
 
     lot = repository.get_lot_by_date(process_date)
     return lot["lot_number"] if lot else None
+
+
+def resolve_bosch_date_from_lot_number(lot_number: int) -> str | None:
+    """Mock MES lot_number를 BOSCH 공개 데이터셋 날짜 형식('YYYY_MM_DD')으로 변환한다
+    (resolve_lot_number_from_bosch_date()의 역방향).
+
+    PostgreSQL의 lot.process_date를 조회해서 결정하며, LLM이 lot_number를 보고
+    날짜를 추론하게 하지 않는다. 해당 lot_number가 없으면 None을 반환한다.
+    """
+    if isinstance(lot_number, bool) or not isinstance(lot_number, int):
+        return None
+
+    lot = repository.get_lot_by_number(lot_number)
+    if lot is None:
+        return None
+    return lot["process_date"].replace("-", "_")
