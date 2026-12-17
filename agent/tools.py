@@ -204,10 +204,16 @@ _TROUBLESHOOTING_DOCUMENT_TYPES = ["troubleshooting"]
 
 @tool
 def search_technical_documents(query: str, top_k: int = 4) -> list[dict]:
-    """공정/모델링 기술 문서, 공정 표준, 설비 매뉴얼, 결함 리포트를 의미 검색한다.
+    """Recipe 변경 절차, 설비 알람 대응 절차, 과거 결함(Defect) 사례 리포트를 의미 검색한다.
 
-    document_type이 technical_document/process_standard/equipment_manual/defect_report인
-    문서만 대상으로 한다 (troubleshooting 사례는 search_troubleshooting_cases 사용).
+    document_type이 process_standard/equipment_manual/defect_report인 문서만
+    대상으로 한다. 특정 증상(Chamber Pressure Drift, RF Reflected Power 상승,
+    Helium Backside Pressure 이상 등)이 발생했을 때 "무엇을 점검해야 하는지"를
+    묻는 질문은 이 Tool이 아니라 search_troubleshooting_cases를 써야 한다 -
+    그런 증상별 점검 가이드는 전부 troubleshooting 문서이며 이 Tool의 검색
+    대상에 포함되지 않는다. 이 Tool은 "Recipe를 바꾸려면 어떤 절차를 거쳐야
+    하나", "설비 알람이 울리면 어떤 순서로 대응하나", "과거에 있었던 특정
+    결함 사례가 어땠나" 같은 질문에 적합하다.
     반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
     (distance 작을수록 유사, 문서 원문 그대로)
     """
@@ -216,9 +222,16 @@ def search_technical_documents(query: str, top_k: int = 4) -> list[dict]:
 
 @tool
 def search_troubleshooting_cases(query: str, top_k: int = 4) -> list[dict]:
-    """과거 Troubleshooting 사례 문서를 의미 검색한다.
+    """특정 증상/이상 현상이 발생했을 때 확인해야 할 점검 항목을 의미 검색한다.
 
-    document_type이 troubleshooting인 문서만 대상으로 한다.
+    document_type이 troubleshooting인 문서만 대상으로 한다. "Chamber Pressure
+    Drift", "RF Reflected Power가 높아짐", "Helium Backside Pressure 이상" 같은
+    증상/장애명 자체를 단독으로 묻는 질문("~는 어떤 증상이야?", "~가 발생하면
+    무엇을 확인해야 하나?")에는 이 Tool을 우선 고려하라(search_technical_documents가
+    아니다). 질문이 공정 데이터 분석, MES 조회 등 다른 요청과 함께 증상/장애명을
+    언급하는 경우(MIXED 질문)에는 이 Tool 호출에 더해 그 다른 요청에 필요한
+    Tool도 반드시 함께 호출하라 - 두 종류의 Tool을 모두 호출하는 것이 정답이며,
+    하나를 호출한다고 다른 하나를 생략해서는 안 된다.
     반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
     (distance 작을수록 유사, 문서 원문 그대로)
     """

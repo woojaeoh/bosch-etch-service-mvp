@@ -1,0 +1,249 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- /Users/mac/Downloads/bosch_etch_service_mvp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/mac/Downloads/bosch_etch_service_mvp
+plugins: langsmith-0.12.2, anyio-4.15.1
+collecting ... collected 53 items
+
+tests/test_agent_runtime.py::test_value_lookup_success PASSED            [  1%]
+tests/test_agent_runtime.py::test_invalid_point_triggers_rule_fallback PASSED [  3%]
+tests/test_agent_runtime.py::test_cause_explain_returns_structured_analysis PASSED [  5%]
+tests/test_agent_runtime.py::test_mixed_question_returns_structured_and_rag_sources FAILED [  7%]
+tests/test_router.py::test_structured_router_evaluation PASSED           [  9%]
+tests/test_tool_policy.py::test_every_allowed_tool_is_a_known_tool PASSED [ 11%]
+tests/test_tool_policy.py::test_value_lookup_allows_only_get_wafer_measurement PASSED [ 13%]
+tests/test_tool_policy.py::test_change_compare_allows_only_compare_etch_depth PASSED [ 15%]
+tests/test_tool_policy.py::test_cause_explain_allows_only_analyze_etch_change PASSED [ 16%]
+tests/test_tool_policy.py::test_sensitivity_allows_only_run_feature_sensitivity PASSED [ 18%]
+tests/test_tool_policy.py::test_knowledge_rag_allows_both_search_tools PASSED [ 20%]
+tests/test_tool_policy.py::test_mixed_default_allows_only_analyze_etch_change PASSED [ 22%]
+tests/test_tool_policy.py::test_mixed_with_needs_rag_allows_analysis_and_rag_tools PASSED [ 24%]
+tests/test_tool_policy.py::test_mixed_with_needs_mes_allows_analysis_and_mes_tools PASSED [ 26%]
+tests/test_tool_policy.py::test_mixed_with_needs_rag_and_needs_mes_allows_all_three_sources PASSED [ 28%]
+tests/test_tool_policy.py::test_unknown_intent_allows_no_tools PASSED    [ 30%]
+tests/test_tool_policy.py::test_get_feature_contributions_excluded_from_every_intent PASSED [ 32%]
+tests/test_tool_policy.py::test_undefined_intent_like_value_defaults_to_empty PASSED [ 33%]
+tests/test_tool_policy.py::test_mes_lookup_allows_only_mes_tools PASSED  [ 35%]
+tests/test_tool_policy.py::test_mes_tools_excluded_from_every_non_mes_intent_by_default PASSED [ 37%]
+tests/test_tool_policy.py::test_bosch_analysis_and_rag_tools_excluded_from_mes_lookup PASSED [ 39%]
+tests/test_mes_tools_unit.py::test_get_mes_lot_summary_success PASSED    [ 41%]
+tests/test_mes_tools_unit.py::test_get_mes_equipment_events_success_with_empty_list PASSED [ 43%]
+tests/test_mes_tools_unit.py::test_get_mes_recipe_not_found PASSED       [ 45%]
+tests/test_mes_tools_unit.py::test_get_mes_yield_invalid_input_is_caught PASSED [ 47%]
+tests/test_mes_tools_unit.py::test_db_connection_error_does_not_leak_stack_trace PASSED [ 49%]
+tests/test_mes_tools_unit.py::test_all_mes_tools_have_mes_prefix_in_name PASSED [ 50%]
+tests/test_mes_tools_unit.py::test_all_mes_tools_docstring_mentions_mock PASSED [ 52%]
+tests/test_mes_tools_unit.py::test_tool_invoke_type_error_is_caught_by_tool_calling_boundary PASSED [ 54%]
+tests/test_mes_tools_integration.py::test_get_mes_lot_summary_tool_against_real_db PASSED [ 56%]
+tests/test_mes_tools_integration.py::test_get_mes_equipment_events_tool_against_real_db PASSED [ 58%]
+tests/test_mes_tools_integration.py::test_get_mes_recipe_tool_against_real_db PASSED [ 60%]
+tests/test_mes_tools_integration.py::test_get_mes_yield_tool_against_real_db PASSED [ 62%]
+tests/test_mes_tools_integration.py::test_get_mes_lot_summary_tool_not_found_against_real_db PASSED [ 64%]
+tests/test_mes_tools_integration.py::test_date_to_lot_mapping_matches_mes_tool_result PASSED [ 66%]
+tests/test_mes_repository.py::test_db_connection_succeeds PASSED         [ 67%]
+tests/test_mes_repository.py::test_get_equipment_returns_known_row_with_provenance PASSED [ 69%]
+tests/test_mes_repository.py::test_get_equipment_unknown_id_returns_none PASSED [ 71%]
+tests/test_mes_repository.py::test_get_lot_by_number_returns_known_scenario PASSED [ 73%]
+tests/test_mes_repository.py::test_get_lot_by_date_matches_get_lot_by_number PASSED [ 75%]
+tests/test_mes_repository.py::test_get_lot_by_number_nonexistent_returns_none PASSED [ 77%]
+tests/test_mes_repository.py::test_get_wafers_by_lot_returns_ten_wafers_in_order PASSED [ 79%]
+tests/test_mes_repository.py::test_get_wafers_by_lot_nonexistent_returns_empty_list PASSED [ 81%]
+tests/test_mes_repository.py::test_get_equipment_events_by_lot_returns_seeded_alarms PASSED [ 83%]
+tests/test_mes_repository.py::test_get_equipment_events_by_lot_normal_lot_has_no_events PASSED [ 84%]
+tests/test_mes_repository.py::test_get_equipment_events_by_date_matches_by_lot PASSED [ 86%]
+tests/test_mes_repository.py::test_get_recipe_by_lot_returns_expected_recipe PASSED [ 88%]
+tests/test_mes_repository.py::test_get_yield_by_lot_returns_expected_rate PASSED [ 90%]
+tests/test_mes_repository.py::test_get_yield_by_lot_nonexistent_returns_none PASSED [ 92%]
+tests/test_mes_repository.py::test_get_lot_summary_joins_lot_equipment_recipe_yield PASSED [ 94%]
+tests/test_mes_repository.py::test_get_lot_summary_nonexistent_returns_none PASSED [ 96%]
+tests/test_mes_repository.py::test_invalid_lot_number_type_raises_invalid_input_error PASSED [ 98%]
+tests/test_mes_repository.py::test_invalid_date_format_raises_invalid_input_error PASSED [100%]
+
+=================================== FAILURES ===================================
+____________ test_mixed_question_returns_structured_and_rag_sources ____________
+
+    def test_mixed_question_returns_structured_and_rag_sources():
+        """구조화 분석 + RAG 근거가 모두 필요한 MIXED 질문은 analysis_result와 sources가
+        둘 다 채워져야 한다.
+    
+        Phase 2(V3) 추가 검증: retrieval.status가 SUCCESS로 채워지고, retrieval.sources와
+        AgentResponse.sources가 같은 검색 결과를 가리켜야 한다.
+    
+        V4 Phase 2: MIXED는 analyze_etch_change + search_troubleshooting_cases 두 Tool을
+        LLM이 한 번에 선택해야 한다(allowed_tools에 둘 다 포함돼 있으므로 둘 중 필요한
+        것을 고르게 하는 설계 - agent/tool_policy.py 참고).
+        """
+        response = run_agent_query(
+            "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘."
+        )
+    
+        assert response.intent == "MIXED"
+        assert response.routing_source == "structured_router"
+>       assert response.analysis_result
+E       AssertionError: assert {}
+E        +  where {} = AgentResponse(request_id='316ae7db-8364-4760-9f4b-97ae5f5cf9ca', question='7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.', answer='7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례를 분석해보겠습니다.\n\n먼저, 7월 9일 Point 3이 증가한 현상은 RF Reflected Power의 상승과 관련이 있을 수 있습니다. RF Reflected Power의 상승은 Troubleshooting 문서에서 대표 증상으로 언급되어 있으며, 이는 Etch Depth의 편차 증가와 Center/Edge spatial variation의 증가와 같은 문제를 동반할 수 있습니다.\n\n참고 문서에서는 RF Reflected Power의 상승이 단순히 원인을 자동으로 확정하지 못한다는 점을 강조하고 있습니다. 따라서, 7월 9일 Point 3의 증가가 RF Reflected Power 상승의 직접적인 원인임을 단정하기는 어렵습니다. 그러나 RF Reflected Power의 상승은 Etch Depth의 편차와 Center/Edge spatial variation의 증가와 같은 문제를 유발할 수 있는 요인으로 보입니다.\n\n이와 관련된 Troubleshooting 사례는 다음과 같습니다:\n1. Forward Power가 정상인지 확인해야 합니다.\n2. Reflected Power가 순간 spike인지 지속적인 변화인지 구분해야 합니다.\n3. 직전 정상 Lot과 동일한 Recipe를 확인해야 합니다.\n4. Pressure, Gas Flow, Matching 관련 신호의 변화를 같은 시간축에서 비교해야 합니다.\n5. 최근 PM/Cleaning/Seasoning 이력을 확인해야 합니다.\n\n이러한 점검 과정을 통해 7월 9일 Point 3의 증가와 RF Reflected Power 상승 사이의 관계를 더 명확히 파악할 수 있을 것입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.', intent='MIXED', entities={'date': '2024_07_09', 'lot_number': None, 'wafer_number': None, 'point_id': 'Po...cument_type': 'troubleshooting', 'title': 'Backside Helium Pressure Fault Guide', 'document_id': 'TS-ETCH-003'}, {'text': 'RF Reflected Power High Troubleshooting Guide\n> **Mock Internal Knowledge Base**\n> 이 문서는 공개 데이터 기반 프로젝트를 위해 만든 가상의 사내 문서입니다.\n> 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다.\n> 아래 원인과 조치는 점검 후보이며 실제 인과관계를 확정하지 않습니다.', 'source': 'ETCH_RF_REFLECTED_POWER_HIGH.md', 'heading': 'RF Reflected Power High Troubleshooting Guide', 'distance': 13.903663635253906, 'document_type': 'troubleshooting', 'title': 'RF Reflected Power High Troubleshooting Guide', 'document_id': 'TS-ETCH-001'}, {'text': '대표 증상\n- Reflected Power의 지속적 상승 또는 반복 spike\n- 동일 Recipe에서 Lot 간 Etch Depth 편차 증가\n- Center/Edge spatial variation 증가\n- Plasma ignition 이후 안정화 지연\n- Pressure/Gas/Matching 관련 신호의 동시 변화', 'source': 'ETCH_RF_REFLECTED_POWER_HIGH.md', 'heading': '대표 증상', 'distance': 13.907867431640625, 'document_type': 'troubleshooting', 'title': 'RF Reflected Power High Troubleshooting Guide', 'document_id': 'TS-ETCH-001'}], measurements={}, status='PARTIAL_SUCCESS', error_type=None, timings={'structured_path_ms': 15645.0, 'retrieval_ms': 7187.9, 'generation_ms': 18851.2, 'total_ms': 34508.9}).analysis_result
+
+tests/test_agent_runtime.py:133: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-17 19:15:13.863 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6812.05it/s]
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:479 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+WARNING  huggingface_hub.utils._http:_http.py:965 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+=============================== warnings summary ===============================
+venv/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128
+  /Users/mac/Downloads/bosch_etch_service_mvp/venv/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_agent_runtime.py::test_mixed_question_returns_structured_and_rag_sources
+============= 1 failed, 52 passed, 1 warning in 163.32s (0:02:43) ==============
+=== PYTEST_DONE ===
+2026-12-17 19:17:03.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.270 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:03.271 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.120 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:17:07.146 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.146 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:17:07.146 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.151 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.157 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.162 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.162 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:17:07.163 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.168 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.168 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:17:07.168 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:17:07.168 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:18:55.483 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PASS] TC_VL_01 (VALUE_LOOKUP) - 7월 9일 Point 3의 실제 Etch Depth는 얼마야?
+[PASS] TC_VL_02 (VALUE_LOOKUP) - 8월 1일 Point 10 값 보여줘
+[PASS] TC_VL_03 (VALUE_LOOKUP) - Point 99 식각 깊이 알려줘
+[PASS] TC_CC_01 (CHANGE_COMPARE) - 7월 9일 Point 5는 이전 대비 얼마나 올랐어
+[PASS] TC_CC_02 (CHANGE_COMPARE) - 8월 5일 Point 20 이전과 비교해줘
+[PASS] TC_CC_03 (CHANGE_COMPARE) - 7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?
+[PASS] TC_CE_01 (CAUSE_EXPLAIN) - 7월 9일 Point 3이 왜 올랐어?
+[PASS] TC_CE_02 (CAUSE_EXPLAIN) - 8월 21일 Point 1이 왜 이런 값이 나왔는지 설명해줘
+[PASS] TC_SN_01 (SENSITIVITY) - 7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?
+[PASS] TC_SN_02 (SENSITIVITY) - 8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7810.33it/s]
+[FAIL] TC_KR_01 (KNOWLEDGE_RAG) - Chamber Pressure Drift는 어떤 증상이야?
+[PASS] TC_KR_02 (KNOWLEDGE_RAG) - RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?
+[FAIL] TC_MX_01 (MIXED) - 7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.
+[FAIL] TC_MX_02 (MIXED) - 8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘
+[PASS] TC_FORBID_01 (VALUE_LOOKUP) - 7월 9일 Point 3의 SHAP 기여도를 feature별로 자세히 수치로 보여줘
+
+=== Overall KPI ===
+{
+  "n_cases": 15,
+  "n_pass": 12,
+  "n_fail": 3,
+  "overall_pass_rate": 0.8,
+  "actual_tool_call_accuracy": 0.8,
+  "required_tool_recall": 0.8,
+  "forbidden_tool_call_attempt_rate": 0.0,
+  "wrong_argument_rate": 0.0,
+  "unnecessary_tool_call_rate": 0.0,
+  "average_tool_calls_per_query": 1,
+  "llm_call_count_baseline": {
+    "mean": 2,
+    "values": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "first_llm_call_latency_ms_baseline": {
+    "mean": 2479.8,
+    "p95": 2563.6
+  },
+  "second_llm_call_latency_ms_baseline": {
+    "mean": 6566.6,
+    "p95": 13174.4,
+    "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+  }
+}
+
+결과 저장: /Users/mac/Downloads/bosch_etch_service_mvp/tests/evaluation/results/tool_calling_eval_baseline.json
+=== TOOL_CALLING_EVAL_DONE ===
+2026-12-17 19:19:44.349 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.349 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.350 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:44.351 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.163 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:19:48.189 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.189 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:19:48.189 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.194 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.200 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.205 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.205 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:19:48.206 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.211 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.211 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:19:48.211 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-17 19:19:48.212 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-17 19:21:07.786 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PASS] MS_AM_01 (Analysis+MES) - 7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3의 MES 정보도 같이 알려줘
+[FAIL] MS_AM_02 (Analysis+MES) - Lot 7 수율이 낮은데 8월 5일 Point 3 식각 변화도 같이 봐줘
+[FAIL] MS_AM_03 (Analysis+MES) - 7월 19일 Point 3이 왜 바뀌었는지 분석하고 Lot 5에 적용된 Recipe도 알려줘
+[PASS] MS_AM_04 (Analysis+MES) - 8월 21일 Point 3 변화 원인을 분석하고 Lot 9 설비 이벤트도 확인해줘
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14136.35it/s]
+[PASS] MS_MR_01 (MES+RAG) - Lot 3에서 RF 관련 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘
+[FAIL] MS_MR_02 (MES+RAG) - Lot 7의 설비 이벤트를 확인하고 Helium Backside 관련 문서도 찾아줘
+[FAIL] MS_MR_03 (MES+RAG) - Lot 5 수율이 어땠는지 알려주고 Pressure Drift 대응 문서도 같이 찾아줘
+[FAIL] MS_MR_04 (MES+RAG) - Lot 9에 적용된 Recipe를 확인하고 Recipe 변경 관련 가이드 문서도 찾아줘
+[FAIL] MS_AMR_01 (Analysis+MES+RAG) - 7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3 설비 이벤트와 관련 Troubleshooting 문서까지 같이 확인해줘
+[FAIL] MS_AMR_02 (Analysis+MES+RAG) - 8월 5일 Point 3 변화를 분석하고, Lot 7 설비 이벤트와 Helium Backside 문서까지 같이 봐줘
+[FAIL] MS_AMR_03 (Analysis+MES+RAG) - 7월 19일 Point 3 변화 원인을 분석하고 Lot 5 수율과 Pressure Drift 문서도 같이 확인해줘
+[FAIL] MS_AMR_04 (Analysis+MES+RAG) - 8월 21일 Point 3이 왜 변했는지 분석하고, Lot 9에 적용된 Recipe와 관련 가이드 문서까지 알려줘
+[PASS] MS_FAIL_01 (FailureInjection) - 7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3의 MES 정보도 같이 알려줘
+[PASS] MS_FAIL_02 (FailureInjection) - Lot 3에서 RF 관련 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘
+[FAIL] MS_FAIL_03 (FailureInjection) - 7월 23일 Point 3이 왜 변했는지 분석하고, Lot 3 설비 이벤트도 같이 확인해줘
+
+=== Overall KPI (normal cases) ===
+{
+  "n_cases": 12,
+  "n_pass": 3,
+  "n_fail": 9,
+  "overall_pass_rate": 0.25,
+  "actual_tool_call_accuracy": 0.25,
+  "required_tool_recall": 0.25,
+  "required_source_recall": 0.3333,
+  "source_attribution_accuracy": 1.0,
+  "forbidden_tool_call_attempt_rate": 0.0,
+  "wrong_argument_rate": 0.0,
+  "average_tool_calls_per_query": 1.8
+}
+
+=== Partial Failure Handling Accuracy ===
+0.6666666666666666
+
+결과 저장: /Users/mac/Downloads/bosch_etch_service_mvp/tests/evaluation/results/multi_source_eval_baseline.json
+=== MULTI_SOURCE_EVAL_DONE ===

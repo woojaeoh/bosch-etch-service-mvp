@@ -27,6 +27,7 @@ Ground Truth 기반으로 측정하는 것이다. Phase 7에서 "Router 다중 �
     ollama serve &
     docker ps --filter name=bosch-mes-postgres
     python tests/evaluation/run_quality_eval.py
+    python tests/evaluation/run_quality_eval.py --cases quality_eval_holdout_cases.json --out results/quality_eval_holdout_baseline.json
 """
 
 from __future__ import annotations
@@ -46,8 +47,14 @@ from agent.router import resolve_intent_and_entities  # noqa: E402
 from agent.runtime import run_agent_query  # noqa: E402
 from agent.tool_calling import run_tool_calling  # noqa: E402
 
-CASES_PATH = Path(__file__).parent / "quality_eval_cases.json"
-RESULT_PATH = Path(__file__).parent / "results" / "quality_eval_baseline.json"
+def _arg_value(flag: str, default: str) -> str:
+    if flag in sys.argv:
+        return sys.argv[sys.argv.index(flag) + 1]
+    return default
+
+
+CASES_PATH = Path(__file__).parent / _arg_value("--cases", "quality_eval_cases.json")
+RESULT_PATH = Path(__file__).parent / _arg_value("--out", "results/quality_eval_baseline.json")
 
 _SOURCE_BY_TOOL = {
     "get_wafer_measurement": "ANALYSIS",

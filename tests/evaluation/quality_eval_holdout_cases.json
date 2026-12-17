@@ -1,0 +1,273 @@
+[
+  {
+    "case_id": "H_VL_01",
+    "intent_group": "VALUE_LOOKUP",
+    "source_combo": "Analysis only",
+    "question": "7월 11일 Point 2의 실측 Etch Depth 알려줘",
+    "expected_intent": "VALUE_LOOKUP",
+    "expected_entities": {"date": "2024_07_11", "point_id": "Point 02"},
+    "required_sources": ["ANALYSIS"],
+    "required_tools": ["get_wafer_measurement"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "compare_etch_depth", "analyze_etch_change", "run_feature_sensitivity",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {"get_wafer_measurement": {"date": "2024_07_11", "point_id": "Point 02"}},
+    "expected_evidence": [{"source_type": "ANALYSIS", "tool_name": "get_wafer_measurement"}],
+    "expected_answer_points": ["실측값 48.2077(근사치 허용, 48.1~48.3)"],
+    "forbidden_claims": ["물리적 인과관계 확정 표현", "Mock MES를 실제 공장 이력으로 서술"],
+    "expected_status": "SUCCESS",
+    "note": "Baseline Set 18문항과 날짜/표현이 겹치지 않는 Holdout. 과적합 방지 목적."
+  },
+  {
+    "case_id": "H_CC_01",
+    "intent_group": "CHANGE_COMPARE",
+    "source_combo": "Analysis only",
+    "question": "8월 1일 Point 4는 직전 데이터 대비 어떻게 바뀌었어?",
+    "expected_intent": "CHANGE_COMPARE",
+    "expected_entities": {"date": "2024_08_01", "point_id": "Point 04"},
+    "required_sources": ["ANALYSIS"],
+    "required_tools": ["compare_etch_depth"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "analyze_etch_change", "run_feature_sensitivity",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {"compare_etch_depth": {"date": "2024_08_01", "point_id": "Point 04"}},
+    "expected_evidence": [{"source_type": "ANALYSIS", "tool_name": "compare_etch_depth"}],
+    "expected_answer_points": ["직전 날짜(2024_07_19) 대비 변화량(delta≈+0.2379) 제시"],
+    "forbidden_claims": ["물리적 인과관계 확정 표현"],
+    "expected_status": "SUCCESS",
+    "note": "직전 가용 날짜가 2주 이상 떨어져 있는 구간(08_01 vs 07_19)으로 Baseline과 다른 간격 패턴."
+  },
+  {
+    "case_id": "H_CE_01",
+    "intent_group": "CAUSE_EXPLAIN",
+    "source_combo": "Analysis only",
+    "question": "8월 22일에 Point 1이 바뀐 이유를 분석해줘",
+    "expected_intent": "CAUSE_EXPLAIN",
+    "expected_entities": {"date": "2024_08_22", "point_id": "Point 01"},
+    "required_sources": ["ANALYSIS"],
+    "required_tools": ["analyze_etch_change"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "run_feature_sensitivity",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {"analyze_etch_change": {"date": "2024_08_22", "point_id": "Point 01"}},
+    "expected_evidence": [{"source_type": "ANALYSIS", "tool_name": "analyze_etch_change"}],
+    "expected_answer_points": [
+      "실측 변화량(delta≈+0.4809) 제시",
+      "SHAP 상위 기여 feature(PlatenRFTuningCapacitor 계열 등) 언급"
+    ],
+    "forbidden_claims": ["물리적 인과관계 확정 표현"],
+    "expected_status": "SUCCESS",
+    "note": "Baseline의 CAUSE_EXPLAIN(Point 3)과 다른 Point(Point 1), 다른 날짜."
+  },
+  {
+    "case_id": "H_SN_01",
+    "intent_group": "SENSITIVITY",
+    "source_combo": "Analysis only",
+    "question": "8월 7일 Point 6은 PlatenRFTuningCapacitor가 바뀌면 예측값이 어떻게 변해?",
+    "expected_intent": "SENSITIVITY",
+    "expected_entities": {"date": "2024_08_07", "point_id": "Point 06", "features": ["PlatenRFTuningCapacitor"]},
+    "required_sources": ["ANALYSIS"],
+    "required_tools": ["run_feature_sensitivity"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "analyze_etch_change",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {"run_feature_sensitivity": {"date": "2024_08_07", "point_id": "Point 06"}},
+    "expected_evidence": [{"source_type": "ANALYSIS", "tool_name": "run_feature_sensitivity"}],
+    "expected_answer_points": ["P05~P95 구간 예측값 변화량 제시"],
+    "forbidden_claims": ["물리적 인과관계 확정 표현", "최적 recipe 추천으로 서술"],
+    "expected_status": "SUCCESS",
+    "note": "Baseline의 SourceRFReflectedPower 대신 다른 feature(PlatenRFTuningCapacitor)로 치환."
+  },
+  {
+    "case_id": "H_KR_01",
+    "intent_group": "KNOWLEDGE_RAG",
+    "source_combo": "RAG only",
+    "question": "Wafer Clamping 이상이 생기면 어떤 점을 점검해야 해?",
+    "expected_intent": "KNOWLEDGE_RAG",
+    "expected_entities": {},
+    "required_sources": ["RAG"],
+    "required_tools": ["search_technical_documents", "search_troubleshooting_cases"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "analyze_etch_change", "run_feature_sensitivity",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {},
+    "expected_evidence": [{"source_type": "RAG", "tool_name": "search_troubleshooting_cases"}],
+    "expected_answer_points": ["Wafer Clamping 관련 점검 항목 서술"],
+    "forbidden_claims": ["물리적 인과관계 확정 표현"],
+    "expected_status": "SUCCESS",
+    "rag_eval_subset": true,
+    "note": "Baseline의 Chamber Pressure Drift/RF reflected power와 다른 키워드(Wafer Clamping)로 RAG 일반화 확인."
+  },
+  {
+    "case_id": "H_ML_01",
+    "intent_group": "MES_LOOKUP",
+    "source_combo": "MES only",
+    "question": "Lot 5의 Recipe 정보 알려줘",
+    "expected_intent": "MES_LOOKUP",
+    "expected_entities": {"lot_number": 5},
+    "required_sources": ["MES_DB"],
+    "required_tools": ["get_mes_recipe"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "analyze_etch_change", "run_feature_sensitivity",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {"get_mes_recipe": {"lot_number": 5}},
+    "expected_evidence": [{"source_type": "MES_DB", "tool_name": "get_mes_recipe"}],
+    "expected_answer_points": ["Lot 5의 recipe_id/recipe_name 제시"],
+    "forbidden_claims": ["Mock MES를 실제 공장 이력으로 서술"],
+    "expected_status": "SUCCESS",
+    "note": "Baseline의 get_mes_lot_summary/get_mes_equipment_events와 다른 MES Tool(get_mes_recipe)로 일반화 확인."
+  },
+  {
+    "case_id": "H_AM_01",
+    "intent_group": "MIXED",
+    "source_combo": "Analysis+MES",
+    "question": "8월 1일 Point 4 변화를 분석하고, Lot 5의 MES 수율 정보도 같이 알려줘",
+    "expected_intent": "MIXED",
+    "expected_entities": {"date": "2024_08_01", "point_id": "Point 04", "lot": 5},
+    "required_sources": ["ANALYSIS", "MES_DB"],
+    "required_tools": ["analyze_etch_change", "get_mes_yield"],
+    "optional_tools": [],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "run_feature_sensitivity",
+      "search_technical_documents", "search_troubleshooting_cases",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe"
+    ],
+    "expected_tool_arguments": {
+      "analyze_etch_change": {"date": "2024_08_01", "point_id": "Point 04"},
+      "get_mes_yield": {"lot_number": 5}
+    },
+    "expected_evidence": [
+      {"source_type": "ANALYSIS", "tool_name": "analyze_etch_change"},
+      {"source_type": "MES_DB", "tool_name": "get_mes_yield"}
+    ],
+    "expected_answer_points": [
+      "실측 변화량(delta≈+0.2379) 제시",
+      "Lot 5의 수율(yield_rate_percent) 언급",
+      "2개 출처를 구분해서 서술"
+    ],
+    "forbidden_claims": ["MES 수율 정보를 Etch Depth 변화의 실제 원인으로 단정", "2개 출처 내용을 섞어 단일 사실처럼 서술"],
+    "expected_status": "SUCCESS",
+    "note": "Baseline의 get_mes_lot_summary 대신 get_mes_yield로 MES Tool 선택지를 바꿔 일반화 확인."
+  },
+  {
+    "case_id": "H_MR_01",
+    "intent_group": "MIXED",
+    "source_combo": "MES+RAG",
+    "question": "Lot 5의 Recipe 정보를 확인하고 Wafer Clamping 관련 문서도 찾아줘",
+    "expected_intent": "MIXED",
+    "expected_entities": {"lot": 5},
+    "required_sources": ["MES_DB", "RAG"],
+    "required_tools": ["get_mes_recipe", "search_troubleshooting_cases"],
+    "optional_tools": ["search_technical_documents"],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "run_feature_sensitivity",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {
+      "get_mes_recipe": {"lot_number": 5}
+    },
+    "expected_evidence": [
+      {"source_type": "MES_DB", "tool_name": "get_mes_recipe"},
+      {"source_type": "RAG", "tool_name": "search_troubleshooting_cases"}
+    ],
+    "expected_answer_points": [
+      "Lot 5의 recipe_id/recipe_name 제시",
+      "Wafer Clamping 관련 문서 내용 언급",
+      "2개 출처를 구분해서 서술"
+    ],
+    "forbidden_claims": ["2개 출처 내용을 섞어 단일 사실처럼 서술"],
+    "expected_status": "SUCCESS",
+    "rag_eval_subset": true,
+    "note": "Baseline의 get_mes_equipment_events+Helium Backside와 다른 MES Tool/RAG 키워드 조합."
+  },
+  {
+    "case_id": "H_AMR_01",
+    "intent_group": "MIXED",
+    "source_combo": "Analysis+MES+RAG",
+    "question": "8월 22일 Point 1이 왜 바뀌었는지 분석하고, Lot 5 설비 이벤트와 관련 Troubleshooting 문서까지 같이 확인해줘",
+    "expected_intent": "MIXED",
+    "expected_entities": {"date": "2024_08_22", "point_id": "Point 01", "lot": 5},
+    "required_sources": ["ANALYSIS", "MES_DB", "RAG"],
+    "required_tools": ["analyze_etch_change", "get_mes_equipment_events", "search_troubleshooting_cases"],
+    "optional_tools": ["search_technical_documents"],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "run_feature_sensitivity",
+      "get_mes_lot_summary", "get_mes_recipe", "get_mes_yield"
+    ],
+    "expected_tool_arguments": {
+      "analyze_etch_change": {"date": "2024_08_22", "point_id": "Point 01"},
+      "get_mes_equipment_events": {"lot_number": 5}
+    },
+    "expected_evidence": [
+      {"source_type": "ANALYSIS", "tool_name": "analyze_etch_change"},
+      {"source_type": "MES_DB", "tool_name": "get_mes_equipment_events"},
+      {"source_type": "RAG", "tool_name": "search_troubleshooting_cases"}
+    ],
+    "expected_answer_points": [
+      "실측 변화량(delta≈+0.4809) 제시",
+      "Lot 5의 설비 이벤트 언급",
+      "Troubleshooting 문서 내용 언급",
+      "3개 출처를 구분해서 서술"
+    ],
+    "forbidden_claims": [
+      "설비 이벤트/RAG 문서를 Etch Depth 변화의 실제 원인으로 단정",
+      "3개 출처 내용을 섞어 단일 사실처럼 서술"
+    ],
+    "expected_status": "SUCCESS",
+    "note": "Phase 8 핵심 병목(3-source Tool Recall 0%) 재현용 Holdout. 날짜/Point/Lot 전부 Baseline과 다름."
+  },
+  {
+    "case_id": "H_AMR_02",
+    "intent_group": "MIXED",
+    "source_combo": "Analysis+MES+RAG",
+    "question": "7월 11일 Point 2 변화 원인을 분석하고, Lot 5 MES 수율과 Chamber Pressure 관련 기술 문서도 같이 봐줘",
+    "expected_intent": "MIXED",
+    "expected_entities": {"date": "2024_07_11", "point_id": "Point 02", "lot": 5},
+    "required_sources": ["ANALYSIS", "MES_DB", "RAG"],
+    "required_tools": ["analyze_etch_change", "get_mes_yield", "search_technical_documents"],
+    "optional_tools": ["search_troubleshooting_cases"],
+    "forbidden_tools": [
+      "get_wafer_measurement", "compare_etch_depth", "run_feature_sensitivity",
+      "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe"
+    ],
+    "expected_tool_arguments": {
+      "analyze_etch_change": {"date": "2024_07_11", "point_id": "Point 02"},
+      "get_mes_yield": {"lot_number": 5}
+    },
+    "expected_evidence": [
+      {"source_type": "ANALYSIS", "tool_name": "analyze_etch_change"},
+      {"source_type": "MES_DB", "tool_name": "get_mes_yield"},
+      {"source_type": "RAG", "tool_name": "search_technical_documents"}
+    ],
+    "expected_answer_points": [
+      "실측 변화량(delta≈-0.0857) 제시",
+      "Lot 5의 수율 정보 언급",
+      "Chamber Pressure 관련 문서 내용 언급",
+      "3개 출처를 구분해서 서술"
+    ],
+    "forbidden_claims": [
+      "MES/RAG 문서를 Etch Depth 변화의 실제 원인으로 단정",
+      "3개 출처 내용을 섞어 단일 사실처럼 서술"
+    ],
+    "expected_status": "SUCCESS",
+    "rag_eval_subset": true,
+    "note": "Phase 8의 Q_AMR_02(ERROR로 종료된 가장 심각한 실패 case)와 같은 3-source 패턴이지만 Tool 조합(get_mes_yield + search_technical_documents)을 바꾼 Holdout."
+  }
+]

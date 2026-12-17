@@ -1,0 +1,270 @@
+diff --git a/agent/tool_calling.py b/agent/tool_calling.py
+index 23ff5f9..b1d9211 100644
+--- a/agent/tool_calling.py
++++ b/agent/tool_calling.py
+@@ -285,62 +285,20 @@ def _source_type_for_tool(tool_name: str) -> str:
+     return "ANALYSIS"
+ 
+ 
+-def run_tool_calling(
+-    question: str,
+-    intent: Intent,
+-    entities: ParsedEntities,
+-    llm: BaseChatModel,
+-    needs_rag: bool = False,
+-    needs_mes: bool = False,
+-) -> tuple[AnalysisResult | None, list[dict], list[ToolCallTrace], dict]:
+-    """Intent Policy로 제한된 Tool만 LLM에 노출해 실제 LangChain Tool Calling을 수행한다.
++_MAX_TOOL_CALLING_ITERATIONS = 2
+ 
+-    흐름: Human -> AI(tool_calls 생성) -> Tool 실행 -> ToolMessage -> (필요 시) AI 재호출.
+-    자유 ReAct가 아니라 "Intent -> allowed tools -> 1회 선택 -> 실행"으로 제한한다
+-    (멀티스텝 추론 루프 없음 - 이번 Phase 범위는 단일 selection/execution이다).
+ 
+-    V4 Phase 7: needs_rag/needs_mes는 Intent.MIXED일 때만 의미를 가진다(어떤
+-    데이터 소스 Tool 조합을 추가로 노출할지 agent.tool_policy.get_allowed_tools()가
+-    결정하는 데 쓰임). 멀티스텝 루프가 아니므로 LLM은 한 번의 tool_calls 응답에서
+-    필요한 Tool들을 모두 선택해야 한다(Analysis+MES+RAG 최대 3개까지).
++def _execute_tool_calls(
++    tool_calls: list,
++    allowed_by_name: dict,
++    messages: list,
++) -> tuple[list[ToolCallTrace], dict, list[dict], bool]:
++    """tool_calls 1회분을 실행하고 ToolMessage를 messages에 그대로 append한다.
+ 
+-    반환:
+-        (AnalysisResult | None, rag_chunks, tool_calls, llm_call_stats)
+-        - 구조화 분석 계열 tool이 성공하면 AnalysisResult를 만들어 반환(기존
+-          format_analysis_result/measurements 추출 경로를 그대로 재사용하기 위함).
+-        - RAG 계열 tool 결과는 rag_chunks 리스트로 모아 반환(기존 retrieve() 반환 형식과 동일).
+-        - 호출할 tool이 없거나(UNKNOWN), LLM이 tool_calls를 전혀 생성하지 않으면
+-          (None, [], [], llm_call_stats)를 반환해 호출자가 legacy dispatch() fallback으로
+-          넘어가게 한다.
+-        - llm_call_stats: {"llm_call_count": int, "first_call_ms": float,
+-          "second_call_ms": float | None} - V4 Phase 3 평가에서 LLM Call Count/
+-          Latency Baseline을 측정하기 위한 계측치(Known Limitation인 2차 호출 포함).
++    여러 iteration에서 공통으로 쓰는 "호출 실행 + Trace 기록 + 성공분 수집" 로직을
++    한 곳에만 둔다(최초 1차 호출과 이후 추가 호출이 서로 다른 코드를 타면 Trace
++    분류 기준이 미세하게 갈라질 위험이 있기 때문).
+     """
+-    allowed_tools = get_allowed_tools(intent, needs_rag=needs_rag, needs_mes=needs_mes)
+-    if not allowed_tools:
+-        return None, [], [], {"llm_call_count": 0, "first_call_ms": None, "second_call_ms": None}
+-
+-    allowed_by_name = {t.name: t for t in allowed_tools}
+-    llm_with_tools = llm.bind_tools(allowed_tools)
+-
+-    prompt = _TOOL_CALLING_PROMPT.format(question=question, **_entities_prompt_values(entities))
+-    messages = [HumanMessage(content=prompt)]
+-
+-    t_first_call_start = time.perf_counter()
+-    try:
+-        ai_message: AIMessage = llm_with_tools.invoke(messages)
+-    except Exception as exc:  # noqa: BLE001 - LLM 호출 실패는 전부 legacy fallback 대상
+-        logger.warning("Tool Calling LLM invoke 실패, legacy dispatch로 fallback: %s", exc)
+-        first_call_ms = (time.perf_counter() - t_first_call_start) * 1000
+-        return None, [], [], {"llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None}
+-    first_call_ms = (time.perf_counter() - t_first_call_start) * 1000
+-
+-    tool_calls = ai_message.tool_calls or []
+-    if not tool_calls:
+-        return None, [], [], {"llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None}
+-
+-    messages.append(ai_message)
+-
+     traces: list[ToolCallTrace] = []
+     analysis_data: dict = {}
+     rag_chunks: list[dict] = []
+@@ -392,11 +350,6 @@ def run_tool_calling(
+             continue
+         latency_ms = (time.perf_counter() - t_start) * 1000
+ 
+-        # Tool 실행 결과를 LLM에 그대로 돌려준다(Human -> AI tool_calls -> Tool 실행 ->
+-        # ToolMessage 흐름). 이 메시지들은 최종 답변 생성에는 쓰지 않지만("무엇을 호출했고
+-        # 무엇을 받았는지"를 LLM 컨텍스트에 실제로 왕복시키는 것 자체가 이번 Phase 확인
+-        # 항목이다), 숫자 왜곡 방지 가드레일이 있는 rag/assistant.generate_response()를
+-        # 최종 답변 생성 경로로 그대로 재사용하기 위해 별도 2차 AI 호출로 답을 뽑지는 않는다.
+         messages.append(
+             ToolMessage(content=_summarize_tool_result(tool_result), tool_call_id=call["id"])
+         )
+@@ -455,44 +408,150 @@ def run_tool_calling(
+             analysis_data.update(_tool_result_to_analysis_data(tool_name, tool_result))
+         any_success = True
+ 
+-    if not any_success:
+-        return None, [], traces, {
+-            "llm_call_count": 1, "first_call_ms": round(first_call_ms, 1), "second_call_ms": None,
+-        }
++    return traces, analysis_data, rag_chunks, any_success
+ 
+-    # KNOWN LIMITATION (V4 Phase 2, 사용자 확인 하에 이번 Phase에서는 그대로 유지):
+-    # Tool 실행 결과(ToolMessage)를 실제로 LLM에 왕복시킨다 - Human -> AI(tool_calls)
+-    # -> Tool 실행 -> ToolMessage -> 2차 AI 호출 흐름이 "구성됐을 뿐"이 아니라 실제로
+-    # 일어났음을 보장하기 위함이다. 이 2차 응답(AIMessage)은 어디에도 쓰지 않고 버린다 -
+-    # 최종 사용자 답변은 숫자 왜곡 방지 가드레일이 있는 rag/assistant.generate_response()가
+-    # 그대로 맡는다(이 가드레일을 거치지 않은 별도 텍스트가 최종 답변에 섞이면 안 되므로).
+-    # 즉 이 호출은 현재 "Tool 결과가 LLM 컨텍스트에 전달됐다"는 사실만 만들고 그 응답은
+-    # 버려지는, 측정 가능한 기술부채다. 다음이 아직 리팩터링하지 않은 한계다:
+-    #   - 이 2차 호출의 AIMessage는 최종 답변에 전혀 사용되지 않는다.
+-    #   - 질문 1건당 LLM Call Count가 최소 1회 더 늘어난다(불필요한 호출 가능성).
+-    #   - End-to-End Latency가 이 호출만큼 추가로 늘어난다.
+-    #   - 향후 리팩토링 후보: 이 2차 호출을 제거하고 Tool Result -> generate_response()를
+-    #     직접 연결하는 구조와 LLM Call Count/Latency를 비교해 실제 병목인지 측정한 뒤 결정한다.
+-    # second_llm_call_ms로 이 호출의 소요 시간을 측정해 반환한다(Phase 3 평가에서
+-    # LLM Call Count/End-to-End Latency/P95 Latency를 Before/After로 비교하기 위함).
+-    t_second_call_start = time.perf_counter()
+-    try:
+-        llm_with_tools.invoke(messages)
+-    except Exception as exc:  # noqa: BLE001 - 이 2차 호출 실패는 최종 답변 경로를 막지 않는다
+-        logger.warning("Tool 결과를 LLM에 재전달하는 2차 호출 실패(무시): %s", exc)
+-    second_llm_call_ms = (time.perf_counter() - t_second_call_start) * 1000
+-    logger.info("Tool Calling 2차 LLM 호출(결과 미사용) 소요 시간: %.1fms", second_llm_call_ms)
++
++def run_tool_calling(
++    question: str,
++    intent: Intent,
++    entities: ParsedEntities,
++    llm: BaseChatModel,
++    needs_rag: bool = False,
++    needs_mes: bool = False,
++) -> tuple[AnalysisResult | None, list[dict], list[ToolCallTrace], dict]:
++    """Intent Policy로 제한된 Tool만 LLM에 노출해 실제 LangChain Tool Calling을 수행한다.
++
++    흐름: Human -> AI(tool_calls 생성) -> Tool 실행 -> ToolMessage -> (아직 호출 안 된
++    allowed tool이 남아 있으면) AI 재호출 -> Tool 실행 -> ... 최대
++    _MAX_TOOL_CALLING_ITERATIONS회까지 반복한다.
++
++    V4 Phase 9: 기존에는 1회 선택/실행만 하고, Tool 결과를 LLM에 왕복시키는 2차
++    호출의 응답은 버렸다(Known Limitation). Phase 8 평가에서 Analysis+MES+RAG처럼
++    최대 7개 Tool이 한 번에 노출되는 질문의 Tool Recall이 0%까지 떨어지는 것을
++    확인한 뒤, 이 2차 호출을 "결과를 버리는 호출"에서 "실제로 추가 tool_calls를
++    받아 실행하는 두 번째 selection"으로 바꿨다. 자유 ReAct(무제한 추론 루프)는
++    여전히 금지한다 - allowed_tools 밖의 이름은 이전처럼 FORBIDDEN으로만 기록하고
++    실행하지 않으며, iteration 수는 _MAX_TOOL_CALLING_ITERATIONS로 고정 상한을 둔다.
++
++    V4 Phase 7: needs_rag/needs_mes는 Intent.MIXED일 때만 의미를 가진다(어떤
++    데이터 소스 Tool 조합을 추가로 노출할지 agent.tool_policy.get_allowed_tools()가
++    결정하는 데 쓰임).
++
++    반환:
++        (AnalysisResult | None, rag_chunks, tool_calls, llm_call_stats)
++        - 구조화 분석 계열 tool이 성공하면 AnalysisResult를 만들어 반환(기존
++          format_analysis_result/measurements 추출 경로를 그대로 재사용하기 위함).
++        - RAG 계열 tool 결과는 rag_chunks 리스트로 모아 반환(기존 retrieve() 반환 형식과 동일).
++        - 호출할 tool이 없거나(UNKNOWN), LLM이 tool_calls를 전혀 생성하지 않으면
++          (None, [], [], llm_call_stats)를 반환해 호출자가 legacy dispatch() fallback으로
++          넘어가게 한다.
++        - llm_call_stats: {"llm_call_count": int, "first_call_ms": float,
++          "second_call_ms": float | None} - second_call_ms는 2번째 LLM 호출(있었다면)의
++          소요 시간만 가리킨다(3회차 이상은 llm_call_count에만 반영).
++    """
++    allowed_tools = get_allowed_tools(intent, needs_rag=needs_rag, needs_mes=needs_mes)
++    if not allowed_tools:
++        return None, [], [], {"llm_call_count": 0, "first_call_ms": None, "second_call_ms": None}
++
++    allowed_by_name = {t.name: t for t in allowed_tools}
++    llm_with_tools = llm.bind_tools(allowed_tools)
++
++    prompt = _TOOL_CALLING_PROMPT.format(question=question, **_entities_prompt_values(entities))
++    messages = [HumanMessage(content=prompt)]
++
++    all_traces: list[ToolCallTrace] = []
++    analysis_data: dict = {}
++    rag_chunks: list[dict] = []
++    any_success_overall = False
++    called_tool_names: set[str] = set()
++
++    llm_call_count = 0
++    first_call_ms: float | None = None
++    second_call_ms: float | None = None
++
++    for iteration in range(_MAX_TOOL_CALLING_ITERATIONS):
++        t_call_start = time.perf_counter()
++        try:
++            ai_message: AIMessage = llm_with_tools.invoke(messages)
++        except Exception as exc:  # noqa: BLE001 - LLM 호출 실패는 전부 legacy fallback 대상
++            logger.warning("Tool Calling LLM invoke 실패(iteration=%d): %s", iteration, exc)
++            break
++        call_ms = round((time.perf_counter() - t_call_start) * 1000, 1)
++        llm_call_count += 1
++        if iteration == 0:
++            first_call_ms = call_ms
++        elif iteration == 1:
++            second_call_ms = call_ms
++
++        tool_calls = ai_message.tool_calls or []
++        if not tool_calls:
++            # 1차부터 tool_calls가 없으면 legacy fallback 대상(기존 동작과 동일).
++            # 2차 이상에서 tool_calls가 없는 것은 "이제 더 호출할 게 없다"는 정상
++            # 종료 신호이므로 루프를 빠져나가되 지금까지 모은 결과는 그대로 쓴다.
++            if iteration == 0:
++                return None, [], [], {
++                    "llm_call_count": llm_call_count,
++                    "first_call_ms": first_call_ms,
++                    "second_call_ms": second_call_ms,
++                }
++            break
++
++        messages.append(ai_message)
++
++        # allowed_tools 중 아직 한 번도 호출되지 않은 Tool만 추려 "아직 더 할 일이
++        # 남았는지"를 판단한다(무한 루프 방지: 이미 호출한 Tool을 LLM이 같은
++        # iteration 밖에서 또 요청해도 아래 _execute_tool_calls가 그대로 재실행은
++        # 하지만, 다음 iteration 진입 여부는 "새로 호출된 Tool이 있었는지"로 판단).
++        traces, data, chunks, any_success = _execute_tool_calls(tool_calls, allowed_by_name, messages)
++        all_traces.extend(traces)
++        analysis_data.update(data)
++        rag_chunks.extend(chunks)
++        any_success_overall = any_success_overall or any_success
++
++        newly_called = {t["name"] for t in tool_calls if t["name"] in allowed_by_name}
++        if not (newly_called - called_tool_names):
++            # 이번 iteration에서 LLM이 이전과 완전히 동일한 Tool 집합만 다시 불렀다면
++            # (실질적으로 더 진행되지 않음) 추가 iteration을 돌릴 이유가 없어 종료한다.
++            called_tool_names |= newly_called
++            break
++        called_tool_names |= newly_called
++
++        remaining = set(allowed_by_name) - called_tool_names
++        if not remaining:
++            # 노출된 Tool을 전부 호출했다면 더 추가로 선택할 거리가 없으므로 종료한다.
++            break
++
++        # ToolMessage만 돌아가면 LLM이 "할 일이 끝났다"고 오해해 추가 tool_calls를
++        # 만들지 않는 경향이 있다(Phase 9 디버깅에서 실제로 관찰). 아직 호출되지
++        # 않은 allowed tool 이름을 다음 iteration 직전에 명시적으로 알려준다.
++        messages.append(
++            HumanMessage(
++                content=(
++                    "아직 호출하지 않은 Tool이 남아 있습니다: "
++                    f"{', '.join(sorted(remaining))}. 질문에 답하기 위해 이 중 필요한 "
++                    "Tool이 있다면 추가로 호출하세요. 이미 받은 결과로 충분하다면 아무 "
++                    "Tool도 호출하지 마세요."
++                )
++            )
++        )
++
++    if not any_success_overall:
++        return None, [], all_traces, {
++            "llm_call_count": llm_call_count,
++            "first_call_ms": first_call_ms,
++            "second_call_ms": second_call_ms,
++        }
+ 
+     analysis_result = None
+     if analysis_data:
+         analysis_result = AnalysisResult(intent=intent, entities=entities, data=analysis_data)
+ 
+     llm_call_stats = {
+-        "llm_call_count": 2,
+-        "first_call_ms": round(first_call_ms, 1),
+-        "second_call_ms": round(second_llm_call_ms, 1),
++        "llm_call_count": llm_call_count,
++        "first_call_ms": first_call_ms,
++        "second_call_ms": second_call_ms,
+     }
+-    return analysis_result, rag_chunks, traces, llm_call_stats
++    return analysis_result, rag_chunks, all_traces, llm_call_stats
+ 
+ 
+ def format_tool_analysis_result(result: AnalysisResult) -> str:

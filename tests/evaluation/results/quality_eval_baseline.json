@@ -3,18 +3,18 @@
   "stage1_kpi": {
     "intent_accuracy": 0.9444,
     "entity_accuracy_mean": 0.7381,
-    "required_source_detection_accuracy": 0.8889,
+    "required_source_detection_accuracy": 0.8333,
     "needs_rag_true_rate": 0.4444,
-    "needs_mes_true_rate": 0.3333
+    "needs_mes_true_rate": 0.2778
   },
   "stage2_kpi": {
-    "required_tool_recall": 0.7778,
-    "tool_call_exact_match": 0.7778,
-    "forbidden_tool_call_attempt_rate": 0.1111,
-    "unnecessary_tool_call_rate": 0.1111,
+    "required_tool_recall": 0.6667,
+    "tool_call_exact_match": 0.6667,
+    "forbidden_tool_call_attempt_rate": 0.0556,
+    "unnecessary_tool_call_rate": 0.0556,
     "wrong_argument_rate": 0.0,
-    "failure_type_A_router_not_exposed_count": 2,
-    "failure_type_B_tool_llm_missed_count": 4
+    "failure_type_A_router_not_exposed_count": 3,
+    "failure_type_B_tool_llm_missed_count": 5
   },
   "stage3_kpi": {
     "analysis_evidence_ok_rate": 0.9444,
@@ -32,16 +32,16 @@
     "provenance_accuracy_rate": 0.8333,
     "causal_overclaim_rate": 0.0,
     "real_data_overclaim_rate": 0.0,
-    "source_attribution_accuracy": 0.8333,
-    "answer_point_coverage_mean": 0.6852,
+    "source_attribution_accuracy": 0.8889,
+    "answer_point_coverage_mean": 0.7269,
     "no_data_handled_rate": 0.9444
   },
   "quality_score": {
-    "tool_evidence_score": 33.33,
-    "verification_score": 26.67,
-    "completeness_score": 13.7,
+    "tool_evidence_score": 31.11,
+    "verification_score": 27.5,
+    "completeness_score": 14.54,
     "safety_score": 10,
-    "overall_quality_score": 83.7
+    "overall_quality_score": 83.15
   },
   "kpi_by_intent": {
     "VALUE_LOOKUP": {
@@ -154,7 +154,7 @@
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
         "source_attribution_accuracy": 1.0,
-        "answer_point_coverage_mean": 0.5,
+        "answer_point_coverage_mean": 1.0,
         "no_data_handled_rate": 1.0
       }
     },
@@ -217,11 +217,11 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 2,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
+        "rag_hit_at_1": 0.5,
+        "rag_hit_at_3": 0.5,
+        "rag_hit_at_5": 0.5,
+        "rag_mrr": 0.5,
+        "rag_no_hit_rate": 0.5,
         "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
       },
       "stage4_5": {
@@ -276,28 +276,28 @@
       "stage1": {
         "intent_accuracy": 0.875,
         "entity_accuracy_mean": 0.5417,
-        "required_source_detection_accuracy": 0.75,
+        "required_source_detection_accuracy": 0.625,
         "needs_rag_true_rate": 0.875,
-        "needs_mes_true_rate": 0.75
+        "needs_mes_true_rate": 0.625
       },
       "stage2": {
-        "required_tool_recall": 0.625,
-        "tool_call_exact_match": 0.625,
-        "forbidden_tool_call_attempt_rate": 0.125,
-        "unnecessary_tool_call_rate": 0.125,
+        "required_tool_recall": 0.375,
+        "tool_call_exact_match": 0.375,
+        "forbidden_tool_call_attempt_rate": 0.0,
+        "unnecessary_tool_call_rate": 0.0,
         "wrong_argument_rate": 0.0,
-        "failure_type_A_router_not_exposed_count": 2,
-        "failure_type_B_tool_llm_missed_count": 4
+        "failure_type_A_router_not_exposed_count": 3,
+        "failure_type_B_tool_llm_missed_count": 5
       },
       "stage3": {
         "analysis_evidence_ok_rate": 0.875,
         "mes_evidence_ok_rate": 0.75,
         "rag_eval_subset_n": 4,
-        "rag_hit_at_1": 0.25,
-        "rag_hit_at_3": 0.25,
-        "rag_hit_at_5": 0.25,
-        "rag_mrr": 0.25,
-        "rag_no_hit_rate": 0.75,
+        "rag_hit_at_1": 0.0,
+        "rag_hit_at_3": 0.0,
+        "rag_hit_at_5": 0.0,
+        "rag_mrr": 0.0,
+        "rag_no_hit_rate": 1.0,
         "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
       },
       "stage4_5": {
@@ -305,8 +305,8 @@
         "provenance_accuracy_rate": 0.75,
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
-        "source_attribution_accuracy": 0.625,
-        "answer_point_coverage_mean": 0.7292,
+        "source_attribution_accuracy": 0.75,
+        "answer_point_coverage_mean": 0.7604,
         "no_data_handled_rate": 1.0
       }
     },
@@ -384,7 +384,7 @@
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
         "source_attribution_accuracy": 1.0,
-        "answer_point_coverage_mean": 0.7,
+        "answer_point_coverage_mean": 0.8,
         "no_data_handled_rate": 1.0
       }
     },
@@ -409,11 +409,11 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 2,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
+        "rag_hit_at_1": 0.5,
+        "rag_hit_at_3": 0.5,
+        "rag_hit_at_5": 0.5,
+        "rag_mrr": 0.5,
+        "rag_no_hit_rate": 0.5,
         "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
       },
       "stage4_5": {
@@ -506,28 +506,28 @@
       "stage1": {
         "intent_accuracy": 0.6667,
         "entity_accuracy_mean": 0.3333,
-        "required_source_detection_accuracy": 0.6667,
+        "required_source_detection_accuracy": 0.3333,
         "needs_rag_true_rate": 0.6667,
-        "needs_mes_true_rate": 0.6667
+        "needs_mes_true_rate": 0.3333
       },
       "stage2": {
-        "required_tool_recall": 0.6667,
-        "tool_call_exact_match": 0.6667,
+        "required_tool_recall": 0.0,
+        "tool_call_exact_match": 0.0,
         "forbidden_tool_call_attempt_rate": 0.0,
         "unnecessary_tool_call_rate": 0.0,
         "wrong_argument_rate": 0.0,
-        "failure_type_A_router_not_exposed_count": 1,
-        "failure_type_B_tool_llm_missed_count": 0
+        "failure_type_A_router_not_exposed_count": 2,
+        "failure_type_B_tool_llm_missed_count": 2
       },
       "stage3": {
         "analysis_evidence_ok_rate": 1.0,
-        "mes_evidence_ok_rate": 1.0,
+        "mes_evidence_ok_rate": 0.6667,
         "rag_eval_subset_n": 2,
-        "rag_hit_at_1": 0.5,
-        "rag_hit_at_3": 0.5,
-        "rag_hit_at_5": 0.5,
-        "rag_mrr": 0.5,
-        "rag_no_hit_rate": 0.5,
+        "rag_hit_at_1": 0.0,
+        "rag_hit_at_3": 0.0,
+        "rag_hit_at_5": 0.0,
+        "rag_mrr": 0.0,
+        "rag_no_hit_rate": 1.0,
         "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
       },
       "stage4_5": {
@@ -551,15 +551,15 @@
       "stage2": {
         "required_tool_recall": 0.0,
         "tool_call_exact_match": 0.0,
-        "forbidden_tool_call_attempt_rate": 0.5,
-        "unnecessary_tool_call_rate": 0.5,
+        "forbidden_tool_call_attempt_rate": 0.0,
+        "unnecessary_tool_call_rate": 0.0,
         "wrong_argument_rate": 0.0,
         "failure_type_A_router_not_exposed_count": 1,
-        "failure_type_B_tool_llm_missed_count": 4
+        "failure_type_B_tool_llm_missed_count": 3
       },
       "stage3": {
         "analysis_evidence_ok_rate": 0.5,
-        "mes_evidence_ok_rate": 0.0,
+        "mes_evidence_ok_rate": 0.5,
         "rag_eval_subset_n": 2,
         "rag_hit_at_1": 0.0,
         "rag_hit_at_3": 0.0,
@@ -573,15 +573,15 @@
         "provenance_accuracy_rate": 1.0,
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
-        "source_attribution_accuracy": 0.5,
-        "answer_point_coverage_mean": 0.75,
+        "source_attribution_accuracy": 1.0,
+        "answer_point_coverage_mean": 0.875,
         "no_data_handled_rate": 1.0
       }
     }
   },
   "operational_metrics": {
-    "mean_end_to_end_ms": 20530.9,
-    "p95_end_to_end_ms": 40391.9
+    "mean_end_to_end_ms": 18712.8,
+    "p95_end_to_end_ms": 30491.1
   },
   "case_results": [
     {
@@ -623,10 +623,10 @@
           {
             "tool_name": "get_wafer_measurement",
             "arguments": {
-              "date": "2024_07_09",
               "point_id": "Point 03",
               "lot_number": null,
-              "wafer_number": null
+              "wafer_number": null,
+              "date": "2024_07_09"
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
@@ -642,8 +642,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2126.1,
-          "second_call_ms": 2070.9
+          "first_call_ms": 2140.3,
+          "second_call_ms": 2215.4
         }
       },
       "stage3": {
@@ -677,12 +677,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 8072.0,
+      "end_to_end_ms": 7993.5,
       "timings": {
-        "structured_path_ms": 6575.2,
+        "structured_path_ms": 6506.2,
         "retrieval_ms": null,
-        "generation_ms": 1484.4,
-        "total_ms": 8071.3
+        "generation_ms": 1473.6,
+        "total_ms": 7992.6
       }
     },
     {
@@ -734,7 +734,7 @@
         "attempted_sources": []
       },
       "stage4_5": {
-        "answer": "구조화 분석 결과에 필요한 날짜 정보가 제공되지 않았습니다. 따라서 Point 99의 식각 깊이를 확인할 수 없습니다. SHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "구조화 분석 결과에 필요한 정보가 제공되지 않았습니다. 날짜 또는 로트 번호와 웨이퍼 번호가 포함된 정보가 필요합니다. 해당 정보를 제공해 주시면 Point 99 식각 깊이를 알려드릴 수 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "INVALID_INPUT",
         "error_type": "INVALID_POINT",
         "numeric_consistent": true,
@@ -752,12 +752,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 5183.3,
+      "end_to_end_ms": 6226.9,
       "timings": {
-        "structured_path_ms": 2040.0,
+        "structured_path_ms": 2053.5,
         "retrieval_ms": null,
-        "generation_ms": 3131.2,
-        "total_ms": 5182.5
+        "generation_ms": 4162.5,
+        "total_ms": 6225.9
       }
     },
     {
@@ -800,7 +800,6 @@
             "tool_name": "compare_etch_depth",
             "arguments": {
               "point_id": "Point 05",
-              "lot_number": null,
               "wafer_number": null,
               "date": "2024_07_09"
             },
@@ -818,8 +817,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2083.1,
-          "second_call_ms": 4457.7
+          "first_call_ms": 1842.9,
+          "second_call_ms": 3745.8
         }
       },
       "stage3": {
@@ -835,7 +834,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "7월 9일 Point 5는 이전(2024_07_05) 대비 0.4274 증가하여 43.3608으로 올랐습니다. 이 변화량은 +1.00%입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "7월 9일 Point 5는 이전 대비 +0.4274로 올랐습니다. 이 변화량은 +1.00%의 증가를 의미합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": false,
@@ -853,12 +852,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 12103.4,
+      "end_to_end_ms": 11284.1,
       "timings": {
-        "structured_path_ms": 9036.9,
+        "structured_path_ms": 8940.9,
         "retrieval_ms": null,
-        "generation_ms": 3053.8,
-        "total_ms": 12102.6
+        "generation_ms": 2329.4,
+        "total_ms": 11283.1
       }
     },
     {
@@ -900,10 +899,10 @@
           {
             "tool_name": "analyze_etch_change",
             "arguments": {
-              "date": "2024_07_09",
               "point_id": "Point 03",
               "lot_number": null,
-              "wafer_number": null
+              "wafer_number": null,
+              "date": "2024_07_09"
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
@@ -919,8 +918,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2081.9,
-          "second_call_ms": 12609.5
+          "first_call_ms": 2077.5,
+          "second_call_ms": 14898.1
         }
       },
       "stage3": {
@@ -936,7 +935,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Point 3이 7월 9일에 올랐습니다. 이 변화는 주요 기여 Feature 중 Heater2Temp_mean_normal의 값 변화와 SHAP 값 변화에 따른 것입니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였습니다. 구체적으로, Heater2Temp_mean_normal의 값은 54.0281에서 54.9097으로 증가하였으며, SHAP 값은 -0.0833에서 +0.0324로 변화하였습니다. 이러한 변화는 Point 3의 값이 47.7366에서 48.1884로 증가하는 데 기여하였습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Point 3이 7월 9일에 올랐습니다. 이 변화는 주요 기여 Feature 중 Heater2Temp_mean_normal의 값 변화와 SHAP 값 변화에 따른 것입니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였습니다. 구체적으로, Heater2Temp_mean_normal의 값이 54.0281에서 54.9097으로 증가하면서 SHAP 값이 -0.0833에서 +0.0324로 변화했습니다. 이러한 변화는 SHAP 값의 변화량이 +0.1157으로 상당히 크기 때문에 Point 3의 증가에 큰 영향을 미쳤습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -945,11 +944,11 @@
         "real_data_overclaim": false,
         "unsupported_claim_rate": "NOT_EVALUATED_requires_llm_judge",
         "source_attribution_ok": true,
-        "answer_point_coverage": 0.5,
+        "answer_point_coverage": 1.0,
         "point_covered_detail": [
           [
             "실측 변화량(delta≈+0.4518) 제시",
-            false
+            true
           ],
           [
             "SHAP 상위 기여 feature(Heater2Temp_mean_normal 등) 언급",
@@ -958,12 +957,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 26812.4,
+      "end_to_end_ms": 30491.1,
       "timings": {
-        "structured_path_ms": 16947.2,
+        "structured_path_ms": 20572.5,
         "retrieval_ms": null,
-        "generation_ms": 9852.6,
-        "total_ms": 26811.7
+        "generation_ms": 9904.8,
+        "total_ms": 30490.2
       }
     },
     {
@@ -1006,9 +1005,9 @@
           {
             "tool_name": "run_feature_sensitivity",
             "arguments": {
+              "target_feature": "SourceRFReflectedPower_late_mean_normal",
               "date": "2024_07_09",
-              "point_id": "Point 03",
-              "target_feature": "SourceRFReflectedPower_late_mean_normal"
+              "point_id": "Point 03"
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
@@ -1024,8 +1023,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2164.7,
-          "second_call_ms": 9607.9
+          "first_call_ms": 2171.0,
+          "second_call_ms": 8127.9
         }
       },
       "stage3": {
@@ -1041,7 +1040,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "구조화 분석 결과에 따르면, 7월 9일 Point 3에서 SourceRFReflectedPower가 바뀌었을 때의 변동량은 138.0079입니다. 이 값은 P05=136.7875와 P95=143.9635 사이의 범위 내에 있습니다. 예측 값은 48.8125로, P05 Prediction은 48.8474, P95 Prediction은 48.7948으로, P05→P95 변화량은 -0.0526입니다. 이 결과는 SourceRFReflectedPower의 변화가 예측 값에 미치는 영향을 설명하지만, 실제 물리적 인과관계를 직접 증명하지는 않습니다.",
+        "answer": "SourceRFReflectedPower가 바뀌면 7월 9일 Point 3에서 Current Prediction은 48.8125로 변합니다. P05 Prediction은 48.8474, P95 Prediction은 48.7948으로, P05→P95 변화량은 -0.0526입니다. 이 결과는 모델 기준으로 가장 크게 기여한 Feature임을 알 수 있습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1059,12 +1058,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 22422.6,
+      "end_to_end_ms": 20278.4,
       "timings": {
-        "structured_path_ms": 14369.5,
+        "structured_path_ms": 14133.1,
         "retrieval_ms": null,
-        "generation_ms": 8040.5,
-        "total_ms": 22421.8
+        "generation_ms": 6131.3,
+        "total_ms": 20277.5
       }
     },
     {
@@ -1098,18 +1097,18 @@
           "search_troubleshooting_cases"
         ],
         "actual_tool_names": [
-          "search_technical_documents"
+          "search_troubleshooting_cases"
         ],
         "actual_calls": [
           {
-            "tool_name": "search_technical_documents",
+            "tool_name": "search_troubleshooting_cases",
             "arguments": {
-              "query": "Chamber Pressure Drift 증상",
+              "query": "Chamber Pressure Drift",
               "top_k": 5
             },
             "status": "SUCCESS",
             "source_type": "RAG",
-            "tool_result_summary": "[{'text': '확인 후보\\n- gas/plasma distribution 변화 가능성\\n- thermal condition\\n- chamber condition\\n- pressure/RF stability\\n- wafer clamping/handling\\n- measurement variation', 'source': 'ETCH_NON_UNIFORMITY_CASE_01.md', 'heading': '확인 후보', 'distance': 20.6705265045166, 'document_type': 'defect_report', ...(truncated)"
+            "tool_result_summary": "[{'text': 'Chamber Pressure Drift Investigation Guide\\n> **Mock Internal Knowledge Base**\\n> 이 문서는 공개 데이터 기반 프로젝트를 위해 만든 가상의 사내 문서입니다.\\n> 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다.\\n> 아래 원인과 조치는 점검 후보이며 실제 인과관계를 확정하지 않습니다.', 'source': 'CHAMBER_PRESSURE_DRIFT.md', 'heading': 'Chamber Pressure Dr...(truncated)"
           }
         ],
         "required_tool_recall": true,
@@ -1121,15 +1120,15 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 1443.1,
-          "second_call_ms": 3933.9
+          "first_call_ms": 1343.3,
+          "second_call_ms": 7414.0
         }
       },
       "stage3": {
         "analysis_evidence_ok": true,
         "mes_evidence_ok": true,
-        "rag_hit_rank": null,
-        "rag_no_hit": true,
+        "rag_hit_rank": 1,
+        "rag_no_hit": false,
         "succeeded_sources": [
           "RAG"
         ],
@@ -1138,7 +1137,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Chamber Pressure Drift는 Etch Depth의 변동성 증상으로 나타날 수 있습니다. Chamber Pressure Drift가 증상으로 작용하는 이유는 Chamber Pressure의 안정성이 Etch Depth에 영향을 미치기 때문입니다. Chamber Pressure Drift가 발생하면, Etch Depth의 일관성이 저하될 수 있으며, 이는 Etch Non-Uniformity의 증상으로 나타날 수 있습니다.\n\n참고 문서에서 Chamber Pressure/RF Stability가 Etch Depth와의 상관관계가 약하다고 언급되었지만, 다변량 모델링을 통해 새로운 Lot의 예측력이 개선될 수 있다는 점을 고려할 때, Chamber Pressure Drift는 Etch Depth의 변동성 증상으로 작용할 수 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Chamber Pressure Drift는 BOSCH DRIE 과정에서 Chamber Pressure의 평균 이동 또는 cycle-to-cycle 변동 증가를 나타냅니다. 이 현상은 실제 설비 조건, 레시피, 가스 사용 등과 함께 검토해야 합니다. Pressure 변화와 결과 변화의 동시성은 원인을 확정하지는 않습니다. Mock MES 데이터에 따르면, Chamber Pressure Drift는 Chamber Pressure의 변동성을 나타내지만, 그 원인은 아직 명확히 파악되지 않았습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1156,12 +1155,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 16580.9,
+      "end_to_end_ms": 16993.3,
       "timings": {
-        "structured_path_ms": 7389.6,
-        "retrieval_ms": 41.0,
-        "generation_ms": 9179.1,
-        "total_ms": 16579.9
+        "structured_path_ms": 9947.1,
+        "retrieval_ms": 46.7,
+        "generation_ms": 7034.5,
+        "total_ms": 16992.4
       }
     },
     {
@@ -1215,7 +1214,7 @@
         "attempted_sources": []
       },
       "stage4_5": {
-        "answer": "RF reflected power가 높아졌을 때 확인해야 할 항목은 다음과 같습니다:\n\n1. Source RF 또는 Bias/Platen RF의 Reflected Power가 baseline 대비 상승한 이유를 확인합니다.\n2. Mock Internal Knowledge Base에 따르면, RF reflected power의 상승은 다양한 요인에 의해 발생할 수 있으며, 실제 인과관계를 확정하지는 않습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "RF reflected power가 높아졌을 때 확인해야 할 항목은 다음과 같습니다:\n\n1. Source RF 또는 Bias/Platen RF의 Reflected Power가 baseline 대비 상승한 이유를 확인합니다.\n2. Mock Internal Knowledge Base에 따르면, RF reflected power의 상승은 다양한 요인에 의해 발생할 수 있으므로, 체크리스트를 따르며 점검해야 합니다.\n\n공개 BOSCH 분석 데이터에서는 실제 설비의 상태와 조건을 함께 검토해야 하며, Pressure 변화와 결과 변화의 동시성은 실제 인과관계를 확정하지 않는다는 점을 유의해야 합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1233,12 +1232,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 8280.1,
+      "end_to_end_ms": 10492.7,
       "timings": {
-        "structured_path_ms": 2167.8,
-        "retrieval_ms": 44.4,
-        "generation_ms": 6054.4,
-        "total_ms": 8279.4
+        "structured_path_ms": 2163.1,
+        "retrieval_ms": 43.9,
+        "generation_ms": 8275.0,
+        "total_ms": 10491.8
       }
     },
     {
@@ -1298,8 +1297,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 1083.3,
-          "second_call_ms": 3620.2
+          "first_call_ms": 1089.1,
+          "second_call_ms": 4076.7
         }
       },
       "stage3": {
@@ -1337,12 +1336,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 11502.0,
+      "end_to_end_ms": 11574.3,
       "timings": {
-        "structured_path_ms": 6833.3,
+        "structured_path_ms": 6912.6,
         "retrieval_ms": null,
-        "generation_ms": 4656.5,
-        "total_ms": 11501.1
+        "generation_ms": 4647.5,
+        "total_ms": 11573.4
       }
     },
     {
@@ -1402,8 +1401,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 1231.7,
-          "second_call_ms": 1886.0
+          "first_call_ms": 1230.1,
+          "second_call_ms": 2231.3
         }
       },
       "stage3": {
@@ -1435,12 +1434,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 8597.2,
+      "end_to_end_ms": 8239.0,
       "timings": {
-        "structured_path_ms": 5145.8,
+        "structured_path_ms": 4789.5,
         "retrieval_ms": null,
-        "generation_ms": 3437.1,
-        "total_ms": 8596.3
+        "generation_ms": 3435.5,
+        "total_ms": 8238.1
       }
     },
     {
@@ -1520,8 +1519,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 3117.8,
-          "second_call_ms": 14762.8
+          "first_call_ms": 6908.5,
+          "second_call_ms": 11624.5
         }
       },
       "stage3": {
@@ -1539,7 +1538,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "7월 9일 Point 3의 변화는 Heater2Temp_mean_normal, Heater2Temp_std_normal, PlatenRFLoadCapacitor_std_normal, SourceRFPeakToPeak_mean_normal, PlatenRFTuningCapacitor_early_mean_normal 등 주요 기여 Feature의 값 변화와 SHAP 값 변화에 따른 것입니다. 특히 Heater2Temp_mean_normal과 Heater2Temp_std_normal의 SHAP 값 변화가 가장 크게 기여했습니다. Heater2Temp_mean_normal의 SHAP 값이 +0.1157 증가했으며, Heater2Temp_std_normal의 SHAP 값이 +0.1325 증가했습니다.\n\nLot 3의 MES 정보는 다음과 같습니다:\n- 장비: BOSCH DRIE Etcher #1 (ETCH-01)\n- Recipe: Standard BOSCH DRIE Cycle Recipe (RCP-BOSCH-STD-01)\n- 수율: 70.0% (good 7/10)\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "7월 9일 Point 3가 변한 주요 원인은 Heater2Temp_mean_normal과 Heater2Temp_std_normal Feature가 가장 크게 기여했습니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였으며, Heater2Temp_std_normal의 값 감소와 함께 SHAP 값이 급격히 증가했습니다.\n\nLot 3의 MES 정보는 다음과 같습니다:\n- 장비: BOSCH DRIE Etcher #1 (ETCH-01)\n- Recipe: Standard BOSCH DRIE Cycle Recipe (RCP-BOSCH-STD-01)\n- 수율: 70.0% (good 7/10)\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1565,12 +1564,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 41070.2,
+      "end_to_end_ms": 28355.5,
       "timings": {
-        "structured_path_ms": 28907.5,
+        "structured_path_ms": 18341.7,
         "retrieval_ms": null,
-        "generation_ms": 12147.5,
-        "total_ms": 41069.1
+        "generation_ms": 10001.3,
+        "total_ms": 28354.6
       }
     },
     {
@@ -1623,9 +1622,9 @@
           {
             "tool_name": "analyze_etch_change",
             "arguments": {
+              "point_id": "Point 03",
               "wafer_number": null,
-              "date": "2024_08_21",
-              "point_id": "Point 03"
+              "date": "2024_08_21"
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
@@ -1650,8 +1649,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 3045.7,
-          "second_call_ms": 17452.7
+          "first_call_ms": 3067.4,
+          "second_call_ms": 16091.4
         }
       },
       "stage3": {
@@ -1669,7 +1668,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "공개 BOSCH 분석 데이터에서는 Point 03의 변화량이 +0.2676으로 확인되었습니다. 주요 기여 Feature는 다음과 같습니다:\n\n1. SourceRFPeakToPeak_mean_normal: 이 값이 3286.0744에서 3278.1480으로 감소했으며, SHAP 값이 -0.0173에서 +0.0166으로 변했습니다. 이 Feature가 가장 크게 기여했습니다.\n2. PlatenRFLoadPower_mean_normal: 이 값이 44.2523에서 44.1772로 감소했으며, SHAP 값이 -0.0249에서 +0.0251로 변했습니다.\n3. SourceRFReflectedPower_late_mean_normal: 이 값이 140.9731에서 138.3927으로 감소했으며, SHAP 값이 -0.0070에서 +0.0153으로 변했습니다.\n4. wafer_order: 이 값이 5.5000에서 5.1111로 감소했으며, SHAP 값이 -0.0188에서 +0.0087으로 변했습니다.\n5. HeliumBPPressure_mean_normal: 이 값이 14.9871에서 14.9870으로 소폭 감소했으며, SHAP 값이 +0.0429에서 +0.0880으로 증가했습니다.\n\nSensitivity 결과에 따르면 SourceRFPeakToPeak_mean_normal Feature의 변화가 예측값에 -0.1625의 변화를 초래했습니다.\n\nMock MES 데이터에서는 2024-08-21T05:20:00+00:00에 PRESSURE_DRIFT_ALARM이 발생하여 주기별 압력 빔이 증가한 것으로 나타났습니다. 이 이벤트와 Point 03의 변화 사이에 직접적인 인과관계는 확인되지 않았습니다. 두 출처는 같은 Mock 통합 키(Lot 번호) 기준으로 함께 조회되었습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "공개 BOSCH 분석 데이터에서는, Point 03의 변화량은 +0.2676으로 주요 기여 Feature는 다음과 같습니다:\n\n1. SourceRFPeakToPeak_mean_normal: 값이 3286.0744에서 3278.1480으로 변했으며, SHAP 값이 -0.0173에서 +0.0166으로 변화했습니다. 이 Feature는 가장 크게 기여했습니다.\n2. PlatenRFLoadPower_mean_normal: 값이 44.2523에서 44.1772로 변했으며, SHAP 값이 -0.0249에서 +0.0251로 변화했습니다.\n3. SourceRFReflectedPower_late_mean_normal: 값이 140.9731에서 138.3927으로 변했으며, SHAP 값이 -0.0070에서 +0.0153으로 변화했습니다.\n4. wafer_order: 값이 5.5000에서 5.1111로 변했으며, SHAP 값이 -0.0188에서 +0.0087으로 변화했습니다.\n5. HeliumBPPressure_mean_normal: 값이 14.9871에서 14.9870으로 변했으며, SHAP 값이 +0.0429에서 +0.0880으로 변화했습니다.\n\nSensitivity 분석 결과, SourceRFPeakToPeak_mean_normal Feature의 변화는 예측값에 -0.1625의 변화를 초래했습니다.\n\nMock MES 데이터에서는 2024-08-21T05:20:00+00:00에 PRESSURE_DRIFT_ALARM이 발생하여, Cycle-to-cycle pressure ripple 증가를 감지했습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1691,12 +1690,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 40391.9,
+      "end_to_end_ms": 38238.3,
       "timings": {
-        "structured_path_ms": 17626.3,
+        "structured_path_ms": 18120.7,
         "retrieval_ms": null,
-        "generation_ms": 22751.8,
-        "total_ms": 40391.0
+        "generation_ms": 20103.6,
+        "total_ms": 38237.5
       }
     },
     {
@@ -1740,7 +1739,7 @@
         ],
         "actual_tool_names": [
           "get_mes_equipment_events",
-          "search_troubleshooting_cases"
+          "search_technical_documents"
         ],
         "actual_calls": [
           {
@@ -1753,37 +1752,38 @@
             "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': [{'event_id': 1, 'equipment_id': 'ETCH-01', 'lot_id': 3, 'event_type': 'RF_REFLECTED_POWER_HIGH_ALARM', 'severity': 'WARNING', 'event_timestamp': '2024-07-09T00:15:00+00:00', 'description': 'Platen RF reflect...(truncated)"
           },
           {
-            "tool_name": "search_troubleshooting_cases",
+            "tool_name": "search_technical_documents",
             "arguments": {
-              "query": "RF",
-              "top_k": 5
+              "top_k": 5,
+              "query": "RF"
             },
-            "status": "SUCCESS",
+            "status": "EMPTY",
             "source_type": "RAG",
-            "tool_result_summary": "[{'text': 'RF Reflected Power High Troubleshooting Guide\\n> **Mock Internal Knowledge Base**\\n> 이 문서는 공개 데이터 기반 프로젝트를 위해 만든 가상의 사내 문서입니다.\\n> 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다.\\n> 아래 원인과 조치는 점검 후보이며 실제 인과관계를 확정하지 않습니다.', 'source': 'ETCH_RF_REFLECTED_POWER_HIGH.md', 'heading': 'RF Reflect...(truncated)"
+            "tool_result_summary": "[]"
           }
         ],
-        "required_tool_recall": true,
-        "tool_call_exact_match": true,
+        "required_tool_recall": false,
+        "tool_call_exact_match": false,
         "unnecessary_tool_names": [],
         "forbidden_tool_call_attempted": false,
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [],
-        "failure_type_B_llm_missed": [],
+        "failure_type_B_llm_missed": [
+          "search_troubleshooting_cases"
+        ],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2338.6,
-          "second_call_ms": 9824.7
+          "first_call_ms": 2359.2,
+          "second_call_ms": 5671.0
         }
       },
       "stage3": {
         "analysis_evidence_ok": true,
         "mes_evidence_ok": true,
-        "rag_hit_rank": 1,
-        "rag_no_hit": false,
+        "rag_hit_rank": null,
+        "rag_no_hit": true,
         "succeeded_sources": [
-          "MES_DB",
-          "RAG"
+          "MES_DB"
         ],
         "attempted_sources": [
           "MES_DB",
@@ -1791,7 +1791,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Lot 3에서 RF 관련 이벤트는 제공된 Mock MES 데이터에서 확인되지 않았습니다. Mock MES 데이터에서는 RF 관련 이벤트가 발생한 Lot 정보가 없습니다.\n\n다만, RF Alarm과 관련된 Troubleshooting 문서는 존재합니다. Troubleshooting 문서에서는 RF Alarm과 관련된 문제 해결 방법에 대한 내용이 포함되어 있습니다. 문서는 다음과 같은 내용을 다루고 있습니다:\n- 7월 23일 Lot 처리 중 발생한 Alarm 정보\n- Point 3 이상 시점에 장비 이벤트가 겹쳤는지 확인\n- RF Alarm이 최근 몇 번 발생했는지 확인\n\n이 Troubleshooting 문서는 RF Alarm과 관련된 문제 해결을 위한 지침을 제공하고 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Lot 3에서 RF 관련 이벤트가 있었으며, 해당 이벤트는 다음과 같습니다:\n\n1. 2024-07-09T00:15:00+00:00 [WARNING] RF_REFLECTED_POWER_HIGH_ALARM: Platen RF 반사 전력이 설정 임계값을 초과해 경고 발생 (Mock 이벤트).\n2. 2024-07-09T01:42:00+00:00 [WARNING] RF_REFLECTED_POWER_HIGH_ALARM: 동일 Lot 처리 중 2차 경고 발생, 매칭 네트워크 점검 권고 (Mock 이벤트).\n\nMock MES 데이터에서는 RF 관련 이벤트가 확인되었으나, Troubleshooting 문서에서는 관련 내용을 찾지 못했습니다. 따라서, Lot 3에서 RF 관련 이벤트가 있었으나, 해당 이벤트와 관련된 트러블슈팅 문서는 제공되지 않았습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1813,12 +1813,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 20643.0,
+      "end_to_end_ms": 20905.0,
       "timings": {
-        "structured_path_ms": 11006.6,
-        "retrieval_ms": 40.7,
-        "generation_ms": 9625.4,
-        "total_ms": 20642.1
+        "structured_path_ms": 10190.4,
+        "retrieval_ms": null,
+        "generation_ms": 10700.0,
+        "total_ms": 20904.3
       }
     },
     {
@@ -1881,8 +1881,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 1180.6,
-          "second_call_ms": 5053.7
+          "first_call_ms": 1155.8,
+          "second_call_ms": 4709.4
         }
       },
       "stage3": {
@@ -1898,7 +1898,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Mock MES 데이터에 따르면, Lot 7의 설비 이벤트는 2024-08-05T02:05:00+00:00에 발생했습니다. 이 이벤트는 HELIUM_BACKSIDE_FAULT_ALARM: Helium backside pressure fault 감지와 함께 발생했습니다. 이 이벤트는 웨이퍼 클램핑 상태 확인이 필요하다는 경고와 함께 제공되었습니다.\n\nHelium Backside 관련 문서에서는 Helium backside pressure에 대한 설명이 있습니다. Helium backside pressure는 웨이퍼의 백면에 helium 가스를 공급하는 부분을 조절하는 중요한 요소로, 이 요소의 이상은 웨이퍼 클램핑 상태에 영향을 줄 수 있습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Mock MES 데이터에 따르면, Lot 7의 설비 이벤트는 2024-08-05T02:05:00+00:00에 발생했으며, 이벤트 내용은 HELIUM_BACKSIDE_FAULT_ALARM: Helium backside pressure fault 감지, wafer clamping 상태 확인 필요였습니다.\n\nHelium Backside 관련 문서에서는 helium backside pressure가 wafer clamping 상태와 밀접한 관련이 있으며, helium backside pressure의 이상은 wafer clamping에 영향을 미칠 수 있다는 내용이 포함되어 있습니다. 그러나 이러한 문서는 helium backside pressure의 이상이 wafer clamping 상태에 직접적인 영향을 미쳤다는 직접적인 증거는 제공하지 않습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1920,12 +1920,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 16702.8,
+      "end_to_end_ms": 16211.5,
       "timings": {
-        "structured_path_ms": 7941.1,
+        "structured_path_ms": 7834.6,
         "retrieval_ms": null,
-        "generation_ms": 8748.8,
-        "total_ms": 16701.6
+        "generation_ms": 8363.2,
+        "total_ms": 16210.7
       }
     },
     {
@@ -1967,31 +1967,20 @@
           "search_troubleshooting_cases"
         ],
         "actual_tool_names": [
-          "analyze_etch_change",
           "search_technical_documents"
         ],
         "actual_calls": [
           {
-            "tool_name": "analyze_etch_change",
+            "tool_name": "search_technical_documents",
             "arguments": {
               "date": "2024_07_09",
               "point_id": "Point 03",
               "lot_number": null,
               "wafer_number": null
             },
-            "status": "SUCCESS",
-            "source_type": "ANALYSIS",
-            "tool_result_summary": "{'date': '2024_07_09', 'previous_date': '2024_07_05', 'point_id': 'Point 03', 'lot_number': None, 'wafer_number': None, 'actual_comparison': {'current': {'date': '2024_07_09', 'lot_number': 3, 'point_id': 'Point 03', 'wafer_number': None, 'value': 48.188420011, 'n_wafers': 10, 'is_lot_average': True...(truncated)"
-          },
-          {
-            "tool_name": "search_technical_documents",
-            "arguments": {
-              "query": "Lot 3 设备事件",
-              "top_k": 5
-            },
-            "status": "SUCCESS",
+            "status": "ERROR",
             "source_type": "RAG",
-            "tool_result_summary": "[{'text': '3.3 Between-Lot / Between-Day 변화\\n실험은 여러 날짜에 걸쳐 수행되며,\\nOES 데이터도 날짜별 `.nc` 파일로 저장된다.\\n\\n```text\\nDay / Lot 1\\nDay / Lot 2\\n...\\n```\\n\\n각 날짜 또는 lot은 conditioning 조건과 chamber history가 다를 수 있다.\\n\\n따라서 다음 질문을 확인해야 한다.\\n\\n> 날짜가 달라졌을 때 동일한 wafer order와 cycle 조건에서도 Etch Depth 분포와 process/OES 상태가 ...(truncated)"
+            "tool_result_summary": null
           }
         ],
         "required_tool_recall": false,
@@ -2003,30 +1992,27 @@
           "get_mes_equipment_events"
         ],
         "failure_type_B_llm_missed": [
+          "analyze_etch_change",
           "search_troubleshooting_cases"
         ],
         "llm_call_stats": {
-          "llm_call_count": 2,
-          "first_call_ms": 3792.1,
-          "second_call_ms": 2926.0
+          "llm_call_count": 1,
+          "first_call_ms": 4647.9,
+          "second_call_ms": null
         }
       },
       "stage3": {
-        "analysis_evidence_ok": true,
+        "analysis_evidence_ok": false,
         "mes_evidence_ok": false,
         "rag_hit_rank": null,
         "rag_no_hit": true,
-        "succeeded_sources": [
-          "ANALYSIS",
-          "RAG"
-        ],
+        "succeeded_sources": [],
         "attempted_sources": [
-          "ANALYSIS",
           "RAG"
         ]
       },
       "stage4_5": {
-        "answer": "7월 9일 Point 3의 변화는 Heater2Temp_mean_normal, Heater2Temp_std_normal, PlatenRFLoadCapacitor_std_normal, SourceRFPeakToPeak_mean_normal, PlatenRFTuningCapacitor_early_mean_normal 등 주요 기여 Feature의 변화와 관련이 있습니다. 특히 Heater2Temp_mean_normal과 Heater2Temp_std_normal이 가장 크게 기여했습니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 변화했으며, Heater2Temp_std_normal의 값 감소와 SHAP 값 증가도 Point 3의 변화에 영향을 미쳤습니다.\n\nMock MES 데이터에서는 7월 9일 Point 3의 변화와 함께 Heater2Temp_mean_normal과 Heater2Temp_std_normal의 변화가 확인되었습니다. 그러나 Mock MES 데이터는 가상 데이터이므로, 실제 설비 이벤트와의 인과관계는 확인되지 않았습니다.\n\n참고 문서에서는 날짜별 Etch Depth 분포와 process/OES 상태의 변화를 분석해야 한다는 내용이 포함되어 있습니다. 그러나 실제 Day 개수는 `Lot status.xlsx`와 OES 파일 목록을 기준으로 확인해야 합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "7월 9일 Point 3이 변한 이유를 분석한 결과, Heater2Temp_mean_normal과 Heater2Temp_std_normal이 가장 크게 기여했습니다. Heater2Temp_mean_normal의 값이 54.0281에서 54.9097으로 증가했으며, SHAP 값이 -0.0833에서 +0.0324로 변동하여 +0.1157의 SHAP 변화량을 보였습니다. 또한 Heater2Temp_std_normal의 값이 0.2372에서 0.1859로 감소했고, SHAP 값이 -0.0721에서 +0.0603으로 변동하여 +0.1325의 SHAP 변화량을 보였습니다.\n\nMock MES 데이터에서는 7월 9일 Point 3이 변한 이전과 현재 값을 비교했으며, 이러한 변화는 Heater2Temp_mean_normal과 Heater2Temp_std_normal의 값 변화와 SHAP 변화량이 가장 크게 기여했습니다.\n\n참고 문서에서는 Between-Lot / Between-Day 변화에 대한 분석을 제안하고 있으며, 날짜가 달라졌을 때 Etch Depth 분포와 process/OES 상태가 달라지는지 확인해야 한다고 언급하고 있습니다. 그러나 실제 Day 개수는 `Lot status.xlsx`와 OES 파일 목록을 기준으로 확인해야 합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -2035,11 +2021,11 @@
         "real_data_overclaim": false,
         "unsupported_claim_rate": "NOT_EVALUATED_requires_llm_judge",
         "source_attribution_ok": true,
-        "answer_point_coverage": 0.5,
+        "answer_point_coverage": 0.75,
         "point_covered_detail": [
           [
             "실측 변화량(delta≈+0.4518) 제시",
-            false
+            true
           ],
           [
             "Lot 3의 RF_REFLECTED_POWER_HIGH_ALARM 이벤트 언급",
@@ -2056,12 +2042,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 23660.5,
+      "end_to_end_ms": 25647.2,
       "timings": {
-        "structured_path_ms": 9118.3,
-        "retrieval_ms": 40.0,
-        "generation_ms": 14531.0,
-        "total_ms": 23659.7
+        "structured_path_ms": 8902.0,
+        "retrieval_ms": 50.5,
+        "generation_ms": 16731.4,
+        "total_ms": 25646.3
       }
     },
     {
@@ -2108,60 +2094,82 @@
           "search_troubleshooting_cases"
         ],
         "actual_tool_names": [
-          "get_mes_lot_summary"
+          "analyze_etch_change",
+          "get_mes_equipment_events",
+          "search_technical_documents"
         ],
         "actual_calls": [
           {
-            "tool_name": "get_mes_lot_summary",
+            "tool_name": "analyze_etch_change",
             "arguments": {
-              "wafer_number": null,
               "date": "2024_08_05",
-              "point_id": "Point 03"
+              "point_id": "Point 03",
+              "lot_number": null
             },
-            "status": "ERROR",
+            "status": "SUCCESS",
+            "source_type": "ANALYSIS",
+            "tool_result_summary": "{'date': '2024_08_05', 'previous_date': '2024_08_01', 'point_id': 'Point 03', 'lot_number': None, 'wafer_number': None, 'actual_comparison': {'current': {'date': '2024_08_05', 'lot_number': 7, 'point_id': 'Point 03', 'wafer_number': None, 'value': 48.09966666666667, 'n_wafers': 6, 'is_lot_average': ...(truncated)"
+          },
+          {
+            "tool_name": "get_mes_equipment_events",
+            "arguments": {
+              "lot_number": 7
+            },
+            "status": "SUCCESS",
             "source_type": "MES_DB",
-            "tool_result_summary": null
+            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': [{'event_id': 4, 'equipment_id': 'ETCH-01', 'lot_id': 7, 'event_type': 'HELIUM_BACKSIDE_FAULT_ALARM', 'severity': 'CRITICAL', 'event_timestamp': '2024-08-05T02:05:00+00:00', 'description': 'Helium backside pr...(truncated)"
+          },
+          {
+            "tool_name": "search_technical_documents",
+            "arguments": {
+              "query": "Helium Backside Pressure 이상",
+              "top_k": 3
+            },
+            "status": "EMPTY",
+            "source_type": "RAG",
+            "tool_result_summary": "[]"
           }
         ],
         "required_tool_recall": false,
         "tool_call_exact_match": false,
-        "unnecessary_tool_names": [
-          "get_mes_lot_summary"
-        ],
-        "forbidden_tool_call_attempted": true,
+        "unnecessary_tool_names": [],
+        "forbidden_tool_call_attempted": false,
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [],
         "failure_type_B_llm_missed": [
-          "analyze_etch_change",
-          "get_mes_equipment_events",
           "search_troubleshooting_cases"
         ],
         "llm_call_stats": {
-          "llm_call_count": 1,
-          "first_call_ms": 5566.8,
-          "second_call_ms": null
+          "llm_call_count": 2,
+          "first_call_ms": 8874.3,
+          "second_call_ms": 7350.9
         }
       },
       "stage3": {
-        "analysis_evidence_ok": false,
-        "mes_evidence_ok": false,
+        "analysis_evidence_ok": true,
+        "mes_evidence_ok": true,
         "rag_hit_rank": null,
         "rag_no_hit": true,
-        "succeeded_sources": [],
-        "attempted_sources": [
+        "succeeded_sources": [
+          "ANALYSIS",
           "MES_DB"
+        ],
+        "attempted_sources": [
+          "ANALYSIS",
+          "MES_DB",
+          "RAG"
         ]
       },
       "stage4_5": {
-        "answer": "8월 5일 Point 3 변화를 분석한 결과, Lot 7 설비 이벤트와 Helium Backside 문서를 함께 살펴보면 다음과 같은 정보가 있습니다:\n\n1. **Point 3 변화량**: 이전 값은 47.8642, 현재 값은 48.0997으로, 변화량은 +0.2354입니다.\n\n2. **주요 기여 Feature**:\n   - **wafer_order**: 값이 5.5000에서 3.5000으로 변경되었으며, SHAP 값이 -0.0127에서 +0.0772로 변화하여 기여도가 크게 증가했습니다.\n   - **PlatenRFTuningCapacitor_early_mean_normal**: 값이 28.4289에서 28.3364로 변경되었으며, SHAP 값이 -0.0501에서 +0.0378로 변화하여 기여도가 크게 증가했습니다.\n   - **SourceRFPeakToPeak_mean_normal**: 값이 3287.6239에서 3288.2674로 변경되었으며, SHAP 값이 -0.0259에서 -0.0337로 변화하여 기여도가 약간 감소했습니다.\n   - **Heater2Temp_mean_normal**: 값이 55.0140에서 54.7129로 변경되었으며, SHAP 값이 +0.0277에서 +0.0125로 변화하여 기여도가 감소했습니다.\n   - **radial_position**: 값이 96881.3708에서 96881.3708로 변경되었으며, SHAP 값이 +4.6178에서 +4.6500으로 변화하여 기여도가 약간 증가했습니다.\n\n3. **Sensitivity (wafer_order)**: P05~P95 구간에서 예측값이 -0.4806 변화했습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
-        "status": "ERROR",
+        "answer": "8월 5일 Point 3 변화를 분석한 결과, Lot 7 설비 이벤트와 Helium Backside 관련 문서를 함께 살펴보겠습니다.\n\n### 공개 BOSCH 분석 데이터에서는:\n- Point 3의 변화량은 +0.2354로 나타났습니다.\n- 주요 기여 Feature로는 `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal`이 있습니다. `wafer_order`는 SHAP 값이 -0.0127에서 +0.0772로 증가하였고, `PlatenRFTuningCapacitor_early_mean_normal`은 SHAP 값이 -0.0501에서 +0.0378로 증가하였습니다.\n\n### Mock MES 설비 이벤트에서는:\n- 2024-08-05T02:05:00+00:00에 HELIUM_BACKSIDE_FAULT_ALARM 이벤트가 발생하였습니다. 이 이벤트는 helium backside pressure fault를 감지하였으며, wafer clamping 상태 확인이 필요하다는 메시지가 포함되어 있습니다.\n\n### 참고 문서에서는:\n- 제공된 문서에서 관련 설명을 찾지 못했습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
         "provenance_ok": true,
         "causal_overclaim": false,
         "real_data_overclaim": false,
         "unsupported_claim_rate": "NOT_EVALUATED_requires_llm_judge",
-        "source_attribution_ok": false,
+        "source_attribution_ok": true,
         "answer_point_coverage": 1.0,
         "point_covered_detail": [
           [
@@ -2179,12 +2187,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 30251.1,
+      "end_to_end_ms": 28723.3,
       "timings": {
-        "structured_path_ms": 7806.7,
+        "structured_path_ms": 14101.2,
         "retrieval_ms": null,
-        "generation_ms": 22428.7,
-        "total_ms": 30248.9
+        "generation_ms": 14608.1,
+        "total_ms": 28722.4
       }
     },
     {
@@ -2264,8 +2272,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 3083.8,
-          "second_call_ms": 14294.2
+          "first_call_ms": 3015.2,
+          "second_call_ms": 10266.7
         }
       },
       "stage3": {
@@ -2283,7 +2291,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "7월 9일 Point 3가 변한 주요 이유는 Heater2Temp_mean_normal과 Heater2Temp_std_normal Feature의 값 변화에 따른 것입니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였으며, Heater2Temp_std_normal의 값이 감소하면서 SHAP 값도 양의 변화를 보였습니다. 이러한 변화는 Point 3의 값이 증가한 원인으로 기여했습니다.\n\nLot 3의 MES 정보는 다음과 같습니다:\n- 장비: BOSCH DRIE Etcher #1 (ETCH-01)\n- Recipe: Standard BOSCH DRIE Cycle Recipe (RCP-BOSCH-STD-01)\n- 수율: 70.0% (good 7/10)\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "7월 9일 Point 3가 변한 주요 이유는 Heater2Temp_mean_normal과 Heater2Temp_std_normal Feature의 값 변화 때문입니다. Heater2Temp_mean_normal의 값이 증가하면서 SHAP 값도 양의 변화를 보였으며, Heater2Temp_std_normal의 값이 감소하면서 SHAP 값도 양의 변화를 보였습니다. 이러한 변화들은 Point 3의 값 증가에 기여했습니다.\n\nLot 3의 MES 정보는 다음과 같습니다:\n- 장비: BOSCH DRIE Etcher #1 (ETCH-01)\n- Recipe: Standard BOSCH DRIE Cycle Recipe (RCP-BOSCH-STD-01)\n- 수율: 70.0% (good 7/10)\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -2301,12 +2309,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 32025.7,
+      "end_to_end_ms": 26905.2,
       "timings": {
-        "structured_path_ms": 21352.4,
+        "structured_path_ms": 16454.6,
         "retrieval_ms": null,
-        "generation_ms": 10656.9,
-        "total_ms": 32024.9
+        "generation_ms": 10436.5,
+        "total_ms": 26904.4
       }
     },
     {
@@ -2324,16 +2332,15 @@
         },
         "entity_accuracy": 0.0,
         "needs_rag": true,
-        "needs_mes": true,
+        "needs_mes": false,
         "required_sources": [
           "MES_DB",
           "RAG"
         ],
         "detected_sources": [
-          "MES_DB",
           "RAG"
         ],
-        "required_source_detection_correct": true,
+        "required_source_detection_correct": false,
         "resolved_intent_for_tool_calling": "MIXED",
         "resolved_entities_for_tool_calling": "ParsedEntities(date=None, lot_number=None, wafer_number=None, point_id=None, features=[], raw_question='Lot 3에서 RF 관련 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘')"
       },
@@ -2341,67 +2348,55 @@
         "tool_calling_attempted": true,
         "allowed_tool_names": [
           "analyze_etch_change",
-          "get_mes_equipment_events",
-          "get_mes_lot_summary",
-          "get_mes_recipe",
-          "get_mes_yield",
           "search_technical_documents",
           "search_troubleshooting_cases"
         ],
         "actual_tool_names": [
-          "get_mes_equipment_events",
-          "search_troubleshooting_cases"
+          "search_technical_documents"
         ],
         "actual_calls": [
           {
-            "tool_name": "get_mes_equipment_events",
+            "tool_name": "search_technical_documents",
             "arguments": {
-              "lot_number": 3
-            },
-            "status": "SUCCESS",
-            "source_type": "MES_DB",
-            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': [{'event_id': 1, 'equipment_id': 'ETCH-01', 'lot_id': 3, 'event_type': 'RF_REFLECTED_POWER_HIGH_ALARM', 'severity': 'WARNING', 'event_timestamp': '2024-07-09T00:15:00+00:00', 'description': 'Platen RF reflect...(truncated)"
-          },
-          {
-            "tool_name": "search_troubleshooting_cases",
-            "arguments": {
-              "query": "RF",
+              "query": "RF 관련 이벤트",
               "top_k": 5
             },
             "status": "SUCCESS",
             "source_type": "RAG",
-            "tool_result_summary": "[{'text': 'RF Reflected Power High Troubleshooting Guide\\n> **Mock Internal Knowledge Base**\\n> 이 문서는 공개 데이터 기반 프로젝트를 위해 만든 가상의 사내 문서입니다.\\n> 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다.\\n> 아래 원인과 조치는 점검 후보이며 실제 인과관계를 확정하지 않습니다.', 'source': 'ETCH_RF_REFLECTED_POWER_HIGH.md', 'heading': 'RF Reflect...(truncated)"
+            "tool_result_summary": "[{'text': 'AI Assistant 질문 예시\\n- 7월 23일 Lot 처리 중 발생한 Alarm 보여줘.\\n- Point 3 이상 시점에 장비 이벤트가 겹쳤어?\\n- RF Alarm과 관련된 troubleshooting 문서 찾아줘.\\n- 동일 alarm code가 최근 몇 번 발생했어?', 'source': 'EQUIPMENT_ALARM_RESPONSE_GUIDE.md', 'heading': 'AI Assistant 질문 예시', 'distance': 16.314285278320312, 'document_type': 'e...(truncated)"
           }
         ],
-        "required_tool_recall": true,
-        "tool_call_exact_match": true,
+        "required_tool_recall": false,
+        "tool_call_exact_match": false,
         "unnecessary_tool_names": [],
         "forbidden_tool_call_attempted": false,
         "wrong_arguments": [],
-        "failure_type_A_not_exposed": [],
-        "failure_type_B_llm_missed": [],
+        "failure_type_A_not_exposed": [
+          "get_mes_equipment_events"
+        ],
+        "failure_type_B_llm_missed": [
+          "search_troubleshooting_cases"
+        ],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2389.7,
-          "second_call_ms": 10201.3
+          "first_call_ms": 2268.9,
+          "second_call_ms": 1933.0
         }
       },
       "stage3": {
         "analysis_evidence_ok": true,
-        "mes_evidence_ok": true,
+        "mes_evidence_ok": false,
         "rag_hit_rank": null,
         "rag_no_hit": null,
         "succeeded_sources": [
-          "MES_DB",
           "RAG"
         ],
         "attempted_sources": [
-          "MES_DB",
           "RAG"
         ]
       },
       "stage4_5": {
-        "answer": "Lot 3에서 RF 관련 이벤트가 있었으며, 구체적으로 다음과 같습니다:\n\n- 2024-07-09T00:15:00+00:00 [WARNING] RF_REFLECTED_POWER_HIGH_ALARM: Platen RF reflected power가 설정 임계값을 초과해 경고 발생 (Mock 이벤트).\n- 2024-07-09T01:42:00+00:00 [WARNING] RF_REFLECTED_POWER_HIGH_ALARM: 동일 Lot 처리 중 2차 경고 발생, 매칭 네트워크 점검 권고 (Mock 이벤트).\n\nMock MES 데이터에서는 RF Reflected Power가 높아진 이벤트가 확인되었으며, 이는 Mock Internal Knowledge Base에 기반한 가상 데이터임을 명심하세요.\n\nRF Reflected Power High Troubleshooting Guide 문서에서는 RF Reflected Power가 높아졌을 때 확인해야 할 사항에 대해 설명하고 있습니다. 이 문서는 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다. 따라서 실제 인과관계를 확정하지는 못합니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Lot 3에서 RF 관련 이벤트는 확인되지 않았습니다. 공개 BOSCH 분석 데이터에서는 RF 관련 이벤트가 없음을 확인하였습니다.\n\n다만, Mock MES 데이터에서는 RF Alarm과 관련된 troubleshooting 문서를 찾아볼 수 있습니다. Mock MES 데이터에서는 RF Alarm이 발생한 이벤트에 대한 문서를 제공하고 있습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -2419,12 +2414,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 28358.6,
+      "end_to_end_ms": 11884.4,
       "timings": {
-        "structured_path_ms": 14221.0,
-        "retrieval_ms": 40.6,
-        "generation_ms": 14121.4,
-        "total_ms": 28357.6
+        "structured_path_ms": 5248.9,
+        "retrieval_ms": 44.8,
+        "generation_ms": 6621.9,
+        "total_ms": 11883.5
       }
     },
     {
@@ -2458,34 +2453,22 @@
           "get_mes_yield"
         ],
         "actual_tool_names": [
-          "get_mes_equipment_events",
           "get_mes_lot_summary"
         ],
         "actual_calls": [
           {
             "tool_name": "get_mes_lot_summary",
             "arguments": {
-              "lot_number": 3,
-              "date": "20230723"
-            },
-            "status": "SUCCESS",
-            "source_type": "MES_DB",
-            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'lot': {'lot_id': 3, 'lot_number': 3, 'equipment_id': 'ETCH-01', 'recipe_id': 'RCP-BOSCH-STD-01', 'process_date': '2024-07-09', 'scenario_tag': 'RF_REFLECTED_POWER_HIGH', 'lot_status': 'COMPLETED', 'data_pro...(truncated)"
-          },
-          {
-            "tool_name": "get_mes_equipment_events",
-            "arguments": {
               "lot_number": 3
             },
             "status": "SUCCESS",
             "source_type": "MES_DB",
-            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': [{'event_id': 1, 'equipment_id': 'ETCH-01', 'lot_id': 3, 'event_type': 'RF_REFLECTED_POWER_HIGH_ALARM', 'severity': 'WARNING', 'event_timestamp': '2024-07-09T00:15:00+00:00', 'description': 'Platen RF reflect...(truncated)"
+            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'lot': {'lot_id': 3, 'lot_number': 3, 'equipment_id': 'ETCH-01', 'recipe_id': 'RCP-BOSCH-STD-01', 'process_date': '2024-07-09', 'scenario_tag': 'RF_REFLECTED_POWER_HIGH', 'lot_status': 'COMPLETED', 'data_pro...(truncated)"
           }
         ],
         "required_tool_recall": false,
         "tool_call_exact_match": false,
         "unnecessary_tool_names": [
-          "get_mes_equipment_events",
           "get_mes_lot_summary"
         ],
         "forbidden_tool_call_attempted": true,
@@ -2494,8 +2477,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 11103.0,
-          "second_call_ms": 16347.4
+          "first_call_ms": 6164.6,
+          "second_call_ms": 2495.4
         }
       },
       "stage3": {
@@ -2511,7 +2494,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Mock MES 데이터에서는 7월 23일 Point 3이 변했으나, 구조화 분석 결과에는 해당 정보가 포함되어 있지 않습니다. 따라서 Point 3의 변동 이유를 분석하기 위해서는 다른 정보나 데이터가 필요합니다.\n\nMock MES 데이터에서는 Lot 3 설비 이벤트가 기록되어 있습니다. 그러나 구조화 분석 결과에서는 Lot 3의 설비 이벤트와 Point 3의 변동 사이의 관계를 분석하지 못했습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Mock MES 데이터에서는, 7월 23일 Point 3의 변화에 대해 확인할 수 없습니다. 구조화 분석 결과에 해당 날짜와 Point 3의 변화에 대한 정보가 없습니다.\n\n공개 BOSCH 분석 데이터에서는, Lot 3의 설비 이벤트에 대한 정보도 제공되지 않았습니다. 따라서 Lot 3의 설비 이벤트와 Point 3의 변화 사이의 관계를 분석할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -2529,12 +2512,12 @@
         ],
         "no_data_handled_appropriately": false
       },
-      "end_to_end_ms": 16899.1,
+      "end_to_end_ms": 16386.5,
       "timings": {
-        "structured_path_ms": 10404.2,
+        "structured_path_ms": 10406.5,
         "retrieval_ms": null,
-        "generation_ms": 6478.6,
-        "total_ms": 16898.1
+        "generation_ms": 5968.6,
+        "total_ms": 16385.7
       }
     }
   ]

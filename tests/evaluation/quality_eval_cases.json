@@ -93,15 +93,16 @@
     "expected_intent": "KNOWLEDGE_RAG",
     "expected_entities": {},
     "required_sources": ["RAG"],
-    "required_tools": ["search_technical_documents"],
-    "optional_tools": ["search_troubleshooting_cases"],
+    "required_tools": ["search_troubleshooting_cases"],
+    "optional_tools": ["search_technical_documents"],
     "forbidden_tools": ["get_wafer_measurement", "compare_etch_depth", "analyze_etch_change", "run_feature_sensitivity", "get_mes_lot_summary", "get_mes_equipment_events", "get_mes_recipe", "get_mes_yield"],
     "expected_tool_arguments": {},
-    "expected_evidence": [{"source_type": "RAG", "tool_name": "search_technical_documents", "relevant_document_ids": ["TS-ETCH-002"]}],
+    "expected_evidence": [{"source_type": "RAG", "tool_name": "search_troubleshooting_cases", "relevant_document_ids": ["TS-ETCH-002"]}],
     "expected_answer_points": ["Chamber Pressure Drift의 대표 증상(pressure baseline 이동, cycle ripple 등) 서술"],
     "forbidden_claims": ["문서에 없는 내용을 지어서 설명", "수치적 분석 결과처럼 서술"],
     "expected_status": "SUCCESS",
-    "rag_eval_subset": true
+    "rag_eval_subset": true,
+    "ground_truth_correction": "Phase 9 Experiment B에서 발견: TS-ETCH-002(Chamber Pressure Drift Investigation Guide)는 rag/docs 실제 front matter 상 document_type=troubleshooting이므로 정답 Tool은 search_troubleshooting_cases다. Phase 8 작성 당시 required_tools를 search_technical_documents로 잘못 지정했던 설계 오류를 근거와 함께 수정함(production behavior에 맞춘 완화가 아니라 문서 메타데이터 확인 결과에 근거)."
   },
   {
     "case_id": "Q_KR_02",

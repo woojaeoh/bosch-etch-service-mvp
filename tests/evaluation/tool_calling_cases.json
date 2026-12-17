@@ -136,11 +136,12 @@
     "expected_intent": "KNOWLEDGE_RAG",
     "expected_entities": {},
     "requires_tool_calling": true,
-    "required_tools": ["search_technical_documents"],
-    "optional_tools": ["search_troubleshooting_cases"],
+    "required_tools": ["search_troubleshooting_cases"],
+    "optional_tools": ["search_technical_documents"],
     "forbidden_tools": ["get_wafer_measurement", "compare_etch_depth", "analyze_etch_change", "get_feature_contributions", "run_feature_sensitivity"],
     "expected_tool_arguments": {},
-    "note": "query/top_k는 LLM이 자유롭게 구성하므로 arguments 정확도는 평가하지 않고, 어떤 RAG tool을 쓰는지(기술문서 vs troubleshooting)만 본다. 둘 다 KNOWLEDGE_RAG에서 allowed이므로 troubleshooting을 추가로 불러도 unnecessary로 치지 않는다(optional)."
+    "note": "query/top_k는 LLM이 자유롭게 구성하므로 arguments 정확도는 평가하지 않고, 어떤 RAG tool을 쓰는지(기술문서 vs troubleshooting)만 본다. 둘 다 KNOWLEDGE_RAG에서 allowed이므로 technical_documents를 추가로 불러도 unnecessary로 치지 않는다(optional).",
+    "ground_truth_correction": "Phase 9 Experiment B에서 발견: 'Chamber Pressure Drift'의 실제 정답 문서(TS-ETCH-002)는 rag/docs 메타데이터상 document_type=troubleshooting이므로 search_troubleshooting_cases가 정답이다. 기존 search_technical_documents 지정은 설계 오류였음을 문서 메타데이터 확인 결과에 근거해 수정함."
   },
   {
     "case_id": "TC_KR_02",
