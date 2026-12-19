@@ -120,9 +120,11 @@ def test_mixed_question_returns_structured_and_rag_sources():
     Phase 2(V3) 추가 검증: retrieval.status가 SUCCESS로 채워지고, retrieval.sources와
     AgentResponse.sources가 같은 검색 결과를 가리켜야 한다.
 
-    V4 Phase 2: MIXED는 analyze_etch_change + search_troubleshooting_cases 두 Tool을
-    LLM이 한 번에 선택해야 한다(allowed_tools에 둘 다 포함돼 있으므로 둘 중 필요한
-    것을 고르게 하는 설계 - agent/tool_policy.py 참고).
+    V4 Phase 2: MIXED는 analyze_etch_change + RAG Tool 두 종류를 LLM이 한 번에
+    선택해야 한다(allowed_tools에 둘 다 포함돼 있으므로 둘 중 필요한 것을 고르게
+    하는 설계 - agent/tool_policy.py 참고). Phase 9 Experiment C부터 RAG Tool은
+    search_technical_documents/search_troubleshooting_cases 2종이 아니라
+    search_rag_documents 1종으로 통합됐다.
     """
     response = run_agent_query(
         "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘."
@@ -140,7 +142,7 @@ def test_mixed_question_returns_structured_and_rag_sources():
 
     tool_names = {tc.tool_name for tc in response.tool_calls}
     assert "analyze_etch_change" in tool_names
-    assert "search_troubleshooting_cases" in tool_names
+    assert "search_rag_documents" in tool_names
     assert response.analysis_calls == []
 
 

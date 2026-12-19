@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 # 함수들이 이미 반환하는 dict 구조(_handle_value_lookup 등 dispatcher.py의 기존 구조)와
 # 동일하게 맞춰, agent/services/analyst/result_formatter.format_analysis_result()와
 # agent/runtime._extract_measurements()를 전혀 수정하지 않고 그대로 재사용하기 위함이다.
-_RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
+_RAG_TOOL_NAMES = {"search_rag_documents"}
 
 # V4 Phase 6: MES Tool은 BOSCH 분석 Tool과 반환 구조가 다르다(status/source_type/
 # data_provenance/data/error로 이미 감싸져 있음 - agent/mes_tools.py 참고). 분석

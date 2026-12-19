@@ -204,7 +204,9 @@ _TROUBLESHOOTING_DOCUMENT_TYPES = ["troubleshooting"]
 
 @tool
 def search_technical_documents(query: str, top_k: int = 4) -> list[dict]:
-    """Recipe 변경 절차, 설비 알람 대응 절차, 과거 결함(Defect) 사례 리포트를 의미 검색한다.
+    """[Phase 9 Experiment C 기준 미사용 - search_rag_documents로 통합됨, 비교/롤백용으로 보존]
+
+    Recipe 변경 절차, 설비 알람 대응 절차, 과거 결함(Defect) 사례 리포트를 의미 검색한다.
 
     document_type이 process_standard/equipment_manual/defect_report인 문서만
     대상으로 한다. 특정 증상(Chamber Pressure Drift, RF Reflected Power 상승,
@@ -222,7 +224,9 @@ def search_technical_documents(query: str, top_k: int = 4) -> list[dict]:
 
 @tool
 def search_troubleshooting_cases(query: str, top_k: int = 4) -> list[dict]:
-    """특정 증상/이상 현상이 발생했을 때 확인해야 할 점검 항목을 의미 검색한다.
+    """[Phase 9 Experiment C 기준 미사용 - search_rag_documents로 통합됨, 비교/롤백용으로 보존]
+
+    특정 증상/이상 현상이 발생했을 때 확인해야 할 점검 항목을 의미 검색한다.
 
     document_type이 troubleshooting인 문서만 대상으로 한다. "Chamber Pressure
     Drift", "RF Reflected Power가 높아짐", "Helium Backside Pressure 이상" 같은
@@ -238,12 +242,32 @@ def search_troubleshooting_cases(query: str, top_k: int = 4) -> list[dict]:
     return retrieve(query, top_k=top_k, document_types=_TROUBLESHOOTING_DOCUMENT_TYPES)
 
 
+@tool
+def search_rag_documents(query: str, top_k: int = 4) -> list[dict]:
+    """Recipe 변경 절차, 설비 알람 대응 절차, 결함 사례 리포트, 증상/이상 현상 발생 시
+    점검 항목 등 모든 사내 기술 문서를 의미 검색한다.
+
+    과거에는 기술 문서(process_standard/equipment_manual/defect_report)와
+    troubleshooting 문서를 서로 다른 Tool로 나눴으나, 그 구분을 LLM이 Tool
+    선택 단계에서 판단하게 하지 않기 위해 하나로 통합했다. document_type
+    제한 없이 전체 문서를 대상으로 검색하며, 결과의 document_type 필드로
+    기술 문서/troubleshooting 문서를 사후에 구분할 수 있다. RAG 문서 검색이
+    필요하면 증상/장애명 질문이든 절차/사례 질문이든 이 Tool 하나만 호출하라.
+    질문이 공정 데이터 분석, MES 조회 등 다른 요청과 함께 RAG 문서 검색을
+    필요로 하는 경우(MIXED 질문)에는 이 Tool 호출에 더해 그 다른 요청에
+    필요한 Tool도 반드시 함께 호출하라 - 하나를 호출한다고 다른 하나를
+    생략해서는 안 된다.
+    반환: [{text, source, heading, distance, document_type, title, document_id}, ...]
+    (distance 작을수록 유사, 문서 원문 그대로)
+    """
+    return retrieve(query, top_k=top_k, document_types=None)
+
+
 ALL_TOOLS = [
     get_wafer_measurement,
     compare_etch_depth,
     analyze_etch_change,
     get_feature_contributions,
     run_feature_sensitivity,
-    search_technical_documents,
-    search_troubleshooting_cases,
+    search_rag_documents,
 ]

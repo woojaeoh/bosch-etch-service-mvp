@@ -65,11 +65,23 @@ _SOURCE_BY_TOOL = {
     "get_mes_equipment_events": "MES_DB",
     "get_mes_recipe": "MES_DB",
     "get_mes_yield": "MES_DB",
-    "search_technical_documents": "RAG",
-    "search_troubleshooting_cases": "RAG",
+    "search_rag_documents": "RAG",
 }
 
 _ALL_TOOL_NAMES = list(_SOURCE_BY_TOOL)
+
+# Phase 9 Experiment C: GT 파일(quality_eval_cases.json 등)은 Freeze 원칙에 따라
+# search_technical_documents/search_troubleshooting_cases로 작성된 그대로 두고,
+# 이 평가 스크립트에서만 production의 통합 Tool(search_rag_documents)로 해석한다.
+# "GT가 둘 중 하나의 RAG Tool을 요구하면 -> unified Tool 호출을 요구하는 것"으로
+# 간주하는 것이 정확한 변환이다(실제 production에 더 이상 2개로 나뉜 Tool이 없음).
+_LEGACY_RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
+
+
+def _normalize_rag_tool_names(tool_names: set[str]) -> set[str]:
+    if tool_names & _LEGACY_RAG_TOOL_NAMES:
+        return (tool_names - _LEGACY_RAG_TOOL_NAMES) | {"search_rag_documents"}
+    return tool_names
 
 _CAUSAL_OVERCLAIM_PATTERNS = [
     "때문에 실제", "원인임이 확인", "원인으로 확인", "원인이 확인",
@@ -162,9 +174,9 @@ def evaluate_stage1(case: dict, ctx, llm) -> dict:
 
 def evaluate_stage2(case: dict, stage1: dict, llm) -> dict:
     question = case["question"]
-    required_tools = set(case["required_tools"])
-    optional_tools = set(case.get("optional_tools", []))
-    forbidden_tools = set(case["forbidden_tools"])
+    required_tools = _normalize_rag_tool_names(set(case["required_tools"]))
+    optional_tools = _normalize_rag_tool_names(set(case.get("optional_tools", [])))
+    forbidden_tools = _normalize_rag_tool_names(set(case["forbidden_tools"]))
 
     # V4 Phase 6의 MES_LOOKUP Rule Fallback 예외(agent/runtime.py의 mes_fallback_result)를
     # 이 평가 스크립트도 동일하게 재현해야 한다. 그러지 않으면 production에서는 실제로
@@ -271,10 +283,7 @@ def _rag_document_ids_for_call(tool_name: str, arguments: dict) -> list[str]:
     """
     from agent import tools as agent_tools
 
-    tool_map = {
-        "search_technical_documents": agent_tools.search_technical_documents,
-        "search_troubleshooting_cases": agent_tools.search_troubleshooting_cases,
-    }
+    tool_map = {"search_rag_documents": agent_tools.search_rag_documents}
     tool = tool_map.get(tool_name)
     if tool is None:
         return []
@@ -293,9 +302,16 @@ def evaluate_stage3(case: dict, stage2: dict) -> dict:
     analysis_ok = ("ANALYSIS" not in required_sources) or ("ANALYSIS" in succeeded_sources)
     mes_ok = ("MES_DB" not in required_sources) or ("MES_DB" in succeeded_sources)
 
+    # Phase 9 Experiment C(§4 RAG 평가 모집단 재정의): Hit@k/MRR은 "올바른 RAG
+    # Tool(search_rag_documents 통합 이후 사실상 유일한 RAG Tool)이 실제로 성공
+    # 호출된 case"만 모집단으로 삼는다. RAG Tool 자체가 호출되지 않은 case는
+    # Stage2 실패(Failure A/B)로만 집계하고 여기서는 "모집단 제외"로 표시해
+    # Retrieval 실패와 뒤섞지 않는다.
     rag_hit_rank = None  # 1-indexed rank of first relevant doc, None = no hit
     rag_eval_subset = case.get("rag_eval_subset", False)
-    if rag_eval_subset and "RAG" in required_sources:
+    rag_tool_called = "RAG" in attempted_sources and "RAG" in succeeded_sources
+    in_rag_population = rag_eval_subset and "RAG" in required_sources and rag_tool_called
+    if in_rag_population:
         relevant_ids = set()
         for ev in case.get("expected_evidence", []):
             if ev.get("source_type") == "RAG":
@@ -314,7 +330,8 @@ def evaluate_stage3(case: dict, stage2: dict) -> dict:
         "analysis_evidence_ok": analysis_ok,
         "mes_evidence_ok": mes_ok,
         "rag_hit_rank": rag_hit_rank,
-        "rag_no_hit": (rag_hit_rank is None) if (rag_eval_subset and "RAG" in required_sources) else None,
+        "rag_no_hit": (rag_hit_rank is None) if in_rag_population else None,
+        "rag_excluded_tool_not_called": bool(rag_eval_subset and "RAG" in required_sources and not rag_tool_called),
         "succeeded_sources": sorted(succeeded_sources),
         "attempted_sources": sorted(attempted_sources),
     }
@@ -467,10 +484,13 @@ def summarize_stage3(results: list[dict]) -> dict:
     if rag_subset:
         mrr = round(sum((1 / r) if r is not None else 0 for r in ranks) / len(rag_subset), 4)
 
+    n_excluded_tool_not_called = sum(1 for r in results if r["stage3"].get("rag_excluded_tool_not_called"))
+
     return {
         "analysis_evidence_ok_rate": _rate(results, lambda r: r["stage3"]["analysis_evidence_ok"]),
         "mes_evidence_ok_rate": _rate(results, lambda r: r["stage3"]["mes_evidence_ok"]),
         "rag_eval_subset_n": len(rag_subset),
+        "rag_excluded_tool_not_called_n": n_excluded_tool_not_called,
         "rag_hit_at_1": _hit_at_k(1),
         "rag_hit_at_3": _hit_at_k(3),
         "rag_hit_at_5": _hit_at_k(5),
@@ -480,9 +500,12 @@ def summarize_stage3(results: list[dict]) -> dict:
             if rag_subset else None
         ),
         "note": (
-            "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG "
-            "Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 "
-            "실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+            "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, "
+            "§4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 "
+            "RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 "
+            "결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. "
+            "rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 "
+            "않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
         ),
     }
 

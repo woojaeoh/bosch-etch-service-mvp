@@ -52,9 +52,10 @@ def test_sensitivity_allows_only_run_feature_sensitivity():
     assert [t.name for t in tools] == ["run_feature_sensitivity"]
 
 
-def test_knowledge_rag_allows_both_search_tools():
+def test_knowledge_rag_allows_unified_rag_tool():
+    """Phase 9 Experiment C: 두 RAG Tool이 search_rag_documents로 통합됨."""
     names = {t.name for t in get_allowed_tools(Intent.KNOWLEDGE_RAG)}
-    assert names == {"search_technical_documents", "search_troubleshooting_cases"}
+    assert names == {"search_rag_documents"}
 
 
 def test_mixed_default_allows_only_analyze_etch_change():
@@ -68,8 +69,7 @@ def test_mixed_with_needs_rag_allows_analysis_and_rag_tools():
     names = {t.name for t in get_allowed_tools(Intent.MIXED, needs_rag=True)}
     assert names == {
         "analyze_etch_change",
-        "search_technical_documents",
-        "search_troubleshooting_cases",
+        "search_rag_documents",
     }
 
 
@@ -88,8 +88,7 @@ def test_mixed_with_needs_rag_and_needs_mes_allows_all_three_sources():
     names = {t.name for t in get_allowed_tools(Intent.MIXED, needs_rag=True, needs_mes=True)}
     assert names == {
         "analyze_etch_change",
-        "search_technical_documents",
-        "search_troubleshooting_cases",
+        "search_rag_documents",
         "get_mes_lot_summary",
         "get_mes_equipment_events",
         "get_mes_recipe",

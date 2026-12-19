@@ -53,9 +53,18 @@ _SOURCE_BY_TOOL = {
     "get_mes_equipment_events": "MES_DB",
     "get_mes_recipe": "MES_DB",
     "get_mes_yield": "MES_DB",
-    "search_technical_documents": "RAG",
-    "search_troubleshooting_cases": "RAG",
+    "search_rag_documents": "RAG",
 }
+
+# Phase 9 Experiment C: GT(multi_source_cases.json)는 Freeze 상태로 두고 이
+# 스크립트에서만 production의 통합 RAG Tool로 해석한다(run_quality_eval.py와 동일 원칙).
+_LEGACY_RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
+
+
+def _normalize_rag_tool_names(tool_names: set[str]) -> set[str]:
+    if tool_names & _LEGACY_RAG_TOOL_NAMES:
+        return (tool_names - _LEGACY_RAG_TOOL_NAMES) | {"search_rag_documents"}
+    return tool_names
 
 
 def _normalize_expected_arg_value(value):
@@ -90,9 +99,9 @@ def _wrong_argument_fields(expected_tool_arguments: dict, actual_calls: list) ->
 def evaluate_normal_case(case: dict, ctx, llm) -> dict:
     """failure_injection이 없는 일반 Multi-Source case를 평가한다."""
     question = case["question"]
-    required_tools = set(case["required_tools"])
-    optional_tools = set(case.get("optional_tools", []))
-    forbidden_tools = set(case["forbidden_tools"])
+    required_tools = _normalize_rag_tool_names(set(case["required_tools"]))
+    optional_tools = _normalize_rag_tool_names(set(case.get("optional_tools", [])))
+    forbidden_tools = _normalize_rag_tool_names(set(case["forbidden_tools"]))
     required_sources = set(case["required_sources"])
 
     resolved = resolve_intent_and_entities(question, ctx, llm)

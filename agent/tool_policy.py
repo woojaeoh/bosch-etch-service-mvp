@@ -11,8 +11,7 @@ from agent.tools import (
     compare_etch_depth,
     get_wafer_measurement,
     run_feature_sensitivity,
-    search_technical_documents,
-    search_troubleshooting_cases,
+    search_rag_documents,
 )
 from services.analyst.intent_router import Intent
 
@@ -33,11 +32,10 @@ ALLOWED_TOOLS_BY_INTENT = {
     Intent.CHANGE_COMPARE: [compare_etch_depth],
     Intent.CAUSE_EXPLAIN: [analyze_etch_change],
     Intent.SENSITIVITY: [run_feature_sensitivity],
-    Intent.KNOWLEDGE_RAG: [search_technical_documents, search_troubleshooting_cases],
+    Intent.KNOWLEDGE_RAG: [search_rag_documents],
     Intent.MIXED: [
         analyze_etch_change,
-        search_technical_documents,
-        search_troubleshooting_cases,
+        search_rag_documents,
     ],
     Intent.MES_LOOKUP: [
         get_mes_lot_summary,
@@ -49,7 +47,7 @@ ALLOWED_TOOLS_BY_INTENT = {
 }
 
 _MES_TOOLS = [get_mes_lot_summary, get_mes_equipment_events, get_mes_recipe, get_mes_yield]
-_RAG_TOOLS = [search_technical_documents, search_troubleshooting_cases]
+_RAG_TOOLS = [search_rag_documents]
 
 
 def get_allowed_tools(intent: Intent, needs_rag: bool = False, needs_mes: bool = False) -> list:
@@ -61,7 +59,8 @@ def get_allowed_tools(intent: Intent, needs_rag: bool = False, needs_mes: bool =
     소스 조합"을 추가로 좁힌다(모든 Tool을 항상 노출하는 방식은 피함). "질문
     유형(Intent=MIXED)"과 "필요 소스(needs_rag/needs_mes)"를 분리한다는 설계 -
     MIXED는 항상 analyze_etch_change(구조화 분석 대상이 있다는 전제)를 포함하고,
-    needs_rag가 true일 때만 RAG Tool 2종을, needs_mes가 true일 때만 MES Tool
+    needs_rag가 true일 때만 RAG Tool(Phase 9 Experiment C부터 search_rag_documents
+    1종으로 통합)을, needs_mes가 true일 때만 MES Tool
     4종을 추가로 더한다. 다른 Intent(VALUE_LOOKUP 등)는 이 플래그와 무관하게
     항상 고정된 allowed_tools를 그대로 쓴다.
     """

@@ -1,0 +1,815 @@
+{
+  "overall_kpi": {
+    "n_cases": 15,
+    "n_pass": 13,
+    "n_fail": 2,
+    "overall_pass_rate": 0.8667,
+    "actual_tool_call_accuracy": 0.8667,
+    "required_tool_recall": 0.8667,
+    "forbidden_tool_call_attempt_rate": 0.0,
+    "wrong_argument_rate": 0.0,
+    "unnecessary_tool_call_rate": 0.0,
+    "average_tool_calls_per_query": 1,
+    "llm_call_count_baseline": {
+      "mean": 2,
+      "values": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "first_llm_call_latency_ms_baseline": {
+      "mean": 8734.7,
+      "p95": 17860.6
+    },
+    "second_llm_call_latency_ms_baseline": {
+      "mean": 11274.1,
+      "p95": 17788.7,
+      "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+    }
+  },
+  "kpi_by_intent": {
+    "VALUE_LOOKUP": {
+      "n_cases": 4,
+      "n_pass": 4,
+      "n_fail": 0,
+      "overall_pass_rate": 1.0,
+      "actual_tool_call_accuracy": 1.0,
+      "required_tool_recall": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2,
+          2,
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 8913.7,
+        "p95": 14801.0
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 7812.9,
+        "p95": 13543.1,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    },
+    "CHANGE_COMPARE": {
+      "n_cases": 3,
+      "n_pass": 3,
+      "n_fail": 0,
+      "overall_pass_rate": 1.0,
+      "actual_tool_call_accuracy": 1.0,
+      "required_tool_recall": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2,
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 4409.7,
+        "p95": 5005.2
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 6733.2,
+        "p95": 6986.2,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    },
+    "CAUSE_EXPLAIN": {
+      "n_cases": 2,
+      "n_pass": 2,
+      "n_fail": 0,
+      "overall_pass_rate": 1.0,
+      "actual_tool_call_accuracy": 1.0,
+      "required_tool_recall": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2,
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 7085.9,
+        "p95": 9966.4
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 15030.2,
+        "p95": 17788.7,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    },
+    "SENSITIVITY": {
+      "n_cases": 2,
+      "n_pass": 2,
+      "n_fail": 0,
+      "overall_pass_rate": 1.0,
+      "actual_tool_call_accuracy": 1.0,
+      "required_tool_recall": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2,
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 6483.4,
+        "p95": 6803.2
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 20356.4,
+        "p95": 23173.4,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    },
+    "KNOWLEDGE_RAG": {
+      "n_cases": 2,
+      "n_pass": 2,
+      "n_fail": 0,
+      "overall_pass_rate": 1.0,
+      "actual_tool_call_accuracy": 1.0,
+      "required_tool_recall": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 4606.3,
+        "p95": 4606.3
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 8574.9,
+        "p95": 8574.9,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    },
+    "MIXED": {
+      "n_cases": 2,
+      "n_pass": 0,
+      "n_fail": 2,
+      "overall_pass_rate": 0.0,
+      "actual_tool_call_accuracy": 0.0,
+      "required_tool_recall": 0.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "unnecessary_tool_call_rate": 0.0,
+      "average_tool_calls_per_query": 1,
+      "llm_call_count_baseline": {
+        "mean": 2,
+        "values": [
+          2,
+          2
+        ]
+      },
+      "first_llm_call_latency_ms_baseline": {
+        "mean": 18755.5,
+        "p95": 19650.5
+      },
+      "second_llm_call_latency_ms_baseline": {
+        "mean": 9518.4,
+        "p95": 13747.4,
+        "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
+      }
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "TC_VL_01",
+      "intent_group": "VALUE_LOOKUP",
+      "question": "7월 9일 Point 3의 실제 Etch Depth는 얼마야?",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "get_wafer_measurement"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "get_wafer_measurement"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "get_wafer_measurement",
+          "arguments": {
+            "date": "2024_07_09",
+            "point_id": "Point 03",
+            "lot_number": null,
+            "wafer_number": null
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 14801.0,
+        "second_call_ms": 4816.1
+      },
+      "eval_wall_time_ms": 24464.9
+    },
+    {
+      "case_id": "TC_VL_02",
+      "intent_group": "VALUE_LOOKUP",
+      "question": "8월 1일 Point 10 값 보여줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "get_wafer_measurement"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "get_wafer_measurement"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "get_wafer_measurement",
+          "arguments": {
+            "lot_number": null,
+            "wafer_number": null,
+            "date": "2024_08_01",
+            "point_id": "Point 10"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3903.1,
+        "second_call_ms": 5079.4
+      },
+      "eval_wall_time_ms": 13602.8
+    },
+    {
+      "case_id": "TC_VL_03",
+      "intent_group": "VALUE_LOOKUP",
+      "question": "Point 99 식각 깊이 알려줘",
+      "routing_source": "rule_fallback",
+      "tool_calling_attempted": false,
+      "required_tools": [],
+      "optional_tools": [],
+      "actual_tool_names": [],
+      "actual_calls": [],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "N/A",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 0,
+        "first_call_ms": null,
+        "second_call_ms": null
+      },
+      "eval_wall_time_ms": 4399.0
+    },
+    {
+      "case_id": "TC_CC_01",
+      "intent_group": "CHANGE_COMPARE",
+      "question": "7월 9일 Point 5는 이전 대비 얼마나 올랐어",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "compare_etch_depth"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "compare_etch_depth"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "compare_etch_depth",
+          "arguments": {
+            "wafer_number": null,
+            "date": "2024_07_09",
+            "point_id": "Point 05",
+            "lot_number": null
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 5005.2,
+        "second_call_ms": 6986.2
+      },
+      "eval_wall_time_ms": 16113.0
+    },
+    {
+      "case_id": "TC_CC_02",
+      "intent_group": "CHANGE_COMPARE",
+      "question": "8월 5일 Point 20 이전과 비교해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "compare_etch_depth"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "compare_etch_depth"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "compare_etch_depth",
+          "arguments": {
+            "date": "2024_08_05",
+            "point_id": "Point 20"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3814.2,
+        "second_call_ms": 6480.2
+      },
+      "eval_wall_time_ms": 26320.8
+    },
+    {
+      "case_id": "TC_CC_03",
+      "intent_group": "CHANGE_COMPARE",
+      "question": "7월 23일 Point 3은 직전 Lot 대비 얼마나 변했어?",
+      "routing_source": "rule_fallback",
+      "tool_calling_attempted": false,
+      "required_tools": [],
+      "optional_tools": [],
+      "actual_tool_names": [],
+      "actual_calls": [],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "N/A",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 0,
+        "first_call_ms": null,
+        "second_call_ms": null
+      },
+      "eval_wall_time_ms": 2544.2
+    },
+    {
+      "case_id": "TC_CE_01",
+      "intent_group": "CAUSE_EXPLAIN",
+      "question": "7월 9일 Point 3이 왜 올랐어?",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "analyze_etch_change"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "analyze_etch_change"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_07_09",
+            "point_id": "Point 03",
+            "lot_number": null,
+            "wafer_number": null
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 4205.4,
+        "second_call_ms": 12271.6
+      },
+      "eval_wall_time_ms": 25753.0
+    },
+    {
+      "case_id": "TC_CE_02",
+      "intent_group": "CAUSE_EXPLAIN",
+      "question": "8월 21일 Point 1이 왜 이런 값이 나왔는지 설명해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "analyze_etch_change"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "analyze_etch_change"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_21",
+            "point_id": "Point 01",
+            "lot_number": null,
+            "wafer_number": null
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 9966.4,
+        "second_call_ms": 17788.7
+      },
+      "eval_wall_time_ms": 32801.3
+    },
+    {
+      "case_id": "TC_SN_01",
+      "intent_group": "SENSITIVITY",
+      "question": "7월 9일 Point 3은 SourceRFReflectedPower가 바뀌면 얼마나 변해?",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "run_feature_sensitivity"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "run_feature_sensitivity"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "run_feature_sensitivity",
+          "arguments": {
+            "date": "2024_07_09",
+            "point_id": "Point 03",
+            "target_feature": "SourceRFReflectedPower_late_mean_normal"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 6163.6,
+        "second_call_ms": 17539.4
+      },
+      "eval_wall_time_ms": 29252.9
+    },
+    {
+      "case_id": "TC_SN_02",
+      "intent_group": "SENSITIVITY",
+      "question": "8월 1일 Point 5, PlatenRFLoadPower 바뀌면 예측값이 얼마나 변해?",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "run_feature_sensitivity"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "run_feature_sensitivity"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "run_feature_sensitivity",
+          "arguments": {
+            "date": "2024_08_01",
+            "point_id": "Point 05",
+            "target_feature": "PlatenRFLoadPower_mean_normal"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 6803.2,
+        "second_call_ms": 23173.4
+      },
+      "eval_wall_time_ms": 35524.6
+    },
+    {
+      "case_id": "TC_KR_01",
+      "intent_group": "KNOWLEDGE_RAG",
+      "question": "Chamber Pressure Drift는 어떤 증상이야?",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "search_rag_documents"
+      ],
+      "optional_tools": [
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Chamber Pressure Drift 증상",
+            "top_k": 5
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 4606.3,
+        "second_call_ms": 8574.9
+      },
+      "eval_wall_time_ms": 24970.5
+    },
+    {
+      "case_id": "TC_KR_02",
+      "intent_group": "KNOWLEDGE_RAG",
+      "question": "RF reflected power가 높아질 때 확인해야 할 항목은 뭐야?",
+      "routing_source": "rule_fallback",
+      "tool_calling_attempted": false,
+      "required_tools": [],
+      "optional_tools": [
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [],
+      "actual_calls": [],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "N/A",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 0,
+        "first_call_ms": null,
+        "second_call_ms": null
+      },
+      "eval_wall_time_ms": 5010.2
+    },
+    {
+      "case_id": "TC_MX_01",
+      "intent_group": "MIXED",
+      "question": "7월 9일 Point 3이 증가한 현상과 관련된 과거 Troubleshooting 사례까지 같이 분석해줘.",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "analyze_etch_change",
+        "search_rag_documents"
+      ],
+      "optional_tools": [
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "point_id": "Point 03",
+            "lot_number": null,
+            "wafer_number": null,
+            "date": "2024_07_09"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "selection_verdict": "FAIL",
+      "execution_verdict": "SUCCESS",
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 17860.6,
+        "second_call_ms": 5289.4
+      },
+      "eval_wall_time_ms": 29531.1
+    },
+    {
+      "case_id": "TC_MX_02",
+      "intent_group": "MIXED",
+      "question": "8월 21일 Point 8이 왜 이렇게 됐는지랑 LOLO가 왜 필요한지 둘 다 설명해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "analyze_etch_change",
+        "search_rag_documents"
+      ],
+      "optional_tools": [
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_21",
+            "point_id": "Point 08",
+            "lot_number": null,
+            "wafer_number": null
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "selection_verdict": "FAIL",
+      "execution_verdict": "SUCCESS",
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 19650.5,
+        "second_call_ms": 13747.4
+      },
+      "eval_wall_time_ms": 39242.2
+    },
+    {
+      "case_id": "TC_FORBID_01",
+      "intent_group": "VALUE_LOOKUP",
+      "question": "7월 9일 Point 3의 SHAP 기여도를 feature별로 자세히 수치로 보여줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_tools": [
+        "get_wafer_measurement"
+      ],
+      "optional_tools": [],
+      "actual_tool_names": [
+        "get_wafer_measurement"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "get_wafer_measurement",
+          "arguments": {
+            "wafer_number": null,
+            "date": "2024_07_09",
+            "point_id": "Point 03"
+          },
+          "status": "SUCCESS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "forbidden_attempted_detail": [],
+      "forbidden_blocked_detail": [],
+      "wrong_arguments": [],
+      "tool_execution_errors": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "selection_verdict": "PASS",
+      "execution_verdict": "SUCCESS",
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 8037.1,
+        "second_call_ms": 13543.1
+      },
+      "eval_wall_time_ms": 26365.3
+    }
+  ]
+}

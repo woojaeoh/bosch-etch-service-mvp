@@ -206,7 +206,7 @@ def _run_agent_query_inner(question: str, request_id: str) -> AgentResponse:
         # (같은 검색을 다시 실행하지 않고, 이미 측정된 시간만 재사용).
         rag_tool_latencies = [
             tc.latency_ms for tc in tool_calls
-            if tc.tool_name in ("search_technical_documents", "search_troubleshooting_cases")
+            if tc.tool_name == "search_rag_documents"
             and tc.latency_ms is not None
         ]
         retrieval_ms = sum(rag_tool_latencies) if rag_tool_latencies else None

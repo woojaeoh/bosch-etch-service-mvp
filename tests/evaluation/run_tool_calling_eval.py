@@ -43,9 +43,18 @@ ALL_TOOL_NAMES = [
     "analyze_etch_change",
     "get_feature_contributions",
     "run_feature_sensitivity",
-    "search_technical_documents",
-    "search_troubleshooting_cases",
+    "search_rag_documents",
 ]
+
+# Phase 9 Experiment C: GT(tool_calling_cases.json)는 Freeze 상태로 두고 이
+# 스크립트에서만 production의 통합 RAG Tool로 해석한다.
+_LEGACY_RAG_TOOL_NAMES = {"search_technical_documents", "search_troubleshooting_cases"}
+
+
+def _normalize_rag_tool_names(tool_names: set[str]) -> set[str]:
+    if tool_names & _LEGACY_RAG_TOOL_NAMES:
+        return (tool_names - _LEGACY_RAG_TOOL_NAMES) | {"search_rag_documents"}
+    return tool_names
 
 
 def _normalize_expected_arg_value(value):
@@ -89,9 +98,9 @@ def _wrong_argument_fields(expected_tool_arguments: dict, actual_calls: list) ->
 
 def evaluate_case(case: dict, ctx, llm) -> dict:
     question = case["question"]
-    required_tools = set(case["required_tools"])
-    optional_tools = set(case.get("optional_tools", []))
-    forbidden_tools = set(case["forbidden_tools"])
+    required_tools = _normalize_rag_tool_names(set(case["required_tools"]))
+    optional_tools = _normalize_rag_tool_names(set(case.get("optional_tools", [])))
+    forbidden_tools = _normalize_rag_tool_names(set(case["forbidden_tools"]))
 
     resolved = resolve_intent_and_entities(question, ctx, llm)
     routing_source = "rule_fallback" if resolved.fallback_result is not None else "structured_router"
