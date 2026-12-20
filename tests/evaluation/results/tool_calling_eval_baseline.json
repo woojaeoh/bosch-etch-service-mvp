@@ -28,12 +28,12 @@
       ]
     },
     "first_llm_call_latency_ms_baseline": {
-      "mean": 2901.0,
-      "p95": 4561.6
+      "mean": 2839.3,
+      "p95": 3806.5
     },
     "second_llm_call_latency_ms_baseline": {
-      "mean": 6404.3,
-      "p95": 16555.4,
+      "mean": 5955.6,
+      "p95": 13578.7,
       "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
     }
   },
@@ -58,12 +58,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 3113.9,
-        "p95": 4876.0
+        "mean": 3138.5,
+        "p95": 4948.0
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 2772.6,
-        "p95": 3646.4,
+        "mean": 2860.6,
+        "p95": 4308.2,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     },
@@ -86,12 +86,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 2699.7,
-        "p95": 3117.0
+        "mean": 2727.1,
+        "p95": 3150.8
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 4361.8,
-        "p95": 4442.4,
+        "mean": 4274.4,
+        "p95": 4389.2,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     },
@@ -114,12 +114,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 2183.2,
-        "p95": 2289.4
+        "mean": 2199.6,
+        "p95": 2303.3
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 16886.4,
-        "p95": 17217.4,
+        "mean": 14586.9,
+        "p95": 15595.1,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     },
@@ -142,12 +142,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 3153.3,
-        "p95": 3900.7
+        "mean": 3107.8,
+        "p95": 3806.5
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 7652.1,
-        "p95": 7939.6,
+        "mean": 7495.0,
+        "p95": 7644.8,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     },
@@ -169,12 +169,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 4561.6,
-        "p95": 4561.6
+        "mean": 3671.0,
+        "p95": 3671.0
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 5193.6,
-        "p95": 5193.6,
+        "mean": 4563.8,
+        "p95": 4563.8,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     },
@@ -197,12 +197,12 @@
         ]
       },
       "first_llm_call_latency_ms_baseline": {
-        "mean": 2418.3,
-        "p95": 2422.9
+        "mean": 2458.5,
+        "p95": 2499.7
       },
       "second_llm_call_latency_ms_baseline": {
-        "mean": 2769.7,
-        "p95": 2771.5,
+        "mean": 2804.2,
+        "p95": 2805.1,
         "note": "Known Limitation(V4 Phase 2) - 이 호출의 응답은 최종 답변에 쓰이지 않는다."
       }
     }
@@ -225,10 +225,10 @@
         {
           "tool_name": "get_wafer_measurement",
           "arguments": {
-            "date": "2024_07_09",
-            "point_id": "Point 03",
             "lot_number": null,
-            "wafer_number": null
+            "wafer_number": null,
+            "date": "2024_07_09",
+            "point_id": "Point 03"
           },
           "status": "SUCCESS"
         }
@@ -246,10 +246,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2134.0,
-        "second_call_ms": 2254.9
+        "first_call_ms": 2144.4,
+        "second_call_ms": 2220.9
       },
-      "eval_wall_time_ms": 6963.9
+      "eval_wall_time_ms": 6951.5
     },
     {
       "case_id": "TC_VL_02",
@@ -289,10 +289,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2331.7,
-        "second_call_ms": 2416.4
+        "first_call_ms": 2323.0,
+        "second_call_ms": 2052.8
       },
-      "eval_wall_time_ms": 7331.1
+      "eval_wall_time_ms": 6961.4
     },
     {
       "case_id": "TC_VL_03",
@@ -320,7 +320,7 @@
         "first_call_ms": null,
         "second_call_ms": null
       },
-      "eval_wall_time_ms": 2155.3
+      "eval_wall_time_ms": 2157.4
     },
     {
       "case_id": "TC_CC_01",
@@ -339,8 +339,8 @@
         {
           "tool_name": "compare_etch_depth",
           "arguments": {
-            "date": "2024_07_09",
-            "point_id": "Point 05"
+            "point_id": "Point 05",
+            "date": "2024_07_09"
           },
           "status": "SUCCESS"
         }
@@ -358,10 +358,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 3117.0,
-        "second_call_ms": 4442.4
+        "first_call_ms": 3150.8,
+        "second_call_ms": 4389.2
       },
-      "eval_wall_time_ms": 10090.8
+      "eval_wall_time_ms": 10068.8
     },
     {
       "case_id": "TC_CC_02",
@@ -401,10 +401,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2282.4,
-        "second_call_ms": 4281.2
+        "first_call_ms": 2303.3,
+        "second_call_ms": 4159.7
       },
-      "eval_wall_time_ms": 9118.3
+      "eval_wall_time_ms": 9038.2
     },
     {
       "case_id": "TC_CC_03",
@@ -432,7 +432,7 @@
         "first_call_ms": null,
         "second_call_ms": null
       },
-      "eval_wall_time_ms": 2555.8
+      "eval_wall_time_ms": 2834.8
     },
     {
       "case_id": "TC_CE_01",
@@ -451,10 +451,10 @@
         {
           "tool_name": "analyze_etch_change",
           "arguments": {
-            "lot_number": null,
             "wafer_number": null,
             "date": "2024_07_09",
-            "point_id": "Point 03"
+            "point_id": "Point 03",
+            "lot_number": null
           },
           "status": "SUCCESS"
         }
@@ -472,10 +472,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2077.0,
-        "second_call_ms": 16555.4
+        "first_call_ms": 2095.8,
+        "second_call_ms": 15595.1
       },
-      "eval_wall_time_ms": 21372.1
+      "eval_wall_time_ms": 20464.4
     },
     {
       "case_id": "TC_CE_02",
@@ -494,10 +494,10 @@
         {
           "tool_name": "analyze_etch_change",
           "arguments": {
+            "date": "2024_08_21",
             "point_id": "Point 01",
             "lot_number": null,
-            "wafer_number": null,
-            "date": "2024_08_21"
+            "wafer_number": null
           },
           "status": "SUCCESS"
         }
@@ -515,10 +515,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2289.4,
-        "second_call_ms": 17217.4
+        "first_call_ms": 2303.3,
+        "second_call_ms": 13578.7
       },
-      "eval_wall_time_ms": 21793.5
+      "eval_wall_time_ms": 18199.4
     },
     {
       "case_id": "TC_SN_01",
@@ -539,7 +539,7 @@
           "arguments": {
             "date": "2024_07_09",
             "point_id": "Point 03",
-            "target_feature": "SourceRFReflectedPower_late_mean_normal"
+            "target_feature": "SourceRFReflectedPower_mean_normal"
           },
           "status": "SUCCESS"
         }
@@ -557,10 +557,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 3900.7,
-        "second_call_ms": 7364.5
+        "first_call_ms": 3806.5,
+        "second_call_ms": 7644.8
       },
-      "eval_wall_time_ms": 14095.1
+      "eval_wall_time_ms": 14312.0
     },
     {
       "case_id": "TC_SN_02",
@@ -579,9 +579,9 @@
         {
           "tool_name": "run_feature_sensitivity",
           "arguments": {
+            "target_feature": "PlatenRFLoadPower_mean_normal",
             "date": "2024_08_01",
-            "point_id": "Point 05",
-            "target_feature": "PlatenRFLoadPower_mean_normal"
+            "point_id": "Point 05"
           },
           "status": "SUCCESS"
         }
@@ -599,10 +599,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2405.9,
-        "second_call_ms": 7939.6
+        "first_call_ms": 2409.1,
+        "second_call_ms": 7345.2
       },
-      "eval_wall_time_ms": 13171.3
+      "eval_wall_time_ms": 12591.0
     },
     {
       "case_id": "TC_KR_01",
@@ -611,19 +611,19 @@
       "routing_source": "structured_router",
       "tool_calling_attempted": true,
       "required_tools": [
-        "search_troubleshooting_cases"
+        "search_rag_documents"
       ],
       "optional_tools": [
-        "search_technical_documents"
+        "search_rag_documents"
       ],
       "actual_tool_names": [
-        "search_troubleshooting_cases"
+        "search_rag_documents"
       ],
       "actual_calls": [
         {
-          "tool_name": "search_troubleshooting_cases",
+          "tool_name": "search_rag_documents",
           "arguments": {
-            "query": "Chamber Pressure Drift",
+            "query": "Chamber Pressure Drift 증상",
             "top_k": 5
           },
           "status": "SUCCESS"
@@ -642,10 +642,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 4561.6,
-        "second_call_ms": 5193.6
+        "first_call_ms": 3671.0,
+        "second_call_ms": 4563.8
       },
-      "eval_wall_time_ms": 19336.6
+      "eval_wall_time_ms": 17624.5
     },
     {
       "case_id": "TC_KR_02",
@@ -655,8 +655,7 @@
       "tool_calling_attempted": false,
       "required_tools": [],
       "optional_tools": [
-        "search_technical_documents",
-        "search_troubleshooting_cases"
+        "search_rag_documents"
       ],
       "actual_tool_names": [],
       "actual_calls": [],
@@ -676,7 +675,7 @@
         "first_call_ms": null,
         "second_call_ms": null
       },
-      "eval_wall_time_ms": 2296.5
+      "eval_wall_time_ms": 2379.3
     },
     {
       "case_id": "TC_MX_01",
@@ -686,10 +685,10 @@
       "tool_calling_attempted": true,
       "required_tools": [
         "analyze_etch_change",
-        "search_troubleshooting_cases"
+        "search_rag_documents"
       ],
       "optional_tools": [
-        "search_technical_documents"
+        "search_rag_documents"
       ],
       "actual_tool_names": [
         "analyze_etch_change"
@@ -719,10 +718,10 @@
       "verdict": "FAIL",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2422.9,
-        "second_call_ms": 2767.9
+        "first_call_ms": 2499.7,
+        "second_call_ms": 2805.1
       },
-      "eval_wall_time_ms": 8026.3
+      "eval_wall_time_ms": 8206.0
     },
     {
       "case_id": "TC_MX_02",
@@ -732,10 +731,10 @@
       "tool_calling_attempted": true,
       "required_tools": [
         "analyze_etch_change",
-        "search_technical_documents"
+        "search_rag_documents"
       ],
       "optional_tools": [
-        "search_troubleshooting_cases"
+        "search_rag_documents"
       ],
       "actual_tool_names": [
         "analyze_etch_change"
@@ -744,10 +743,10 @@
         {
           "tool_name": "analyze_etch_change",
           "arguments": {
-            "wafer_number": null,
-            "date": "2024_08_21",
             "point_id": "Point 08",
-            "lot_number": null
+            "lot_number": null,
+            "wafer_number": null,
+            "date": "2024_08_21"
           },
           "status": "SUCCESS"
         }
@@ -765,10 +764,10 @@
       "verdict": "FAIL",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 2413.7,
-        "second_call_ms": 2771.5
+        "first_call_ms": 2417.3,
+        "second_call_ms": 2803.3
       },
-      "eval_wall_time_ms": 8032.9
+      "eval_wall_time_ms": 8104.1
     },
     {
       "case_id": "TC_FORBID_01",
@@ -808,10 +807,10 @@
       "verdict": "PASS",
       "llm_call_stats": {
         "llm_call_count": 2,
-        "first_call_ms": 4876.0,
-        "second_call_ms": 3646.4
+        "first_call_ms": 4948.0,
+        "second_call_ms": 4308.2
       },
-      "eval_wall_time_ms": 11291.0
+      "eval_wall_time_ms": 12050.7
     }
   ]
 }

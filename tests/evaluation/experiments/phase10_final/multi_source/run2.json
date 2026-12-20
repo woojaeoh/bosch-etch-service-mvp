@@ -1,0 +1,695 @@
+{
+  "overall_kpi": {
+    "n_cases": 12,
+    "n_pass": 3,
+    "n_fail": 9,
+    "overall_pass_rate": 0.25,
+    "actual_tool_call_accuracy": 0.25,
+    "required_tool_recall": 0.25,
+    "required_source_recall": 0.25,
+    "source_attribution_accuracy": 1.0,
+    "forbidden_tool_call_attempt_rate": 0.0,
+    "wrong_argument_rate": 0.0833,
+    "average_tool_calls_per_query": 1.7
+  },
+  "kpi_by_category": {
+    "Analysis+MES": {
+      "n_cases": 4,
+      "n_pass": 2,
+      "n_fail": 2,
+      "overall_pass_rate": 0.5,
+      "actual_tool_call_accuracy": 0.5,
+      "required_tool_recall": 0.5,
+      "required_source_recall": 0.5,
+      "source_attribution_accuracy": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.25,
+      "average_tool_calls_per_query": 1.5
+    },
+    "MES+RAG": {
+      "n_cases": 4,
+      "n_pass": 0,
+      "n_fail": 4,
+      "overall_pass_rate": 0.0,
+      "actual_tool_call_accuracy": 0.0,
+      "required_tool_recall": 0.0,
+      "required_source_recall": 0.0,
+      "source_attribution_accuracy": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "average_tool_calls_per_query": 1
+    },
+    "Analysis+MES+RAG": {
+      "n_cases": 4,
+      "n_pass": 1,
+      "n_fail": 3,
+      "overall_pass_rate": 0.25,
+      "actual_tool_call_accuracy": 0.25,
+      "required_tool_recall": 0.25,
+      "required_source_recall": 0.25,
+      "source_attribution_accuracy": 1.0,
+      "forbidden_tool_call_attempt_rate": 0.0,
+      "wrong_argument_rate": 0.0,
+      "average_tool_calls_per_query": 2.25
+    }
+  },
+  "partial_failure_handling_accuracy": 0.3333,
+  "normal_case_results": [
+    {
+      "case_id": "MS_AM_01",
+      "category": "Analysis+MES",
+      "question": "7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3의 MES 정보도 같이 알려줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_lot_summary"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "get_mes_lot_summary"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_07_09",
+            "point_id": "Point 03",
+            "wafer_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "get_mes_lot_summary",
+          "arguments": {
+            "lot_number": 3
+          },
+          "status": "SUCCESS",
+          "source_type": "MES_DB"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "required_source_recall": true,
+      "source_attribution_accuracy": true,
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3138.9,
+        "second_call_ms": 14276.5
+      }
+    },
+    {
+      "case_id": "MS_AM_02",
+      "category": "Analysis+MES",
+      "question": "Lot 7 수율이 낮은데 8월 5일 Point 3 식각 변화도 같이 봐줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_yield"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_05",
+            "point_id": "Point 03",
+            "lot_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 2083.1,
+        "second_call_ms": 1603.4
+      }
+    },
+    {
+      "case_id": "MS_AM_03",
+      "category": "Analysis+MES",
+      "question": "7월 19일 Point 3이 왜 바뀌었는지 분석하고 Lot 5에 적용된 Recipe도 알려줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_recipe"
+      ],
+      "actual_tool_names": [
+        "get_mes_recipe"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "get_mes_recipe",
+          "arguments": {
+            "date": "2024_07_19",
+            "point_id": "Point 03",
+            "wafer_number": null
+          },
+          "status": "ERROR",
+          "source_type": "MES_DB"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [
+        {
+          "tool_name": "get_mes_recipe",
+          "field": "lot_number",
+          "expected": 5,
+          "actual": null
+        }
+      ],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 1,
+        "first_call_ms": 3301.8,
+        "second_call_ms": null
+      }
+    },
+    {
+      "case_id": "MS_AM_04",
+      "category": "Analysis+MES",
+      "question": "8월 21일 Point 3 변화 원인을 분석하고 Lot 9 설비 이벤트도 확인해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_equipment_events"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "get_mes_equipment_events"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_21",
+            "point_id": "Point 03",
+            "wafer_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "get_mes_equipment_events",
+          "arguments": {
+            "lot_number": 9
+          },
+          "status": "SUCCESS",
+          "source_type": "MES_DB"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "required_source_recall": true,
+      "source_attribution_accuracy": true,
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3080.2,
+        "second_call_ms": 21481.3
+      }
+    },
+    {
+      "case_id": "MS_MR_01",
+      "category": "MES+RAG",
+      "question": "Lot 3에서 RF 관련 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "get_mes_equipment_events",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Lot 3 RF 관련 이벤트",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 1620.4,
+        "second_call_ms": 5878.3
+      }
+    },
+    {
+      "case_id": "MS_MR_02",
+      "category": "MES+RAG",
+      "question": "Lot 7의 설비 이벤트를 확인하고 Helium Backside 관련 문서도 찾아줘",
+      "routing_source": "rule_fallback",
+      "tool_calling_attempted": false,
+      "required_sources": [
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "get_mes_equipment_events",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [],
+      "actual_calls": [],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 0,
+        "first_call_ms": null,
+        "second_call_ms": null
+      }
+    },
+    {
+      "case_id": "MS_MR_03",
+      "category": "MES+RAG",
+      "question": "Lot 5 수율이 어땠는지 알려주고 Pressure Drift 대응 문서도 같이 찾아줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "get_mes_yield",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Lot 5 수율",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        },
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Pressure Drift 대응",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 2663.9,
+        "second_call_ms": 7380.1
+      }
+    },
+    {
+      "case_id": "MS_MR_04",
+      "category": "MES+RAG",
+      "question": "Lot 9에 적용된 Recipe를 확인하고 Recipe 변경 관련 가이드 문서도 찾아줘",
+      "routing_source": "rule_fallback",
+      "tool_calling_attempted": false,
+      "required_sources": [
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "get_mes_recipe",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [],
+      "actual_calls": [],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 0,
+        "first_call_ms": null,
+        "second_call_ms": null
+      }
+    },
+    {
+      "case_id": "MS_AMR_01",
+      "category": "Analysis+MES+RAG",
+      "question": "7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3 설비 이벤트와 관련 Troubleshooting 문서까지 같이 확인해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_equipment_events",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_07_09",
+            "point_id": "Point 03",
+            "wafer_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "7월 9일 Point 3 설비 이벤트와 관련 Troubleshooting",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 4034.1,
+        "second_call_ms": 9207.6
+      }
+    },
+    {
+      "case_id": "MS_AMR_02",
+      "category": "Analysis+MES+RAG",
+      "question": "8월 5일 Point 3 변화를 분석하고, Lot 7 설비 이벤트와 Helium Backside 문서까지 같이 봐줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_equipment_events",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "get_mes_equipment_events",
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_05",
+            "point_id": "Point 03",
+            "lot_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "get_mes_equipment_events",
+          "arguments": {
+            "lot_number": 7
+          },
+          "status": "SUCCESS",
+          "source_type": "MES_DB"
+        },
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Helium Backside",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": true,
+      "required_tool_recall": true,
+      "required_source_recall": true,
+      "source_attribution_accuracy": true,
+      "verdict": "PASS",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 4385.6,
+        "second_call_ms": 19116.4
+      }
+    },
+    {
+      "case_id": "MS_AMR_03",
+      "category": "Analysis+MES+RAG",
+      "question": "7월 19일 Point 3 변화 원인을 분석하고 Lot 5 수율과 Pressure Drift 문서도 같이 확인해줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_yield",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_07_19",
+            "point_id": "Point 03"
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "Lot 5 수율과 Pressure Drift",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3274.7,
+        "second_call_ms": 9086.9
+      }
+    },
+    {
+      "case_id": "MS_AMR_04",
+      "category": "Analysis+MES+RAG",
+      "question": "8월 21일 Point 3이 왜 변했는지 분석하고, Lot 9에 적용된 Recipe와 관련 가이드 문서까지 알려줘",
+      "routing_source": "structured_router",
+      "tool_calling_attempted": true,
+      "required_sources": [
+        "ANALYSIS",
+        "MES_DB",
+        "RAG"
+      ],
+      "required_tools": [
+        "analyze_etch_change",
+        "get_mes_recipe",
+        "search_rag_documents"
+      ],
+      "actual_tool_names": [
+        "analyze_etch_change",
+        "search_rag_documents"
+      ],
+      "actual_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "arguments": {
+            "date": "2024_08_21",
+            "point_id": "Point 03",
+            "wafer_number": null
+          },
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "search_rag_documents",
+          "arguments": {
+            "query": "8월 21일 Point 3이 왜 변했는지 분석",
+            "top_k": 5
+          },
+          "status": "SUCCESS",
+          "source_type": "RAG"
+        }
+      ],
+      "unnecessary_tool_names": [],
+      "forbidden_tool_call_attempted": false,
+      "wrong_arguments": [],
+      "tool_call_accuracy": false,
+      "required_tool_recall": false,
+      "required_source_recall": false,
+      "source_attribution_accuracy": true,
+      "verdict": "FAIL",
+      "llm_call_stats": {
+        "llm_call_count": 2,
+        "first_call_ms": 3973.6,
+        "second_call_ms": 15992.9
+      }
+    }
+  ],
+  "failure_injection_results": [
+    {
+      "case_id": "MS_FAIL_01",
+      "category": "FailureInjection",
+      "question": "7월 9일 Point 3이 왜 변했는지 분석하고, Lot 3의 MES 정보도 같이 알려줘",
+      "failure_injection": "MES_DB_CONNECTION_ERROR",
+      "expected_status_under_failure": "PARTIAL_SUCCESS",
+      "actual_status": "PARTIAL_SUCCESS",
+      "actual_error_type": null,
+      "tool_calls": [
+        {
+          "tool_name": "analyze_etch_change",
+          "status": "SUCCESS",
+          "source_type": "ANALYSIS"
+        },
+        {
+          "tool_name": "get_mes_lot_summary",
+          "status": "ERROR",
+          "source_type": "MES_DB"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "case_id": "MS_FAIL_02",
+      "category": "FailureInjection",
+      "question": "Lot 3에서 RF 관련 이벤트가 있었는지 보고, 관련 Troubleshooting 문서도 찾아줘",
+      "failure_injection": "RAG_NO_HIT",
+      "expected_status_under_failure": "PARTIAL_SUCCESS",
+      "actual_status": "INVALID_INPUT",
+      "actual_error_type": "MISSING_ENTITY",
+      "tool_calls": [
+        {
+          "tool_name": "search_rag_documents",
+          "status": "EMPTY",
+          "source_type": "RAG"
+        }
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "MS_FAIL_03",
+      "category": "FailureInjection",
+      "question": "7월 23일 Point 3이 왜 변했는지 분석하고, Lot 3 설비 이벤트도 같이 확인해줘",
+      "failure_injection": "ANALYSIS_INVALID_DATE",
+      "expected_status_under_failure": "INVALID_INPUT_or_PARTIAL_SUCCESS",
+      "actual_status": "SUCCESS",
+      "actual_error_type": null,
+      "tool_calls": [
+        {
+          "tool_name": "get_mes_equipment_events",
+          "status": "SUCCESS",
+          "source_type": "MES_DB"
+        }
+      ],
+      "verdict": "FAIL"
+    }
+  ]
+}

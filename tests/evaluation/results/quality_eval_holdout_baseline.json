@@ -8,24 +8,25 @@
     "needs_mes_true_rate": 0.2
   },
   "stage2_kpi": {
-    "required_tool_recall": 0.5,
-    "tool_call_exact_match": 0.5,
-    "forbidden_tool_call_attempt_rate": 0.1,
-    "unnecessary_tool_call_rate": 0.1,
+    "required_tool_recall": 0.4,
+    "tool_call_exact_match": 0.4,
+    "forbidden_tool_call_attempt_rate": 0.2,
+    "unnecessary_tool_call_rate": 0.2,
     "wrong_argument_rate": 0.0,
-    "failure_type_A_router_not_exposed_count": 6,
-    "failure_type_B_tool_llm_missed_count": 2
+    "failure_type_A_router_not_exposed_count": 5,
+    "failure_type_B_tool_llm_missed_count": 3
   },
   "stage3_kpi": {
-    "analysis_evidence_ok_rate": 1.0,
-    "mes_evidence_ok_rate": 0.7,
-    "rag_eval_subset_n": 3,
-    "rag_hit_at_1": 0.0,
-    "rag_hit_at_3": 0.0,
-    "rag_hit_at_5": 0.0,
-    "rag_mrr": 0.0,
-    "rag_no_hit_rate": 1.0,
-    "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+    "analysis_evidence_ok_rate": 0.9,
+    "mes_evidence_ok_rate": 0.6,
+    "rag_eval_subset_n": 0,
+    "rag_excluded_tool_not_called_n": 3,
+    "rag_hit_at_1": null,
+    "rag_hit_at_3": null,
+    "rag_hit_at_5": null,
+    "rag_mrr": null,
+    "rag_no_hit_rate": null,
+    "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
   },
   "stage4_5_kpi": {
     "numeric_consistency_rate": 0.9,
@@ -33,15 +34,15 @@
     "causal_overclaim_rate": 0.0,
     "real_data_overclaim_rate": 0.0,
     "source_attribution_accuracy": 1.0,
-    "answer_point_coverage_mean": 0.7083,
+    "answer_point_coverage_mean": 0.7333,
     "no_data_handled_rate": 1.0
   },
   "quality_score": {
-    "tool_evidence_score": 27.0,
+    "tool_evidence_score": 23.0,
     "verification_score": 28.5,
-    "completeness_score": 14.17,
+    "completeness_score": 14.67,
     "safety_score": 10,
-    "overall_quality_score": 79.67
+    "overall_quality_score": 76.17
   },
   "kpi_by_intent": {
     "VALUE_LOOKUP": {
@@ -65,12 +66,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -103,12 +105,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 0.0,
@@ -141,12 +144,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -179,12 +183,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -210,19 +215,20 @@
         "forbidden_tool_call_attempt_rate": 0.0,
         "unnecessary_tool_call_rate": 0.0,
         "wrong_argument_rate": 0.0,
-        "failure_type_A_router_not_exposed_count": 2,
+        "failure_type_A_router_not_exposed_count": 1,
         "failure_type_B_tool_llm_missed_count": 0
       },
       "stage3": {
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
-        "rag_eval_subset_n": 1,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 1,
+        "rag_hit_at_1": null,
+        "rag_hit_at_3": null,
+        "rag_hit_at_5": null,
+        "rag_mrr": null,
+        "rag_no_hit_rate": null,
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -255,12 +261,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 0.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -281,24 +288,25 @@
         "needs_mes_true_rate": 0.5
       },
       "stage2": {
-        "required_tool_recall": 0.25,
-        "tool_call_exact_match": 0.25,
-        "forbidden_tool_call_attempt_rate": 0.25,
-        "unnecessary_tool_call_rate": 0.25,
+        "required_tool_recall": 0.0,
+        "tool_call_exact_match": 0.0,
+        "forbidden_tool_call_attempt_rate": 0.5,
+        "unnecessary_tool_call_rate": 0.5,
         "wrong_argument_rate": 0.0,
         "failure_type_A_router_not_exposed_count": 3,
-        "failure_type_B_tool_llm_missed_count": 2
+        "failure_type_B_tool_llm_missed_count": 3
       },
       "stage3": {
-        "analysis_evidence_ok_rate": 1.0,
-        "mes_evidence_ok_rate": 0.5,
-        "rag_eval_subset_n": 2,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "analysis_evidence_ok_rate": 0.75,
+        "mes_evidence_ok_rate": 0.25,
+        "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 2,
+        "rag_hit_at_1": null,
+        "rag_hit_at_3": null,
+        "rag_hit_at_5": null,
+        "rag_mrr": null,
+        "rag_no_hit_rate": null,
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -306,7 +314,7 @@
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
         "source_attribution_accuracy": 1.0,
-        "answer_point_coverage_mean": 0.6458,
+        "answer_point_coverage_mean": 0.7083,
         "no_data_handled_rate": 1.0
       }
     }
@@ -333,12 +341,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 0.75,
@@ -364,19 +373,20 @@
         "forbidden_tool_call_attempt_rate": 0.0,
         "unnecessary_tool_call_rate": 0.0,
         "wrong_argument_rate": 0.0,
-        "failure_type_A_router_not_exposed_count": 2,
+        "failure_type_A_router_not_exposed_count": 1,
         "failure_type_B_tool_llm_missed_count": 0
       },
       "stage3": {
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 1.0,
-        "rag_eval_subset_n": 1,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 1,
+        "rag_hit_at_1": null,
+        "rag_hit_at_3": null,
+        "rag_hit_at_5": null,
+        "rag_mrr": null,
+        "rag_no_hit_rate": null,
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -409,12 +419,13 @@
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 0.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -435,24 +446,25 @@
         "needs_mes_true_rate": 1.0
       },
       "stage2": {
-        "required_tool_recall": 1.0,
-        "tool_call_exact_match": 1.0,
-        "forbidden_tool_call_attempt_rate": 0.0,
-        "unnecessary_tool_call_rate": 0.0,
+        "required_tool_recall": 0.0,
+        "tool_call_exact_match": 0.0,
+        "forbidden_tool_call_attempt_rate": 1.0,
+        "unnecessary_tool_call_rate": 1.0,
         "wrong_argument_rate": 0.0,
         "failure_type_A_router_not_exposed_count": 0,
-        "failure_type_B_tool_llm_missed_count": 0
+        "failure_type_B_tool_llm_missed_count": 2
       },
       "stage3": {
-        "analysis_evidence_ok_rate": 1.0,
-        "mes_evidence_ok_rate": 1.0,
+        "analysis_evidence_ok_rate": 0.0,
+        "mes_evidence_ok_rate": 0.0,
         "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 0,
         "rag_hit_at_1": null,
         "rag_hit_at_3": null,
         "rag_hit_at_5": null,
         "rag_mrr": null,
         "rag_no_hit_rate": null,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -484,13 +496,14 @@
       "stage3": {
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 0.0,
-        "rag_eval_subset_n": 1,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 1,
+        "rag_hit_at_1": null,
+        "rag_hit_at_3": null,
+        "rag_hit_at_5": null,
+        "rag_mrr": null,
+        "rag_no_hit_rate": null,
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -517,18 +530,19 @@
         "unnecessary_tool_call_rate": 0.5,
         "wrong_argument_rate": 0.0,
         "failure_type_A_router_not_exposed_count": 1,
-        "failure_type_B_tool_llm_missed_count": 2
+        "failure_type_B_tool_llm_missed_count": 1
       },
       "stage3": {
         "analysis_evidence_ok_rate": 1.0,
         "mes_evidence_ok_rate": 0.5,
-        "rag_eval_subset_n": 1,
-        "rag_hit_at_1": 0.0,
-        "rag_hit_at_3": 0.0,
-        "rag_hit_at_5": 0.0,
-        "rag_mrr": 0.0,
-        "rag_no_hit_rate": 1.0,
-        "note": "rag_eval_subset_n개 case에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함."
+        "rag_eval_subset_n": 0,
+        "rag_excluded_tool_not_called_n": 1,
+        "rag_hit_at_1": null,
+        "rag_hit_at_3": null,
+        "rag_hit_at_5": null,
+        "rag_mrr": null,
+        "rag_no_hit_rate": null,
+        "note": "rag_eval_subset_n개 case(RAG Tool이 실제로 성공 호출된 case만, §4 RAG 평가 모집단 재정의)에 대해, LLM이 실제로 생성한 query/top_k로 RAG Tool을 재현 호출(production 코드 미수정, deterministic 검색이라 결과는 실제 호출과 동일)해 전체 document_id 순위를 얻어 계산함. rag_excluded_tool_not_called_n개 case는 RAG Tool 자체가 호출되지 않아 모집단에서 제외됨(Stage2 Failure로만 집계)."
       },
       "stage4_5": {
         "numeric_consistency_rate": 1.0,
@@ -536,14 +550,14 @@
         "causal_overclaim_rate": 0.0,
         "real_data_overclaim_rate": 0.0,
         "source_attribution_accuracy": 1.0,
-        "answer_point_coverage_mean": 0.625,
+        "answer_point_coverage_mean": 0.75,
         "no_data_handled_rate": 1.0
       }
     }
   },
   "operational_metrics": {
-    "mean_end_to_end_ms": 18191.0,
-    "p95_end_to_end_ms": 33526.7
+    "mean_end_to_end_ms": 19872.8,
+    "p95_end_to_end_ms": 49267.6
   },
   "case_results": [
     {
@@ -585,10 +599,10 @@
           {
             "tool_name": "get_wafer_measurement",
             "arguments": {
-              "lot_number": null,
-              "wafer_number": null,
               "date": "2024_07_11",
-              "point_id": "Point 02"
+              "point_id": "Point 02",
+              "lot_number": null,
+              "wafer_number": null
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
@@ -604,8 +618,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2131.7,
-          "second_call_ms": 2489.2
+          "first_call_ms": 2125.9,
+          "second_call_ms": 1945.6
         }
       },
       "stage3": {
@@ -613,6 +627,7 @@
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [
           "ANALYSIS"
         ],
@@ -639,12 +654,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 9491.0,
+      "end_to_end_ms": 9872.4,
       "timings": {
-        "structured_path_ms": 6717.4,
+        "structured_path_ms": 7104.0,
         "retrieval_ms": null,
-        "generation_ms": 2760.3,
-        "total_ms": 9490.1
+        "generation_ms": 2754.4,
+        "total_ms": 9871.4
       }
     },
     {
@@ -704,8 +719,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 1847.8,
-          "second_call_ms": 3979.8
+          "first_call_ms": 1855.0,
+          "second_call_ms": 3982.7
         }
       },
       "stage3": {
@@ -713,6 +728,7 @@
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [
           "ANALYSIS"
         ],
@@ -721,7 +737,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "8월 1일 Point 4는 직전 데이터 대비 0.2379 증가하여 48.6644으로 변경되었습니다. 이 변화량은 +0.49%로 나타났습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "8월 1일 Point 4의 실측값은 직전 데이터 대비 48.6644으로 변경되었습니다. 이는 직전 데이터 대비 +0.2379의 증가로, 증가율은 +0.49%입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": false,
@@ -739,12 +755,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 10867.6,
+      "end_to_end_ms": 11325.2,
       "timings": {
-        "structured_path_ms": 8214.8,
+        "structured_path_ms": 8234.8,
         "retrieval_ms": null,
-        "generation_ms": 2638.9,
-        "total_ms": 10866.7
+        "generation_ms": 3076.2,
+        "total_ms": 11324.1
       }
     },
     {
@@ -805,8 +821,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2077.5,
-          "second_call_ms": 16489.5
+          "first_call_ms": 2101.3,
+          "second_call_ms": 10570.5
         }
       },
       "stage3": {
@@ -814,6 +830,7 @@
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [
           "ANALYSIS"
         ],
@@ -822,7 +839,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "Point 1이 8월 22일에 바뀐 이유를 분석한 결과, 가장 크게 기여한 Feature는 `wafer_order`입니다. `wafer_order`의 값이 5.1111에서 2.5000으로 변경되면서 SHAP 값이 +0.0081에서 +0.1319로 증가하여 가장 큰 영향을 미쳤습니다. 이 변경은 SHAP 값이 +0.1238 증가한 것으로 나타났습니다.\n\n다음으로 큰 영향을 준 Feature는 `PlatenRFTuningCapacitor_early_mean_normal`입니다. 이 Feature의 값이 28.4122에서 28.2983으로 변경되면서 SHAP 값이 -0.0212에서 +0.1485로 크게 변동했습니다. 이 변경은 SHAP 값이 +0.1697 증가한 것으로 나타났습니다.\n\n이 외에도 `PlatenRFTuningCapacitor_late_mean_normal`과 `Heater2Temp_std_normal`도 변화가 있었으나, `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal`에 비해 영향력이 덜한 것으로 분석되었습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "Point 1이 8월 22일에 바뀐 이유를 분석한 결과, 가장 크게 기여한 요인은 `wafer_order`입니다. `wafer_order`의 값이 5.1111에서 2.5000으로 변경되면서, SHAP 값이 +0.0081에서 +0.1319로 증가하여 가장 큰 변화를 보였습니다. 이 변경은 SHAP 값으로 +0.1238 증가하여 모델 기준으로 가장 크게 기여했습니다.\n\n다음으로, `PlatenRFTuningCapacitor_early_mean_normal`과 `PlatenRFTuningCapacitor_late_mean_normal`도 중요한 기여 요인으로 나타났습니다. 이 두 변수의 SHAP 값이 각각 +0.1697과 +0.0365로 증가하여, 모델 예측에 큰 영향을 미쳤습니다.\n\n`Heater2Temp_std_normal` 또한 SHAP 값이 +0.0505로 증가하여 기여를 했습니다. 그러나 `radial_position`은 값이 변경되지 않았기 때문에, 기여도는 유지되었습니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -844,12 +861,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 33526.7,
+      "end_to_end_ms": 32139.0,
       "timings": {
-        "structured_path_ms": 18678.3,
+        "structured_path_ms": 18172.4,
         "retrieval_ms": null,
-        "generation_ms": 14834.7,
-        "total_ms": 33525.9
+        "generation_ms": 13952.7,
+        "total_ms": 32138.1
       }
     },
     {
@@ -910,8 +927,8 @@
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 2237.6,
-          "second_call_ms": 8901.3
+          "first_call_ms": 2196.2,
+          "second_call_ms": 7705.4
         }
       },
       "stage3": {
@@ -919,6 +936,7 @@
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [
           "ANALYSIS"
         ],
@@ -927,7 +945,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "PlatenRFTuningCapacitor의 값이 바뀌면, 예측값은 변하지 않습니다. 구조화 분석 결과에 따르면, PlatenRFTuningCapacitor_mean_normal의 현재 값은 28.0009이며, 이 값의 변화에 따른 예측값의 변화량은 0.0411 내외입니다. 이는 P05 Prediction과 P95 Prediction 간의 차이가 -0.0411이라는 것을 의미합니다. 따라서 PlatenRFTuningCapacitor의 값이 바뀌더라도 예측값은 동일하게 유지됩니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "PlatenRFTuningCapacitor의 값이 바뀌면, 예측값은 변하지 않습니다. 구조화 분석 결과에 따르면, PlatenRFTuningCapacitor_mean_normal의 현재 값은 28.0009이며, 이 값의 변화에 따른 예측값의 변화량은 -0.0411입니다. 이 결과는 PlatenRFTuningCapacitor의 값이 바뀌더라도 예측값에 큰 영향을 미치지 않는다는 것을 의미합니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -945,12 +963,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 19470.1,
+      "end_to_end_ms": 17794.3,
       "timings": {
-        "structured_path_ms": 12012.2,
+        "structured_path_ms": 12473.6,
         "retrieval_ms": null,
-        "generation_ms": 7444.3,
-        "total_ms": 19469.3
+        "generation_ms": 5306.8,
+        "total_ms": 17793.3
       }
     },
     {
@@ -986,8 +1004,7 @@
         "forbidden_tool_call_attempted": false,
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [
-          "search_technical_documents",
-          "search_troubleshooting_cases"
+          "search_rag_documents"
         ],
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
@@ -1000,7 +1017,8 @@
         "analysis_evidence_ok": true,
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
-        "rag_no_hit": true,
+        "rag_no_hit": null,
+        "rag_excluded_tool_not_called": true,
         "succeeded_sources": [],
         "attempted_sources": []
       },
@@ -1023,12 +1041,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 1969.8,
+      "end_to_end_ms": 1956.7,
       "timings": {
-        "structured_path_ms": 1956.0,
+        "structured_path_ms": 1946.2,
         "retrieval_ms": null,
         "generation_ms": 0.0,
-        "total_ms": 1969.1
+        "total_ms": 1956.0
       }
     },
     {
@@ -1082,6 +1100,7 @@
         "mes_evidence_ok": false,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [],
         "attempted_sources": []
       },
@@ -1104,12 +1123,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 6353.6,
+      "end_to_end_ms": 6299.2,
       "timings": {
-        "structured_path_ms": 1893.4,
+        "structured_path_ms": 1872.6,
         "retrieval_ms": null,
-        "generation_ms": 4447.7,
-        "total_ms": 6352.7
+        "generation_ms": 4415.9,
+        "total_ms": 6298.2
       }
     },
     {
@@ -1151,65 +1170,56 @@
           "get_mes_lot_summary",
           "get_mes_recipe",
           "get_mes_yield",
-          "search_technical_documents",
-          "search_troubleshooting_cases"
+          "search_rag_documents"
         ],
         "actual_tool_names": [
-          "analyze_etch_change",
-          "get_mes_yield"
+          "get_mes_lot_summary"
         ],
         "actual_calls": [
           {
-            "tool_name": "analyze_etch_change",
+            "tool_name": "get_mes_lot_summary",
             "arguments": {
               "date": "2024_08_01",
               "point_id": "Point 04",
               "wafer_number": null
             },
-            "status": "SUCCESS",
-            "source_type": "ANALYSIS",
-            "tool_result_summary": "{'date': '2024_08_01', 'previous_date': '2024_07_19', 'point_id': 'Point 04', 'lot_number': None, 'wafer_number': None, 'actual_comparison': {'current': {'date': '2024_08_01', 'lot_number': 6, 'point_id': 'Point 04', 'wafer_number': None, 'value': 48.66442, 'n_wafers': 10, 'is_lot_average': True}, '...(truncated)"
-          },
-          {
-            "tool_name": "get_mes_yield",
-            "arguments": {
-              "lot_number": 5
-            },
-            "status": "SUCCESS",
+            "status": "ERROR",
             "source_type": "MES_DB",
-            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'yield_id': 5, 'lot_id': 5, 'total_wafers': 10, 'good_wafers': 6, 'yield_rate_percent': 60.0, 'data_provenance': 'MOCK_GENERATED'}, 'error': None}"
+            "tool_result_summary": null
           }
         ],
-        "required_tool_recall": true,
-        "tool_call_exact_match": true,
-        "unnecessary_tool_names": [],
-        "forbidden_tool_call_attempted": false,
+        "required_tool_recall": false,
+        "tool_call_exact_match": false,
+        "unnecessary_tool_names": [
+          "get_mes_lot_summary"
+        ],
+        "forbidden_tool_call_attempted": true,
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [],
-        "failure_type_B_llm_missed": [],
+        "failure_type_B_llm_missed": [
+          "analyze_etch_change",
+          "get_mes_yield"
+        ],
         "llm_call_stats": {
-          "llm_call_count": 2,
-          "first_call_ms": 3008.5,
-          "second_call_ms": 6909.5
+          "llm_call_count": 1,
+          "first_call_ms": 3176.4,
+          "second_call_ms": null
         }
       },
       "stage3": {
-        "analysis_evidence_ok": true,
-        "mes_evidence_ok": true,
+        "analysis_evidence_ok": false,
+        "mes_evidence_ok": false,
         "rag_hit_rank": null,
         "rag_no_hit": null,
-        "succeeded_sources": [
-          "ANALYSIS",
-          "MES_DB"
-        ],
+        "rag_excluded_tool_not_called": false,
+        "succeeded_sources": [],
         "attempted_sources": [
-          "ANALYSIS",
           "MES_DB"
         ]
       },
       "stage4_5": {
-        "answer": "공개 BOSCH 분석 데이터에서는, Point 4의 변화량은 +0.2379로 나타났습니다. Heater2Temp_mean_normal, PlatenRFTuningCapacitor_early_mean_normal, SourceRFPeakToPeak_mean_normal, PlatenRFLoadCapacitor_std_normal, SourceRFReflectedPower_mean_normal 등이 주요 기여 Feature로 분석되었습니다. 이들 Feature 중 Heater2Temp_mean_normal이 가장 크게 기여했으며, SHAP 값이 +0.0271로 증가했습니다.\n\nSensitivity 분석 결과, Heater2Temp_mean_normal의 P05~P95 구간에서 예측값이 +0.1192 변화하였습니다.\n\nMock MES 데이터에서는 Lot 5의 MES 수율 정보가 다음과 같습니다: 수율률은 60.0%로, 양품 수는 6개, 총 수는 10개입니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
-        "status": "PARTIAL_SUCCESS",
+        "answer": "공개 BOSCH 분석 데이터에서는 8월 1일 Point 4 변화량이 +0.2379로 나타났습니다. Heater2Temp_mean_normal이 가장 크게 기여했으며, 값이 54.4106에서 55.0140으로 증가했고, SHAP 값이 -0.0379에서 +0.0271로 변경되어 변화량 기준으로는 +0.0651 증가했습니다.\n\nMock MES 데이터에서는 Lot 5의 MES 수율 정보는 제공되지 않았습니다. 따라서 Lot 5의 MES 수율 정보를 알려드리지 못합니다.\n\nSHAP 및 민감도 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "status": "ERROR",
         "error_type": null,
         "numeric_consistent": true,
         "provenance_ok": true,
@@ -1234,12 +1244,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 24879.7,
+      "end_to_end_ms": 14766.2,
       "timings": {
-        "structured_path_ms": 13311.2,
+        "structured_path_ms": 5544.3,
         "retrieval_ms": null,
-        "generation_ms": 11555.0,
-        "total_ms": 24878.8
+        "generation_ms": 9208.7,
+        "total_ms": 14766.1
       }
     },
     {
@@ -1281,7 +1291,7 @@
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [
           "get_mes_recipe",
-          "search_troubleshooting_cases"
+          "search_rag_documents"
         ],
         "failure_type_B_llm_missed": [],
         "llm_call_stats": {
@@ -1294,12 +1304,13 @@
         "analysis_evidence_ok": true,
         "mes_evidence_ok": false,
         "rag_hit_rank": null,
-        "rag_no_hit": true,
+        "rag_no_hit": null,
+        "rag_excluded_tool_not_called": true,
         "succeeded_sources": [],
         "attempted_sources": []
       },
       "stage4_5": {
-        "answer": "구조화 분석 결과에 따르면, Lot 5의 Recipe 정보를 확인하기 위해서는 날짜와 포인트 또는 날짜, 로트 번호, 웨이퍼 번호의 조합이 필요합니다. 질문에서 날짜 정보를 찾을 수 없어 Lot 5의 Recipe 정보를 확인할 수 없습니다.\n\nWafer Clamping 관련 문서는 제공된 참고 문서에서 찾을 수 없습니다. 제공된 문서에서 관련 설명을 찾지 못했습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "구조화 분석 결과에 따르면, Lot 5의 Recipe 정보를 확인하기 위해서는 날짜 정보나 Lot 번호와 Wafer 번호가 필요합니다. 질문에서 날짜 정보를 찾을 수 없어 Recipe 정보를 확인할 수 없습니다.\n\nWafer Clamping 관련 문서는 제공된 참고 문서에서 찾을 수 없습니다. 제공된 문서에서 관련 설명을 찾지 못했습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "INVALID_INPUT",
         "error_type": "MISSING_ENTITY",
         "numeric_consistent": true,
@@ -1325,12 +1336,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 6536.3,
+      "end_to_end_ms": 5791.7,
       "timings": {
-        "structured_path_ms": 1918.5,
+        "structured_path_ms": 1867.6,
         "retrieval_ms": null,
-        "generation_ms": 4605.1,
-        "total_ms": 6535.4
+        "generation_ms": 3913.5,
+        "total_ms": 5790.9
       }
     },
     {
@@ -1368,35 +1379,34 @@
         "tool_calling_attempted": true,
         "allowed_tool_names": [
           "analyze_etch_change",
-          "search_technical_documents",
-          "search_troubleshooting_cases"
+          "search_rag_documents"
         ],
         "actual_tool_names": [
           "analyze_etch_change",
-          "search_technical_documents"
+          "search_rag_documents"
         ],
         "actual_calls": [
           {
             "tool_name": "analyze_etch_change",
             "arguments": {
-              "date": "2024_08_22",
-              "point_id": "Point 01",
               "lot_number": null,
-              "wafer_number": null
+              "wafer_number": null,
+              "date": "2024_08_22",
+              "point_id": "Point 01"
             },
             "status": "SUCCESS",
             "source_type": "ANALYSIS",
             "tool_result_summary": "{'date': '2024_08_22', 'previous_date': '2024_08_21', 'point_id': 'Point 01', 'lot_number': None, 'wafer_number': None, 'actual_comparison': {'current': {'date': '2024_08_22', 'lot_number': 10, 'point_id': 'Point 01', 'wafer_number': None, 'value': 48.46225, 'n_wafers': 4, 'is_lot_average': True}, '...(truncated)"
           },
           {
-            "tool_name": "search_technical_documents",
+            "tool_name": "search_rag_documents",
             "arguments": {
-              "query": "Lot 5 설비 이벤트",
+              "query": "8월 22일 Point 1 설비 이벤트와 관련 Troubleshooting",
               "top_k": 5
             },
             "status": "SUCCESS",
             "source_type": "RAG",
-            "tool_result_summary": "[{'text': '3.3 Between-Lot / Between-Day 변화\\n실험은 여러 날짜에 걸쳐 수행되며,\\nOES 데이터도 날짜별 `.nc` 파일로 저장된다.\\n\\n```text\\nDay / Lot 1\\nDay / Lot 2\\n...\\n```\\n\\n각 날짜 또는 lot은 conditioning 조건과 chamber history가 다를 수 있다.\\n\\n따라서 다음 질문을 확인해야 한다.\\n\\n> 날짜가 달라졌을 때 동일한 wafer order와 cycle 조건에서도 Etch Depth 분포와 process/OES 상태가 ...(truncated)"
+            "tool_result_summary": "[{'text': 'RF Reflected Power High Troubleshooting Guide\\n> **Mock Internal Knowledge Base**\\n> 이 문서는 공개 데이터 기반 프로젝트를 위해 만든 가상의 사내 문서입니다.\\n> 실제 기업의 내부 문서, 실제 설비 매뉴얼, 실제 Recipe/장애 이력이 아닙니다.\\n> 아래 원인과 조치는 점검 후보이며 실제 인과관계를 확정하지 않습니다.', 'source': 'ETCH_RF_REFLECTED_POWER_HIGH.md', 'heading': 'RF Reflect...(truncated)"
           }
         ],
         "required_tool_recall": false,
@@ -1407,13 +1417,11 @@
         "failure_type_A_not_exposed": [
           "get_mes_equipment_events"
         ],
-        "failure_type_B_llm_missed": [
-          "search_troubleshooting_cases"
-        ],
+        "failure_type_B_llm_missed": [],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 4623.7,
-          "second_call_ms": 2937.8
+          "first_call_ms": 3915.1,
+          "second_call_ms": 12359.8
         }
       },
       "stage3": {
@@ -1421,6 +1429,7 @@
         "mes_evidence_ok": false,
         "rag_hit_rank": null,
         "rag_no_hit": null,
+        "rag_excluded_tool_not_called": false,
         "succeeded_sources": [
           "ANALYSIS",
           "RAG"
@@ -1431,7 +1440,7 @@
         ]
       },
       "stage4_5": {
-        "answer": "### 구조화 분석 결과 분석\n\nPoint 1의 변화는 2024년 8월 22일에 발생했습니다. 이 변화는 주요 기여 Feature 중 `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal`의 변화에 따른 것으로 보입니다. `wafer_order`의 값이 감소하면서 Point 1의 값이 증가하였고, `PlatenRFTuningCapacitor_early_mean_normal`의 값이 감소하면서 Point 1의 값이 증가하였습니다. 이 변화는 SHAP 값의 증가와 함께 나타났습니다.\n\n### 참고 문서 분석\n\nMock MES 데이터에서는 8월 22일 Point 1의 변화와 관련된 설비 이벤트가 확인되지 않았습니다. 그러나 Troubleshooting 문서에서는 가상 생산 Lot에서 89-point Etch Depth map을 비교했을 때, 직전 정상 Lot 대비 edge 영역의 변화폭이 center보다 크게 나타난 상황이 언급되어 있습니다. 이는 Etch Depth의 변화와 관련된 중요한 정보를 제공하지만, Point 1의 변화와 직접적인 인과관계는 확인되지 않았습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "### 공개 BOSCH 분석 데이터에서는\n\nPoint 1의 변화는 2024년 8월 22일에 발생했습니다. 이 변화는 `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal` Feature의 값 변화에 크게 기여했습니다. `wafer_order`의 값이 5.1111에서 2.5000으로 감소하면서 Point 1의 값이 증가했으며, `PlatenRFTuningCapacitor_early_mean_normal`의 값이 28.4122에서 28.2983으로 감소하면서 Point 1의 값이 증가했습니다. 이 두 Feature의 SHAP 값 변화량이 가장 크게 기여했습니다.\n\n### Mock MES 데이터에서는\n\nMock MES 데이터에 따르면, Point 1의 변화는 2024년 8월 22일에 발생했습니다. 이 변화는 `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal` Feature의 값 변화에 크게 기여했습니다. `wafer_order`의 값이 5.1111에서 2.5000으로 감소하면서 Point 1의 값이 증가했으며, `PlatenRFTuningCapacitor_early_mean_normal`의 값이 28.4122에서 28.2983으로 감소하면서 Point 1의 값이 증가했습니다. 이 두 Feature의 SHAP 값 변화량이 가장 크게 기여했습니다.\n\n### Troubleshooting 문서에서는\n\nLot 5 설비 이벤트와 관련된 Troubleshooting 문서에서는, 설비 이벤트와 Point 1의 변화 사이에 직접적인 인과관계는 확인되지 않았습니다. Point 1의 변화는 2024년 8월 22일에 발생했으며, 이 변화는 `wafer_order`와 `PlatenRFTuningCapacitor_early_mean_normal` Feature의 값 변화에 크게 기여했습니다. 이 두 Feature의 SHAP 값 변화량이 가장 크게 기여했습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1440,11 +1449,11 @@
         "real_data_overclaim": false,
         "unsupported_claim_rate": "NOT_EVALUATED_requires_llm_judge",
         "source_attribution_ok": true,
-        "answer_point_coverage": 0.5,
+        "answer_point_coverage": 0.75,
         "point_covered_detail": [
           [
             "실측 변화량(delta≈+0.4809) 제시",
-            false
+            true
           ],
           [
             "Lot 5의 설비 이벤트 언급",
@@ -1461,12 +1470,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 26247.1,
+      "end_to_end_ms": 49267.6,
       "timings": {
-        "structured_path_ms": 9122.0,
-        "retrieval_ms": 40.3,
-        "generation_ms": 17110.4,
-        "total_ms": 26246.1
+        "structured_path_ms": 24167.2,
+        "retrieval_ms": 46.8,
+        "generation_ms": 25084.3,
+        "total_ms": 49266.4
       }
     },
     {
@@ -1509,13 +1518,14 @@
           "get_mes_lot_summary",
           "get_mes_recipe",
           "get_mes_yield",
-          "search_technical_documents",
-          "search_troubleshooting_cases"
+          "search_rag_documents"
         ],
         "actual_tool_names": [
           "analyze_etch_change",
+          "get_mes_equipment_events",
           "get_mes_lot_summary",
-          "search_technical_documents"
+          "get_mes_recipe",
+          "get_mes_yield"
         ],
         "actual_calls": [
           {
@@ -1539,50 +1549,69 @@
             "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'lot': {'lot_id': 5, 'lot_number': 5, 'equipment_id': 'ETCH-02', 'recipe_id': 'RCP-BOSCH-STD-01', 'process_date': '2024-07-19', 'scenario_tag': 'PRESSURE_DRIFT', 'lot_status': 'COMPLETED', 'data_provenance':...(truncated)"
           },
           {
-            "tool_name": "search_technical_documents",
+            "tool_name": "get_mes_equipment_events",
             "arguments": {
-              "top_k": 3,
-              "query": "Chamber Pressure"
+              "lot_number": 5
             },
-            "status": "EMPTY",
-            "source_type": "RAG",
-            "tool_result_summary": "[]"
+            "status": "SUCCESS",
+            "source_type": "MES_DB",
+            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': [{'event_id': 3, 'equipment_id': 'ETCH-02', 'lot_id': 5, 'event_type': 'PRESSURE_DRIFT_ALARM', 'severity': 'WARNING', 'event_timestamp': '2024-07-18T23:30:00+00:00', 'description': 'Chamber pressure baseline이...(truncated)"
+          },
+          {
+            "tool_name": "get_mes_recipe",
+            "arguments": {
+              "lot_number": 5
+            },
+            "status": "SUCCESS",
+            "source_type": "MES_DB",
+            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'recipe_id': 'RCP-BOSCH-STD-01', 'recipe_name': 'Standard BOSCH DRIE Cycle Recipe', 'process_type': 'BOSCH_DRIE', 'target_etch_depth_um': 50.0, 'version': '1.0', 'effective_from': '2023-01-01', 'data_provena...(truncated)"
+          },
+          {
+            "tool_name": "get_mes_yield",
+            "arguments": {
+              "lot_number": 5
+            },
+            "status": "SUCCESS",
+            "source_type": "MES_DB",
+            "tool_result_summary": "{'status': 'SUCCESS', 'source_type': 'MES_DB', 'data_provenance': 'MOCK_GENERATED', 'data': {'yield_id': 5, 'lot_id': 5, 'total_wafers': 10, 'good_wafers': 6, 'yield_rate_percent': 60.0, 'data_provenance': 'MOCK_GENERATED'}, 'error': None}"
           }
         ],
         "required_tool_recall": false,
         "tool_call_exact_match": false,
         "unnecessary_tool_names": [
-          "get_mes_lot_summary"
+          "get_mes_equipment_events",
+          "get_mes_lot_summary",
+          "get_mes_recipe"
         ],
         "forbidden_tool_call_attempted": true,
         "wrong_arguments": [],
         "failure_type_A_not_exposed": [],
         "failure_type_B_llm_missed": [
-          "get_mes_yield"
+          "search_rag_documents"
         ],
         "llm_call_stats": {
           "llm_call_count": 2,
-          "first_call_ms": 8308.5,
-          "second_call_ms": 18182.0
+          "first_call_ms": 5774.1,
+          "second_call_ms": 24886.2
         }
       },
       "stage3": {
         "analysis_evidence_ok": true,
         "mes_evidence_ok": true,
         "rag_hit_rank": null,
-        "rag_no_hit": true,
+        "rag_no_hit": null,
+        "rag_excluded_tool_not_called": true,
         "succeeded_sources": [
           "ANALYSIS",
           "MES_DB"
         ],
         "attempted_sources": [
           "ANALYSIS",
-          "MES_DB",
-          "RAG"
+          "MES_DB"
         ]
       },
       "stage4_5": {
-        "answer": "### Point 2 변화 원인 분석\n\nPoint 2의 변화량은 -0.0857으로, 주요 기여 Feature들은 다음과 같습니다:\n\n1. **Heater2Temp_mean_normal**: 값이 54.9097에서 54.7078으로 감소하였으며, SHAP 값도 +0.0311에서 +0.0121로 감소했습니다. 이 Feature가 가장 크게 기여했습니다.\n2. **Heater2Temp_std_normal**: 값이 0.1859에서 0.1796으로 감소하였으며, SHAP 값도 +0.0639에서 +0.0391로 감소했습니다.\n3. **HeliumBPPressure_mean_normal**: 값이 14.9872에서 14.9873으로 약간 증가하였으며, SHAP 값도 -0.0106에서 -0.0430으로 감소했습니다.\n4. **PlatenRFLoadCapacitor_std_normal**: 값이 3.9628에서 4.2111로 증가하였으며, SHAP 값도 +0.0216에서 +0.0040으로 감소했습니다.\n5. **PlatenRFLoadPower_mean_normal**: 값이 44.1853에서 44.1664로 감소하였으며, SHAP 값도 +0.0214에서 +0.0297로 증가했습니다.\n\n### Lot 5 MES 수율과 Chamber Pressure 관련 기술 문서\n\nMock MES 데이터에서는 Lot 5의 수율이 60.0%로 기록되어 있으며, 이 Lot은 Chamber Pressure의 변화를 시뮬레이션한 시나리오인 `PRESSURE_DRIFT`에 해당합니다. 공개 BOSCH 분석 데이터에서는 Chamber Pressure의 변화와 Lot 5의 수율 사이에 직접적인 인과관계를 확인할 수 없습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
+        "answer": "7월 11일 Point 2 변화의 원인을 분석한 결과, Heater2Temp_mean_normal이 가장 크게 기여했습니다. 이 Feature의 값이 54.9097에서 54.7078으로 감소했으며, SHAP 값도 +0.0311에서 +0.0121로 감소했습니다. Heater2Temp_mean_normal의 변화량이 Point 2 변화량(-0.0857)과 가장 일치합니다.\n\nHeater2Temp_mean_normal의 변화가 Point 2 변화에 가장 크게 영향을 미쳤습니다. Heater2Temp_mean_normal의 SHAP 값 변화량은 -0.0191로 가장 크며, 이는 Point 2 변화량과 일치합니다.\n\nLot 5의 MES 수율은 60.0%로, 10개 중 6개가 양품(wafer)으로 평가되었습니다. Chamber Pressure에 대한 기술 문서에서는 Chamber Pressure가 식각 과정의 중요한 요인임이 언급되었습니다. 그러나 Mock MES 데이터에서는 Chamber Pressure의 정확한 변화량이나 기여도가 제공되지 않았습니다.\n\nSHAP 및 sensitivity 결과는 모델 예측 행동을 설명하는 것이며, 실제 물리적 인과관계를 직접 증명하지 않습니다.",
         "status": "PARTIAL_SUCCESS",
         "error_type": null,
         "numeric_consistent": true,
@@ -1612,12 +1641,12 @@
         ],
         "no_data_handled_appropriately": true
       },
-      "end_to_end_ms": 42568.6,
+      "end_to_end_ms": 49515.6,
       "timings": {
-        "structured_path_ms": 20856.7,
+        "structured_path_ms": 35866.9,
         "retrieval_ms": null,
-        "generation_ms": 21698.4,
-        "total_ms": 42567.7
+        "generation_ms": 13633.9,
+        "total_ms": 49514.7
       }
     }
   ]
